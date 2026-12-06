@@ -17,7 +17,7 @@ Studio.init({app:'Draw', ver:APP_VER, strings:{key:['عربي','English']}, sw:'
 </script>
 ```
 
-Apps on `fahedbaker-design.github.io` can use the relative path `../Studio-core/1/…`. Marks (Firebase) loads the same URLs.
+Always add `?v=<core version>` to the three URLs (GitHub Pages caches files for 10 minutes; a new page with an old cached `studio.js` breaks). Apps on `fahedbaker-design.github.io` can use the relative path `../Studio-core/1/…`. Marks (Firebase) loads the same URLs.
 
 ## Layout
 
