@@ -32,11 +32,11 @@ Apps on `fahedbaker-design.github.io` can use the relative path `../Studio-core/
   .s-float.s-bs  #s-info        bottom start: info lines + version
 ```
 
-Unit system: button = field = row = 44 px, gap 4 px, card row 48 px, side card 244 px (5 buttons). All in CSS variables at the top of `studio.css`.
+Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, view switch): 36 px buttons, 18 px icons. Inside sections (`.s-sec`): 32 px fields, buttons, segmented groups, sliders and list rows, 16 px icons. Card padding 16, gap between items 8, side card 264 px, layout grid `.s-grid` = two equal columns + a 32 px side column. Every button keeps a 40 px touch area invisibly. Font: the device's system font (SF Pro + SF Arabic on iPad) for the interface only; exported content uses free fonts. Icons: `icons/studio-icons.json` (Lucide + Tabler + Studio custom).
 
 ## Components
 
-`.s-btn` (`.q` quiet, `.on` chosen, `.dark`, `.bad`, `.w` with a word), `.s-field` (`.k` label, `input`, `.u` unit), `.s-sel` (opens `Studio.select`), `.s-seg` (fires `change` with `detail.value`), `.s-slider`, `.s-li` list row, `.s-val` value row, `.s-sub` section label, `.s-hint`, `.s-head` (stays visible when the card is folded).
+`.s-top` (card header row; stays visible when the card is folded), `.s-sec` + `.s-st` (section and its title row with small actions), `.s-grid` (`.c2`, `.c3` spans), `.s-btn` (quiet by default; `.f` filled, `.on` chosen, `.dark`, `.bad`, `.w` with a word), `.s-field` (`.k` label, `input`, `.u` unit), `.s-sel` (opens `Studio.select`), `.s-seg` (choice; fires `change` with `detail.value`; `.act` = group of actions), `.s-slider`, `.s-list` + `.s-li`, `.s-val`, `.s-hint`, `.s-vsep` (toolbar divider).
 
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|notes|hideui|collapse"` (built-in actions).
 

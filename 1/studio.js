@@ -118,7 +118,7 @@ S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it
 let veil=null;
 S.closeSheet=function(){if(veil){veil.remove();veil=null}};
 S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.className='s-veil';
-  v.innerHTML='<div class="s-sheet" role="dialog" aria-modal="true"><div class="s-head"><span class="s-title">'+esc(o.title||'')+'</span><button class="s-btn q" data-x data-tk="close">'+S.ic('x')+'</button></div><div class="b">'+(o.body||'')+'</div>'+(o.foot?'<div class="f">'+o.foot+'</div>':'')+'</div>';
+  v.innerHTML='<div class="s-sheet" role="dialog" aria-modal="true"><div class="s-top"><span class="s-title">'+esc(o.title||'')+'</span><button class="s-btn" data-x data-tk="close">'+S.ic('x')+'</button></div><div class="b">'+(o.body||'')+'</div>'+(o.foot?'<div class="f">'+o.foot+'</div>':'')+'</div>';
   document.body.appendChild(v);veil=v;S.apply(v);fillIcons(v);
   v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]'))S.closeSheet()});
   if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
@@ -224,12 +224,12 @@ S.notes=function(){const own=()=>notesAll().filter(n=>n.app===APP);
     '<textarea class="s-text" id="s-nT" dir="auto" data-ph="nWhat"></textarea>'+
     '<div class="s-row" style="justify-content:space-between"><span class="s-badge" id="s-nK"></span><button class="s-btn w dark" id="s-nAdd">'+S.ic('send')+'<span data-t="nAdd"></span></button></div>'+
     '<div class="s-notes" id="s-notes"></div>'+
-    '<details id="s-nKey"><summary class="s-sub" style="cursor:pointer" data-t="nKey"></summary><div class="s-hint" data-t="nKeyD"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></details>',
+    '<details id="s-nKey"><summary class="s-hint" style="cursor:pointer;font-weight:600" data-t="nKey"></summary><div class="s-hint" data-t="nKeyD"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></details>',
     foot:'<button class="s-btn w" id="s-nCopy">'+S.ic('copy')+'<span data-t="nCopy"></span></button>',
     onOpen:d=>{const list=d.querySelector('#s-notes');
       const draw=()=>{const L=own().slice().reverse(),g=S.gh();
         d.querySelector('#s-nK').innerHTML=g.token?'':esc(S.t('nNoKey'));
-        list.innerHTML=L.length?L.map(n=>'<div class="s-note"><span class="t" dir="auto">'+esc(n.t)+'</span><span class="m">'+esc(n.d)+'<br><span class="s-badge'+(n.sent?' ok':'')+'">'+esc(n.done?S.t('nDone')+' '+n.done:n.sent?S.t('nSent'):S.t('nWait'))+'</span></span>'+(n.sent?'':'<button class="s-btn" data-nd="'+esc(n.id)+'" data-tk="nDel">'+S.ic('trash-2')+'</button>')+'</div>').join(''):'<div class="s-hint">'+esc(S.t('nNone'))+'</div>';
+        list.innerHTML=L.length?L.map(n=>'<div class="s-note"><span class="t" dir="auto">'+esc(n.t)+'</span><span class="m">'+esc(n.d)+'<br><span class="s-badge'+(n.sent?' ok':'')+'">'+esc(n.done?S.t('nDone')+' '+n.done:n.sent?S.t('nSent'):S.t('nWait'))+'</span></span>'+(n.sent?'':'<button class="s-btn" style="margin:-4px" data-nd="'+esc(n.id)+'" data-tk="nDel">'+S.ic('trash-2')+'</button>')+'</div>').join(''):'<div class="s-hint">'+esc(S.t('nNone'))+'</div>';
         S.apply(list)};
       list.addEventListener('redraw',draw);draw();
       d.querySelector('#s-nAdd').onclick=()=>{const ta=d.querySelector('#s-nT'),v=ta.value.trim();if(!v)return;const L=notesAll();
@@ -244,8 +244,6 @@ S.notes=function(){const own=()=>notesAll().filter(n=>n.app===APP);
 S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};onLang=o.onLang||null;onTheme=o.onTheme||null;beforeReload=o.beforeReload||null;if(o.stage)stageSel=o.stage;
   const h=document.documentElement;
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)h.classList.add('standalone');
-  if(!$('link[data-studio-fonts]')){const l=document.createElement('link');l.rel='stylesheet';l.dataset.studioFonts='1';
-    l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap';document.head.appendChild(l)}
   if(!localStorage.getItem(UIK)&&o.lang)UI.lang=o.lang;
   /* cards remember whether they were folded; on a portrait screen the cards marked data-fold="portrait" start folded */
   $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;
