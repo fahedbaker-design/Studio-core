@@ -62,7 +62,7 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 /* ---- app frame: the workspace fills the screen and never moves; everything else floats over it ---- */
 .s-app{position:fixed;inset:0;overflow:hidden;background:var(--canvas)}
 .s-stage{position:absolute;inset:0;overflow:hidden}
-.s-float{position:absolute;z-index:20;transition:opacity .16s}
+.s-float{position:absolute;z-index:20;transition:opacity .22s ease,translate .28s cubic-bezier(.2,.8,.2,1)}
 .s-ts{top:calc(var(--sat) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
 .s-te{top:calc(var(--sat) + var(--m));inset-inline-end:calc(var(--m) + var(--sar))}
 .s-tc{top:calc(var(--sat) + var(--m));left:50%;transform:translateX(-50%)}
@@ -71,6 +71,11 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 .s-bs{bottom:calc(var(--sab) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
 /* hide the panels (button or Cmd+\): only items marked .s-keep stay. Nothing in the workspace moves. */
 .s-min .s-float:not(.s-keep){opacity:0;pointer-events:none}
+/* panels slide a little toward their edge as they fade */
+.s-min .s-ts:not(.s-keep){translate:-16px 0}[dir=rtl] .s-min .s-ts:not(.s-keep){translate:16px 0}
+.s-min .s-te:not(.s-keep){translate:16px 0}[dir=rtl] .s-min .s-te:not(.s-keep){translate:-16px 0}
+.s-min .s-tc:not(.s-keep){translate:0 -16px}
+.s-min .s-bc:not(.s-keep):not(.s-shrink),.s-min .s-be:not(.s-keep),.s-min .s-bs:not(.s-keep){translate:0 16px}
 
 /* ---- card: fixed width, height follows its content ---- */
 .s-card{background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column;width:var(--cw);

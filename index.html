@@ -27,7 +27,9 @@
 #plan .grid{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
 #ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:var(--fl);font-weight:600;pointer-events:none}
 /* table workspace: a floating sheet with tabs; part of the workspace, so it never moves or hides */
-#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(2 * var(--m) + var(--cw) + var(--sar))}
+#tcard{top:calc(var(--sat) + var(--m));bottom:calc(var(--sab) + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar))}
+#tcard>.s-top{justify-content:center;gap:8px}
+#tbl table{margin-bottom:72px}
 #tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
 #tbl th,#tbl td{height:32px;padding:0 12px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);white-space:nowrap;text-align:center}
 #tbl th{position:sticky;top:0;background:var(--btn);z-index:2;font-size:var(--fs);color:var(--ink2);font-weight:600;cursor:pointer;height:40px;line-height:1.25}
@@ -54,7 +56,7 @@
     <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="ph" hidden></div>
     <div class="s-wcard" id="tcard" hidden>
-      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="sp"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button></div>
+      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="s-vsep" style="width:1px;align-self:stretch;margin:8px 0;background:var(--line2)"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button></div>
       <div class="s-wbody" id="tbl"></div>
     </div>
   </div>
@@ -98,7 +100,7 @@
 <script src="./1/icons.js"></script>
 <script src="./1/studio.js"></script>
 <script>
-const APP_VER='1.2.0';
+const APP_VER='1.3.0';
 const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
 const STR={
   menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
@@ -213,7 +215,7 @@ function undo(re){const a=re?HIST.r:HIST.u,b=re?HIST.u:HIST.r;if(!a.length)retur
 function undoBtns(){$('#bUndo').disabled=!HIST.u.length;$('#bRedo').disabled=!HIST.r.length}
 function delSel(){if(!DV.sel)return;track();const {k,i}=DV.sel;if(k==='wall'){D.walls.splice(i,1);D.doors=D.doors.filter(o=>o.w!==i).map(o=>Object.assign(o,{w:o.w>i?o.w-1:o.w}));D.wins=D.wins.filter(o=>o.w!==i).map(o=>Object.assign(o,{w:o.w>i?o.w-1:o.w}))}
   else (k==='door'?D.doors:D.wins).splice(i,1);DV.sel=null;drawPlan();props();info()}
-function select(k,i){DV.sel=k?{k,i}:null;drawPlan();props()}
+function select(k,i){const same=JSON.stringify(DV.sel)===JSON.stringify(k?{k,i}:null);DV.sel=k?{k,i}:null;drawPlan();if(!same)props()}
 /* ---- building blocks of the properties card ---- */
 const B=(icn,tk,act,cls)=>`<button class="s-btn${cls?' '+cls:''}" data-ic="${icn}" data-tk="${tk}" data-act="${act}"></button>`;
 const F=(k,key,val,unit,cls)=>`<label class="s-field${cls?' '+cls:''}"><span class="k">${esc(k)}</span><input inputmode="decimal" data-f="${key}" value="${esc(val)}">${unit?`<span class="u">${esc(unit)}</span>`:''}</label>`;
@@ -241,7 +243,7 @@ function props(){if(mode!=='draw'){marksProps();return}const P=$('#propBody');le
   else{const o=D.wins[s.i];
     h=SEC(t('window')+' '+(s.i+1),B('copy','copy','demo')+B('move','move','demo')+B('trash-2','del','del','bad'),'',1)+
       SEC(t('dims'),'',G(F('W','W',o.W)+F('H','H',o.H)+B('link-2','lockP','demo')+F(t('sill'),'S',o.S,'','c2')+empty))}
-  P.innerHTML=h;S.icons(P);S.apply(P);undoBtns()}
+  S.morph($('#cProps'),()=>{P.innerHTML=h;S.icons(P);S.apply(P)},{inner:P});undoBtns()}
 function cur(){const s=DV.sel;return s?(s.k==='wall'?D.walls:s.k==='door'?D.doors:D.wins)[s.i]:null}
 $('#propBody').addEventListener('click',e=>{if(mode!=='draw')return;const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,o=cur();
   if(a==='grid'||a==='snap'||a==='tdims'){const k=a==='tdims'?'dims':a;DV[k]=!DV[k];drawPlan();props();return}
@@ -308,7 +310,8 @@ function drawAna(){const c=C(),T=c.st.map(total),bins=Array(10).fill(0);T.forEac
   $('#tbl').innerHTML=h}
 $('#tbl').addEventListener('click',e=>{if(MV.sheet!=='shG')return;const th=e.target.closest('[data-col]'),td=e.target.closest('td[data-c]');if(th){MV.col=+th.dataset.col;MV.cell=null}else if(td){MV.col=+td.dataset.c;MV.cell=[+td.dataset.r,+td.dataset.c]}else return;
   const sc=$('#tbl'),x=sc.scrollLeft,y=sc.scrollTop;drawTable();sc.scrollLeft=x;sc.scrollTop=y;marksProps()});
-function marksProps(){const P=$('#propBody'),c=C();
+function marksProps(){S.morph($('#cProps'),marksProps0,{inner:$('#propBody')})}
+function marksProps0(){const P=$('#propBody'),c=C();
   if(MV.sheet!=='shG'){const T=c.st.map(total),pass=T.filter(v=>v>=50).length,avgT=T.reduce((a,b)=>a+b,0)/T.length;
     P.innerHTML=SEC(t('summary'),B('chart-column','mSum','mdemo'),[['nSt',c.st.length],['avgT',avgT.toFixed(1)],['passN',pass],['failN',c.st.length-pass]].map(x=>`<div class="s-val"><span class="l">${esc(t(x[0]))}</span><span class="v">${x[1]}</span></div>`).join(''),1);S.icons(P);S.apply(P);return}
   if(MV.col==null){P.innerHTML=SEC(nm(c),'',`<div class="s-hint">${esc(t('pickCol'))}</div>`,1);return}
@@ -325,7 +328,7 @@ $('#propBody').addEventListener('change',e=>{if(mode==='draw'||MV.col==null)retu
   const f=e.target.dataset.mf;if(!f)return;if(f==='name'){col[S.lang()==='en'?'en':'ar']=e.target.value.trim()||nm(col)}else{const v=parseFloat(e.target.value);if(isFinite(v)&&v>0)col[f]=v}drawTable();marksProps()});
 function navMarks(){$('#navBody').innerHTML=SEC(t('courses'),B('plus','add','demo'),`<div class="s-list">${COURSES.map((c,i)=>`<button class="s-li${MV.course===i?' on':''}" data-course="${i}">${ic('table-2')}<span class="l">${esc(nm(c))}</span><span class="n">${c.n}</span></button>`).join('')}</div>`);S.icons($('#navBody'));S.apply($('#navBody'))}
 function viewMarks(){$('#tabs').innerHTML=['shG','shP','shR','shA'].map(k=>`<button data-v="${k}" class="${MV.sheet===k?'on':''}">${esc(t(k))}</button>`).join('')}
-$('#tabs').addEventListener('change',e=>{MV.sheet=e.detail.value;drawTable();marksProps()});
+$('#tabs').addEventListener('change',e=>{MV.sheet=e.detail.value;drawTable();S.enter($('#tbl').firstElementChild);marksProps()});
 $('#tcard').addEventListener('click',e=>{const b=e.target.closest('[data-act=mdemo]');if(b)demo()});
 function toolsMarks(){const T=[['sel','mouse-pointer-2','mSel'],'|',['stu','user-plus','mStu'],['col','between-vertical-start','mCol'],['grp','scale','mGrp'],'|',['pad','calculator','mPad'],'|',['sd','chart-bell-curve','mSd'],['lock','lock-keyhole','mLock']];
   $('#cTools').innerHTML=T.map((x,j)=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${j?'':' on'}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
@@ -336,7 +339,8 @@ function foldNav(min){S.fold($('#cNav'),min)}
 function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tcard').hidden=draw;$('#fView').hidden=!draw;
   if(!first)foldNav(!draw);
   if(draw){navDraw();viewDraw();toolsDraw();drawPlan();props()}else{navMarks();viewMarks();toolsMarks();drawTable();marksProps()}
-  $('#pName').textContent=draw?t('project'):t('gradebook');info();S.apply()}
+  $('#pName').textContent=draw?t('project'):t('gradebook');info();S.apply();
+  if(!first)S.enter(draw?[$('#plan'),$('#fView'),$('#cTools')]:[$('#tcard'),$('#cTools')])}
 $('#demoSeg').addEventListener('change',e=>show(e.detail.value));
 $('#bUndo').onclick=()=>mode==='draw'?undo(false):demo();$('#bRedo').onclick=()=>mode==='draw'?undo(true):demo();
 $('#bMenu').onclick=e=>S.pop(e.currentTarget,[{ic:'download',t:t('imp'),act:demo},{ic:'upload',t:t('exp'),act:demo},'-',{ic:'sliders-horizontal',t:t('set'),act:demo},{ic:'keyboard',t:t('keys'),kbd:'?',act:demo}]);
@@ -345,7 +349,6 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
   if(mode==='draw'&&(k==='backspace'||k==='delete')&&DV.sel){delSel();e.preventDefault()}
   if(mode==='draw'&&!e.metaKey&&!e.ctrlKey){const m={v:'sel',w:'wall',o:'col',d:'door',n:'win',f:'floor',t:'stair',l:'furn',m:'dim',s:'cut',c:'cam'}[k];if(m){DV.tool=m;toolsDraw()}}});
 S.init({app:'Studio UI',ver:APP_VER,strings:STR,lang:'ar',update:false,onLang:()=>{if($('#navBody'))show(mode,true)}});
-document.addEventListener('studio:ui',()=>{mode==='draw'?toolsDraw():toolsMarks()});
 undoBtns();show('draw',true);
 setTimeout(fitPlan,60);addEventListener('resize',()=>setTimeout(fitPlan,80));
 </script>

@@ -60,9 +60,23 @@ const themeBtns=()=>$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='da
 S.setTheme=function(t){UI.theme=t==='dark'?'dark':'light';saveUI();document.documentElement.dataset.theme=UI.theme;
   let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
   m.content=getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim()||'#ececeb';themeBtns();if(onTheme)onTheme(UI.theme)};
-S.toggleUI=function(force){const a=$('.s-app')||document.body;const min=force==null?!a.classList.contains('s-min'):!!force;a.classList.toggle('s-min',min);
+const motionOK=()=>!!document.body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EASE='cubic-bezier(.2,.8,.2,1)';
+S.toggleUI=function(force){const a=$('.s-app')||document.body;const min=force==null?!a.classList.contains('s-min'):!!force;
+  /* the toolbar that keeps the hide button shrinks to that button, and grows back with its buttons popping in */
+  const bars=$$('.s-shrink .s-card.h').map(c=>({c,w:c.offsetWidth}));
+  a.classList.toggle('s-min',min);
   $$('[data-s=hideui]').forEach(b=>{b.dataset.ic=min?'minimize':'maximize';b.dataset.tk=min?'showUI':'hideUI';b.classList.toggle('on',min)});fillIcons();S.apply();
+  if(motionOK())bars.forEach(({c,w})=>{const w1=c.offsetWidth;if(w===w1)return;c.style.overflow='hidden';
+    const an=c.animate([{width:w+'px'},{width:w1+'px'}],{duration:300,easing:EASE});an.onfinish=an.oncancel=()=>{c.style.overflow=''};
+    if(!min)$$(':scope>:not([data-s=hideui])',c).forEach((x,i,L)=>{const k=L.length-1-i;x.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:220,delay:60+k*18,easing:EASE,fill:'backwards'})})});
   document.dispatchEvent(new CustomEvent('studio:ui',{detail:{min}}))};
+/* change what is inside an element and let its size follow smoothly (properties card when the selection changes, etc.) */
+S.morph=function(el,fn,o){o=o||{};if(!el||!motionOK()){fn();return}const h0=el.offsetHeight,w0=el.offsetWidth;fn();const h1=el.offsetHeight,w1=el.offsetWidth;
+  if(h0!==h1||w0!==w1){const prev=el.style.overflow;el.style.overflow='hidden';const an=el.animate([{height:h0+'px',width:w0+'px'},{height:h1+'px',width:w1+'px'}],{duration:o.ms||240,easing:EASE});an.onfinish=an.oncancel=()=>{el.style.overflow=prev}}
+  if(o.fade!==false&&o.inner)o.inner.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})};
+/* a new screen or tab: its parts fade and settle in */
+S.enter=function(els){if(!motionOK())return;(Array.isArray(els)?els:[els]).forEach((e,i)=>{if(e)e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,delay:i*30,easing:EASE,fill:'backwards'})})};
 
 /* ---------- workspace insets: how much of each side the floating cards cover (so tables and lists can keep content clear of them) ---------- */
 S.insets=function(){const r={top:0,bottom:0,start:0,end:0},W=innerWidth,H=innerHeight,rtl=document.documentElement.dir==='rtl';
@@ -93,7 +107,7 @@ document.addEventListener('click',e=>{
 /* fold / unfold a card with a short height animation; the chevron turns (CSS) */
 S.fold=function(card,min,remember){const h0=card.offsetHeight;card.classList.toggle('min',!!min);const h1=card.offsetHeight;
   $$('[data-s=collapse]',card).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'});fillIcons(card);S.apply(card);
-  if(h0!==h1&&card.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){card.animate([{height:h0+'px'},{height:h1+'px'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(h0!==h1&&motionOK()){card.animate([{height:h0+'px'},{height:h1+'px'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
     if(!min)$$(':scope>:not(.s-top)',card).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}))}
   if(remember&&card.id)try{localStorage.setItem('studio-card-'+card.id,min?'1':'0')}catch(_){}
   document.dispatchEvent(new CustomEvent('studio:fold',{detail:{card,min}}))};
