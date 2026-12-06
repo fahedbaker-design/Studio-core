@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.6.3';
+S.coreVer='1.7.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -133,6 +133,20 @@ S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dat
 let popEl=null,popClose=null;
 S.closePop=function(){if(popEl){popEl.remove();popEl=null;const f=popClose;popClose=null;if(f)f()}};
 /* at: an element (menu opens below/beside it) or {x,y}; items: [{ic,t,kbd,on,bad,act}] or '-' for a divider; opt.h = horizontal strip */
+/* ---------- colours for items (calendars, tasks, layers): the seven iPad colours, plus any custom hex ---------- */
+S.palette=[['red','#e84136','أحمر','Red'],['orange','#ee9234','برتقالي','Orange'],['yellow','#f8d34a','أصفر','Yellow'],['green','#abe68a','أخضر','Green'],
+  ['blue','#4191f6','أزرق','Blue'],['purple','#da33ef','بنفسجي','Purple'],['brown','#b68966','بني','Brown']].map(a=>({k:a[0],hex:a[1],ar:a[2],en:a[3]}));
+/* numbers 0-9 are the colours of the older pastel palette, read as the nearest new colour (stored data is never rewritten) */
+const OLDPAL=['blue','green','red','yellow','purple','blue','orange','green','purple','brown'];
+S.color=function(c){if(typeof c==='number')c=OLDPAL[((c%10)+10)%10];const p=S.palette.find(x=>x.k===c);if(p)return p.hex;return /^#[0-9a-f]{6}$/i.test(c||'')?c:S.palette[4].hex};
+S.tint=(c,a)=>'color-mix(in srgb,'+S.color(c)+' '+a+'%,var(--card))';   /* light background of the item */
+S.shade=c=>'color-mix(in srgb,'+S.color(c)+' 70%,var(--ink))';           /* the colour as readable text */
+S.pickColor=function(at,cur,cb){const now=S.color(cur);
+  S.pop(at,[...S.palette.map(p=>({t:S.tr(p.ar,p.en),sw:p.hex,on:p.hex===now,act:()=>cb(p.k)})),'-',
+    {t:S.tr('مخصص…','Custom…'),sw:S.palette.some(p=>p.hex===now)?'conic-gradient(#e84136,#f8d34a,#abe68a,#4191f6,#da33ef,#e84136)':now,on:!S.palette.some(p=>p.hex===now),act:()=>{
+      const r=at.getBoundingClientRect(),inp=document.createElement('input');inp.type='color';inp.value=now;inp.className='s-colin';
+      inp.style.left=r.left+'px';inp.style.top=r.bottom+'px';document.body.appendChild(inp);
+      inp.addEventListener('change',()=>{cb(inp.value.toLowerCase());inp.remove()});inp.addEventListener('blur',()=>setTimeout(()=>inp.remove(),400));inp.click()}}],{match:false})};
 S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createElement('div');p.className='s-pop'+(opt.h?' h':'');p.setAttribute('role','menu');
   items.forEach((it,i)=>{if(it==='-'){p.appendChild(document.createElement('hr'));return}const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');
     if(it.on)b.classList.add('on');if(it.bad)b.classList.add('bad');
