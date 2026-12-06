@@ -239,6 +239,11 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 /* ---- 1.2: hide-panels button lives in the toolbar; when panels are hidden the toolbar shrinks to that button ---- */
 .s-min .s-float.s-shrink{opacity:1;pointer-events:auto}
 .s-min .s-shrink .s-card.h>:not([data-s=hideui]):not(.s-stay){display:none}
+/* ---- 1.5: sections that fold (chevron in the section title row) ---- */
+.s-sec.min>:not(.s-st){display:none}
+.s-sec.min{padding-bottom:calc(var(--pv) - 4px)}
+[data-s=secfold] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.s-sec.min [data-s=secfold] svg.i{transform:rotate(180deg)}
 /* ---- 1.2: motion ---- */
 [data-s=collapse] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .s-card.min [data-s=collapse] svg.i{transform:rotate(180deg)}

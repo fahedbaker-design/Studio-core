@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.4.0';
+S.coreVer='1.5.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -99,6 +99,8 @@ S.watchInsets=function(el){const set=()=>{const r=S.insets();el.style.setPropert
 document.addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('[data-s=collapse]');
   if(c){const card=c.closest('.s-card');S.fold(card,!card.classList.contains('min'),true);return}
+  const sf=e.target.closest&&e.target.closest('[data-s=secfold]');
+  if(sf){const sec=sf.closest('.s-sec');S.foldSec(sec,!sec.classList.contains('min'));return}
   const sb=e.target.closest&&e.target.closest('.s-seg>button,.s-tabs>button');
   if(sb&&!sb.disabled){const seg=sb.parentElement;if(sb.classList.contains('on')&&!seg.dataset.toggle)return;$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b===sb));
     seg.dataset.value=sb.dataset.v||'';seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
@@ -111,6 +113,13 @@ S.fold=function(card,min,remember){const h0=card.offsetHeight;card.classList.tog
     if(!min)$$(':scope>:not(.s-top)',card).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}))}
   if(remember&&card.id)try{localStorage.setItem('studio-card-'+card.id,min?'1':'0')}catch(_){}
   document.dispatchEvent(new CustomEvent('studio:fold',{detail:{card,min}}))};
+/* fold / unfold one section of a card; the card's height follows smoothly. Remembered per data-sec key. */
+const SECK='studio-secs';let SECS={};try{SECS=JSON.parse(localStorage.getItem(SECK)||'{}')}catch(_){}
+S.secFolded=k=>!!SECS[k];
+S.foldSec=function(sec,min){const card=sec.closest('.s-card,.s-wcard')||sec.parentElement;
+  S.morph(card,()=>{sec.classList.toggle('min',min);$$('[data-s=secfold]',sec).forEach(b=>{b.dataset.tk=min?'expand':'collapse'});S.apply(sec)},{fade:false});
+  if(!min&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
+  const k=sec.dataset.sec;if(k){SECS[k]=min?1:0;try{localStorage.setItem(SECK,JSON.stringify(SECS))}catch(_){}}};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */

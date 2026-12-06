@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Studio UI</title>
-<link rel="stylesheet" href="./1/studio.css?v=1.4.0">
+<link rel="stylesheet" href="./1/studio.css?v=1.5.0">
 <style>
 /* ---- demo only ---- */
 .wrapc{display:flex;flex-direction:column}
@@ -29,7 +29,8 @@
 /* table workspace: a floating sheet with tabs; part of the workspace, so it never moves or hides */
 #tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
 .s-min #tcard{top:calc(var(--sat) + var(--m));bottom:calc(var(--sab) + var(--m))}
-#tcard>.s-top{gap:4px}
+#tcard>.s-top{gap:4px;transition:padding .28s cubic-bezier(.2,.8,.2,1)}
+.props-open:not(.s-min) #tcard>.s-top{padding-inline-end:calc(var(--cw) + var(--m) + 4px)}
 #tbl table{margin-bottom:72px}
 #tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
 #tbl th,#tbl td{height:32px;padding:0 12px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);white-space:nowrap;text-align:center}
@@ -57,7 +58,7 @@
     <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="ph" hidden></div>
     <div class="s-wcard" id="tcard" hidden>
-      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="s-vsep" style="width:1px;align-self:stretch;margin:8px 0;background:var(--line2)"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button><button class="s-btn" data-s="hideui"></button></div>
+      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="sp"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button><button class="s-btn" data-s="hideui"></button></div>
       <div class="s-wbody" id="tbl"></div>
     </div>
   </div>
@@ -97,10 +98,10 @@
   <div class="s-float s-be"><div class="s-info" id="s-ver"></div></div>
 </div>
 
-<script src="./1/icons.js?v=1.4.0"></script>
-<script src="./1/studio.js?v=1.4.0"></script>
+<script src="./1/icons.js?v=1.5.0"></script>
+<script src="./1/studio.js?v=1.5.0"></script>
 <script>
-const APP_VER='1.4.0';
+const APP_VER='1.5.0';
 const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
 const STR={
   menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
@@ -219,7 +220,7 @@ function select(k,i){const same=JSON.stringify(DV.sel)===JSON.stringify(k?{k,i}:
 /* ---- building blocks of the properties card ---- */
 const B=(icn,tk,act,cls)=>`<button class="s-btn${cls?' '+cls:''}" data-ic="${icn}" data-tk="${tk}" data-act="${act}"></button>`;
 const F=(k,key,val,unit,cls)=>`<label class="s-field${cls?' '+cls:''}"><span class="k">${esc(k)}</span><input inputmode="decimal" data-f="${key}" value="${esc(val)}">${unit?`<span class="u">${esc(unit)}</span>`:''}</label>`;
-const SEC=(title,actions,body,big)=>`<div class="s-sec"><div class="s-st"><span class="n${big?' big':''}">${esc(title)}</span>${actions||''}</div>${body}</div>`;
+const SEC=(title,actions,body,big,key)=>{const f=key&&S.secFolded(key);return `<div class="s-sec${f?' min':''}"${key?` data-sec="${key}"`:''}><div class="s-st"><span class="n${big?' big':''}">${esc(title)}</span>${actions||''}${key?`<button class="s-btn" data-s="secfold" data-ic="chevron-up" data-tk="${f?'expand':'collapse'}"></button>`:''}</div>${body}</div>`};
 const G=h=>`<div class="s-grid">${h}</div>`;
 const SEG=(k,opts,val,cls)=>`<div class="s-seg${cls?' '+cls:''}" data-k="${k}">${opts.map(o=>`<button data-v="${o[0]}" class="${String(val)===String(o[0])?'on':''}" ${o[2]?`data-tk="${o[2]}"`:''}>${o[1]}</button>`).join('')}</div>`;
 const SL=(k,key,min,max,step,val,fmt)=>`<label class="s-slider"><span class="k">${k}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-sl="${key}"><span class="v">${fmt(val)}</span></label>`;
@@ -230,19 +231,19 @@ function props(){if(mode!=='draw'){marksProps();return}const P=$('#propBody');le
   else if(s.k==='wall'){const w=D.walls[s.i],sw=v=>(MATS.find(m=>m.v===v)||MATS[0]).c;
     h=SEC(t(w.col?'column':'wall')+' '+(s.i+1),B('swap-faces','flipF','flipF')+B('split','splitW','demo')+B('trash-2','del','del','bad'),
         G(SEG('col',[[0,ic('wall'),'asWall'],[1,ic('column'),'asCol']],w.col)+SEG('ref',[['ax',ic('draw-from-axis'),'fromAxis'],['fc',ic('draw-from-face'),'fromFace']],w.ref)+empty),1)+
-      SEC(t('dims'),'',G(F('L','L',(len(w)/100).toFixed(2))+F('T','t',w.t)+B('link-2','lockP','demo')+F('H','h',w.h)+F('B','base',w.base)+empty))+
+      SEC(t('dims'),'',G(F('L','L',(len(w)/100).toFixed(2))+F('T','t',w.t)+B('link-2','lockP','demo')+F('H','h',w.h)+F('B','base',w.base)+empty),0,'w-dims')+
       SEC(t('mat'),'',G(`<button class="s-sel c2" data-act="matOut"><span class="k">${esc(t('outF'))}</span><i class="sw" style="background:${sw(w.out)}"></i><span class="v">${esc(matName(w.out))}</span>${ic('chevron-down')}</button>${B('flip-vertical-2','swapM','swapM')}`+
-        `<button class="s-sel c2" data-act="matIn"><span class="k">${esc(t('inF'))}</span><i class="sw" style="background:${sw(w.inn)}"></i><span class="v">${esc(matName(w.inn))}</span>${ic('chevron-down')}</button>${empty}`))+
+        `<button class="s-sel c2" data-act="matIn"><span class="k">${esc(t('inF'))}</span><i class="sw" style="background:${sw(w.inn)}"></i><span class="v">${esc(matName(w.inn))}</span>${ic('chevron-down')}</button>${empty}`),0,'w-mat')+
       SEC(t('hatch'),B(w.hv?'eye':'eye-off','hatchShow','hv'),G(SEG('hs',[['start',ic('align-horizontal-justify-start'),'hStart'],['mid',ic('align-horizontal-justify-center'),'hMid'],['end',ic('align-horizontal-justify-end'),'hEnd']],w.hs)+
         SEG('hp',[['running',ic('running-bond'),'running'],['stack',ic('stack-bond'),'stack']],w.hp)+empty+
-        `<div class="c2">${SL(ic('hatch'),'hk',.25,4,.25,w.hk,v=>(+v).toFixed(2)+'×')}</div>${B('rotate-ccw','reset','hkReset')}`))}
+        `<div class="c2">${SL(ic('hatch'),'hk',.25,4,.25,w.hk,v=>(+v).toFixed(2)+'×')}</div>${B('rotate-ccw','reset','hkReset')}`),0,'w-hatch')}
   else if(s.k==='door'){const o=D.doors[s.i];
     h=SEC(t('door')+' '+(s.i+1),B('copy','copy','demo')+B('move','move','demo')+B('trash-2','del','del','bad'),G(`<div class="s-seg act c2"><button data-act="flipH" data-tk="flipH">${ic('flip-horizontal-2')}</button><button data-act="flipS" data-tk="flipS">${ic('flip-vertical-2')}</button></div>${empty}`),1)+
-      SEC(t('dims'),'',G(F('W','W',o.W)+F('H','H',o.H)+B('link-2','lockP','demo')))+
-      SEC(t('opening'),'',G(`<div class="c2">${SL(ic('angle'),'ang',0,180,5,o.ang,v=>v+'°')}</div>${B('rotate-ccw','reset','angReset')}`))}
+      SEC(t('dims'),'',G(F('W','W',o.W)+F('H','H',o.H)+B('link-2','lockP','demo')),0,'d-dims')+
+      SEC(t('opening'),'',G(`<div class="c2">${SL(ic('angle'),'ang',0,180,5,o.ang,v=>v+'°')}</div>${B('rotate-ccw','reset','angReset')}`),0,'d-open')}
   else{const o=D.wins[s.i];
     h=SEC(t('window')+' '+(s.i+1),B('copy','copy','demo')+B('move','move','demo')+B('trash-2','del','del','bad'),'',1)+
-      SEC(t('dims'),'',G(F('W','W',o.W)+F('H','H',o.H)+B('link-2','lockP','demo')+F(t('sill'),'S',o.S,'','c2')+empty))}
+      SEC(t('dims'),'',G(F('W','W',o.W)+F('H','H',o.H)+B('link-2','lockP','demo')+F(t('sill'),'S',o.S,'','c2')+empty),0,'n-dims')}
   S.morph($('#cProps'),()=>{P.innerHTML=h;S.icons(P);S.apply(P)},{inner:P});undoBtns()}
 function cur(){const s=DV.sel;return s?(s.k==='wall'?D.walls:s.k==='door'?D.doors:D.wins)[s.i]:null}
 $('#propBody').addEventListener('click',e=>{if(mode!=='draw')return;const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,o=cur();
@@ -262,8 +263,8 @@ $('#propBody').addEventListener('input',e=>{const sl=e.target.dataset.sl;if(!sl|
 $('#propBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
 /* ---- navigation card ---- */
 function navDraw(){const V=['vG','vF','v3','vS','vE','vP'],I=['plan-view','plan-view','box','section','elevation','title-block'],L=['lW','lO','lR','lD'];
-  $('#navBody').innerHTML=SEC(t('views'),B('plus','add','demo'),`<div class="s-list">${V.map((v,j)=>`<button class="s-li${DV.view===v?' on':''}" data-view="${v}">${ic(I[j])}<span class="l">${esc(t(v))}</span></button>`).join('')}</div>`)+
-    SEC(t('layers'),B('layers','layers','demo'),`<div class="s-list">${L.map((l,j)=>`<div class="s-li${DV.hide[l]?' off':''}">${ic(['wall','door-open','room-and-area','ruler-dimension-line'][j])}<span class="l">${esc(t(l))}</span><button class="s-btn" data-lay="${l}" aria-label="${esc(t(l))}">${ic(DV.hide[l]?'eye-off':'eye')}</button></div>`).join('')}</div>`);
+  $('#navBody').innerHTML=SEC(t('views'),B('plus','add','demo'),`<div class="s-list">${V.map((v,j)=>`<button class="s-li${DV.view===v?' on':''}" data-view="${v}">${ic(I[j])}<span class="l">${esc(t(v))}</span></button>`).join('')}</div>`,0,'views')+
+    SEC(t('layers'),B('layers','layers','demo'),`<div class="s-list">${L.map((l,j)=>`<div class="s-li${DV.hide[l]?' off':''}">${ic(['wall','door-open','room-and-area','ruler-dimension-line'][j])}<span class="l">${esc(t(l))}</span><button class="s-btn" data-lay="${l}" aria-label="${esc(t(l))}">${ic(DV.hide[l]?'eye-off':'eye')}</button></div>`).join('')}</div>`,0,'layers');
   S.icons($('#navBody'));S.apply($('#navBody'))}
 $('#navBody').addEventListener('click',e=>{const v=e.target.closest('[data-view]'),l=e.target.closest('[data-lay]'),c=e.target.closest('[data-course]'),a=e.target.closest('[data-act=demo]');
   if(a)return demo();
@@ -320,7 +321,7 @@ function marksProps0(){const P=$('#propBody'),c=C();
       G(`<label class="s-field c2"><span class="k">${esc(t('colName'))}</span><input value="${esc(nm(col))}" data-mf="name"></label>${empty}`+
         `<label class="s-field"><span class="k">${esc(t('max'))}</span><input inputmode="decimal" value="${col.max}" data-mf="max"></label><label class="s-field"><span class="k">${esc(t('wt'))}</span><input inputmode="decimal" value="${col.wt}" data-mf="wt"><span class="u">%</span></label>${empty}`+
         `<div class="s-seg c2" data-mk="g"><button data-v="cw" class="${col.g==='cw'?'on':''}">${esc(t('cw'))}</button><button data-v="fin" class="${col.g==='fin'?'on':''}">${esc(t('fin'))}</button></div>${empty}`),1)+
-    SEC(t('stats'),B('chart-column','mSum','mdemo'),[['avg',avg.toFixed(1)],['hi',v.length?Math.max(...v):'–'],['lo',v.length?Math.min(...v):'–'],['cnt',v.length+' / '+c.st.length]].map(x=>`<div class="s-val"><span class="l">${esc(t(x[0]))}</span><span class="v">${x[1]}</span></div>`).join(''));
+    SEC(t('stats'),B('chart-column','mSum','mdemo'),[['avg',avg.toFixed(1)],['hi',v.length?Math.max(...v):'–'],['lo',v.length?Math.min(...v):'–'],['cnt',v.length+' / '+c.st.length]].map(x=>`<div class="s-val"><span class="l">${esc(t(x[0]))}</span><span class="v">${x[1]}</span></div>`).join(''),0,'m-stats');
   S.icons(P);S.apply(P)}
 $('#propBody').addEventListener('click',e=>{if(mode==='draw')return;const b=e.target.closest('[data-act]');if(b&&b.dataset.act==='mdemo')demo()});
 $('#propBody').addEventListener('change',e=>{if(mode==='draw'||MV.col==null)return;const col=C().cols[MV.col];
@@ -339,11 +340,13 @@ function foldNav(min){S.fold($('#cNav'),min)}
 function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tcard').hidden=draw;$('#fTools').classList.toggle('s-shrink',draw);if($('#app').classList.contains('s-min'))S.toggleUI(false);
   if(!first)foldNav(!draw);
   if(draw){navDraw();toolsDraw();drawPlan();props()}else{navMarks();viewMarks();toolsMarks();drawTable();marksProps()}
-  $('#pName').textContent=draw?t('project'):t('gradebook');info();S.apply();
+  $('#pName').textContent=draw?t('project'):t('gradebook');info();S.apply();propsOpen();
   if(!first)S.enter(draw?[$('#plan'),$('#cTools')]:[$('#tcard'),$('#cTools')])}
 $('#demoSeg').addEventListener('change',e=>show(e.detail.value));
 $('#bUndo').onclick=()=>mode==='draw'?undo(false):demo();$('#bRedo').onclick=()=>mode==='draw'?undo(true):demo();
 $('#bMenu').onclick=e=>S.pop(e.currentTarget,[{ic:'download',t:t('imp'),act:demo},{ic:'upload',t:t('exp'),act:demo},'-',{ic:'sliders-horizontal',t:t('set'),act:demo},{ic:'keyboard',t:t('keys'),kbd:'?',act:demo}]);
+const propsOpen=()=>$('#app').classList.toggle('props-open',mode!=='draw'&&!$('#cProps').classList.contains('min'));
+document.addEventListener('studio:fold',propsOpen);
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();
   if((e.metaKey||e.ctrlKey)&&k==='z'){undo(e.shiftKey);e.preventDefault();return}
   if(mode==='draw'&&(k==='backspace'||k==='delete')&&DV.sel){delSel();e.preventDefault()}
