@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Studio UI</title>
-<link rel="stylesheet" href="./1/studio.css?v=1.3.1">
+<link rel="stylesheet" href="./1/studio.css?v=1.4.0">
 <style>
 /* ---- demo only ---- */
 .wrapc{display:flex;flex-direction:column}
@@ -27,7 +27,8 @@
 #plan .grid{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
 #ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:var(--fl);font-weight:600;pointer-events:none}
 /* table workspace: a floating sheet with tabs; part of the workspace, so it never moves or hides */
-#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar))}
+#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
+.s-min #tcard{top:calc(var(--sat) + var(--m));bottom:calc(var(--sab) + var(--m))}
 #tcard>.s-top{gap:4px}
 #tbl table{margin-bottom:72px}
 #tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
@@ -56,7 +57,7 @@
     <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="ph" hidden></div>
     <div class="s-wcard" id="tcard" hidden>
-      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="s-vsep" style="width:1px;align-self:stretch;margin:8px 0;background:var(--line2)"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button></div>
+      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="s-vsep" style="width:1px;align-self:stretch;margin:8px 0;background:var(--line2)"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button><button class="s-btn" data-s="hideui"></button></div>
       <div class="s-wbody" id="tbl"></div>
     </div>
   </div>
@@ -72,8 +73,6 @@
     </div>
   </div>
 
-  <!-- top centre: view switch (always visible) -->
-  <div class="s-float s-tc s-keep" id="fView"><div class="s-card h" id="cView"></div></div>
 
   <!-- end: actions + properties of the selection -->
   <div class="s-float s-te">
@@ -91,16 +90,17 @@
     </div>
   </div>
 
-  <!-- bottom centre: tools; the last button hides / shows the panels and stays -->
-  <div class="s-float s-bc s-shrink"><div class="s-card h" id="cTools"></div></div>
-  <!-- bottom end: info lines + version (right in English, left in Arabic) -->
-  <div class="s-float s-be"><div class="s-info" id="s-info"></div></div>
+  <!-- bottom centre: view switch + tools; in the drawing the last button hides / shows the panels and stays with the view switch -->
+  <div class="s-float s-bc s-shrink" id="fTools"><div class="s-card h" id="cTools"></div></div>
+  <!-- bottom start: information about the open file; bottom end: app and version -->
+  <div class="s-float s-bs"><div class="s-info" id="s-info"></div></div>
+  <div class="s-float s-be"><div class="s-info" id="s-ver"></div></div>
 </div>
 
-<script src="./1/icons.js?v=1.3.1"></script>
-<script src="./1/studio.js?v=1.3.1"></script>
+<script src="./1/icons.js?v=1.4.0"></script>
+<script src="./1/studio.js?v=1.4.0"></script>
 <script>
-const APP_VER='1.3.1';
+const APP_VER='1.4.0';
 const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
 const STR={
   menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
@@ -271,12 +271,12 @@ $('#navBody').addEventListener('click',e=>{const v=e.target.closest('[data-view]
   if(l){DV.hide[l.dataset.lay]=!DV.hide[l.dataset.lay];navDraw();drawPlan()}
   if(c){MV.course=+c.dataset.course;MV.col=null;MV.cell=null;navMarks();drawTable();marksProps();info()}});
 /* ---- top centre ---- */
-function viewDraw(){$('#cView').innerHTML=`<div class="s-seg" style="width:220px">${[['plan','plan-view','plan'],['3d','box','m3d'],['split','columns-2','split'],['sec','section','secV'],['el','elevation','elV']].map(x=>`<button data-v="${x[0]}" class="${DV.mode===x[0]?'on':''}" data-tk="${x[2]}">${ic(x[1])}</button>`).join('')}</div>`;S.apply($('#cView'))}
-$('#cView').addEventListener('change',e=>{const v=e.detail&&e.detail.value;if(!v)return;DV.mode=v;$('#ph').hidden=v==='plan';$('#ph').textContent=t('in3d');drawPlan()});
+function viewSeg(){return `<div class="s-seg s-stay" id="vSeg" style="width:200px;flex:none">${[['plan','plan-view','plan'],['3d','box','m3d'],['split','columns-2','split'],['sec','section','secV'],['el','elevation','elV']].map(x=>`<button data-v="${x[0]}" class="${DV.mode===x[0]?'on':''}" data-tk="${x[2]}">${ic(x[1])}</button>`).join('')}</div><span class="s-vsep"></span>`}
+$('#cTools').addEventListener('change',e=>{if(!e.target.closest('#vSeg'))return;const v=e.detail&&e.detail.value;if(!v)return;DV.mode=v;$('#ph').hidden=v==='plan';$('#ph').textContent=t('in3d');drawPlan()});
 /* ---- tools ---- */
 function toolsDraw(){const T=[['sel','mouse-pointer-2','tSel'],'|',['wall','wall','tWall'],['col','column','tCol'],['door','door-open','tDoor'],['win','window','tWin'],['floor','floor','tFloor'],['stair','stairs','tStair'],'|',['furn','sofa','tFurn'],['dim','ruler-dimension-line','tDim'],['cut','section-line','tCut'],['cam','camera','tCam']];
-  $('#cTools').innerHTML=T.map(x=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
-function hideBtn(){const min=$('#app').classList.contains('s-min');return `<span class="s-vsep"></span><button class="s-btn${min?' on':''}" data-s="hideui" data-ic="${min?'minimize':'maximize'}" data-tk="${min?'showUI':'hideUI'}"></button>`}
+  $('#cTools').innerHTML=viewSeg()+T.map(x=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
+function hideBtn(){const min=$('#app').classList.contains('s-min');return `<span class="s-vsep s-stay"></span><button class="s-btn${min?' on':''}" data-s="hideui" data-ic="${min?'minimize':'maximize'}" data-tk="${min?'showUI':'hideUI'}"></button>`}
 $('#cTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;if(mode!=='draw'){if(b.dataset.tool!=='sel')demo();return}
   DV.tool=b.dataset.tool;$$('#cTools [data-tool]').forEach(x=>x.classList.toggle('on',x===b))});
 /* ======================= table demo ======================= */
@@ -331,16 +331,16 @@ function viewMarks(){$('#tabs').innerHTML=['shG','shP','shR','shA'].map(k=>`<but
 $('#tabs').addEventListener('change',e=>{MV.sheet=e.detail.value;drawTable();S.enter($('#tbl').firstElementChild);marksProps()});
 $('#tcard').addEventListener('click',e=>{const b=e.target.closest('[data-act=mdemo]');if(b)demo()});
 function toolsMarks(){const T=[['sel','mouse-pointer-2','mSel'],'|',['stu','user-plus','mStu'],['col','between-vertical-start','mCol'],['grp','scale','mGrp'],'|',['pad','calculator','mPad'],'|',['sd','chart-bell-curve','mSd'],['lock','lock-keyhole','mLock']];
-  $('#cTools').innerHTML=T.map((x,j)=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${j?'':' on'}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
+  $('#cTools').innerHTML=T.map((x,j)=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${j?'':' on'}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('');S.icons($('#cTools'));S.apply($('#cTools'))}
 /* ======================= switching between the two demo screens ======================= */
 let mode='draw';
 function info(){if(mode==='draw')S.info([t('floors')+' · '+t('layersN'),(D.walls.length+D.doors.length+D.wins.length)+' '+t('elements')]);else S.info([C().n+' '+t('students')+' · '+C().cols.length+' '+t('cols')])}
 function foldNav(min){S.fold($('#cNav'),min)}
-function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tcard').hidden=draw;$('#fView').hidden=!draw;
+function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tcard').hidden=draw;$('#fTools').classList.toggle('s-shrink',draw);if($('#app').classList.contains('s-min'))S.toggleUI(false);
   if(!first)foldNav(!draw);
-  if(draw){navDraw();viewDraw();toolsDraw();drawPlan();props()}else{navMarks();viewMarks();toolsMarks();drawTable();marksProps()}
+  if(draw){navDraw();toolsDraw();drawPlan();props()}else{navMarks();viewMarks();toolsMarks();drawTable();marksProps()}
   $('#pName').textContent=draw?t('project'):t('gradebook');info();S.apply();
-  if(!first)S.enter(draw?[$('#plan'),$('#fView'),$('#cTools')]:[$('#tcard'),$('#cTools')])}
+  if(!first)S.enter(draw?[$('#plan'),$('#cTools')]:[$('#tcard'),$('#cTools')])}
 $('#demoSeg').addEventListener('change',e=>show(e.detail.value));
 $('#bUndo').onclick=()=>mode==='draw'?undo(false):demo();$('#bRedo').onclick=()=>mode==='draw'?undo(true):demo();
 $('#bMenu').onclick=e=>S.pop(e.currentTarget,[{ic:'download',t:t('imp'),act:demo},{ic:'upload',t:t('exp'),act:demo},'-',{ic:'sliders-horizontal',t:t('set'),act:demo},{ic:'keyboard',t:t('keys'),kbd:'?',act:demo}]);

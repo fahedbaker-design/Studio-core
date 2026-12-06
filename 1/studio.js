@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.2.0';
+S.coreVer='1.4.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -69,7 +69,7 @@ S.toggleUI=function(force){const a=$('.s-app')||document.body;const min=force==n
   $$('[data-s=hideui]').forEach(b=>{b.dataset.ic=min?'minimize':'maximize';b.dataset.tk=min?'showUI':'hideUI';b.classList.toggle('on',min)});fillIcons();S.apply();
   if(motionOK())bars.forEach(({c,w})=>{const w1=c.offsetWidth;if(w===w1)return;c.style.overflow='hidden';
     const an=c.animate([{width:w+'px'},{width:w1+'px'}],{duration:300,easing:EASE});an.onfinish=an.oncancel=()=>{c.style.overflow=''};
-    if(!min)$$(':scope>:not([data-s=hideui])',c).forEach((x,i,L)=>{const k=L.length-1-i;x.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:220,delay:60+k*18,easing:EASE,fill:'backwards'})})});
+    if(!min)$$(':scope>:not([data-s=hideui]):not(.s-stay)',c).forEach((x,i,L)=>{const k=L.length-1-i;x.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:220,delay:60+k*18,easing:EASE,fill:'backwards'})})});
   document.dispatchEvent(new CustomEvent('studio:ui',{detail:{min}}))};
 /* change what is inside an element and let its size follow smoothly (properties card when the selection changes, etc.) */
 S.morph=function(el,fn,o){o=o||{};if(!el||!motionOK()){fn();return}const h0=el.offsetHeight,w0=el.offsetWidth;fn();const h1=el.offsetHeight,w1=el.offsetWidth;
@@ -123,7 +123,8 @@ S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createEle
     b.innerHTML=(it.sw?'<i class="sw" style="background:'+esc(it.sw)+'"></i>':'')+(it.ic?S.ic(it.ic):'')+'<span class="l">'+esc(it.t)+'</span>'+(it.kbd&&!opt.h?'<span class="kbd">'+esc(it.kbd)+'</span>':'');
     b.onclick=ev=>{ev.stopPropagation();S.closePop();if(it.act)it.act()};p.appendChild(b)});
   document.body.appendChild(p);popEl=p;popClose=opt.onClose||null;
-  const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight;let x,y;
+  let w=p.offsetWidth,h=p.offsetHeight,x,y;const W=innerWidth,H=innerHeight;
+  if(at&&at.getBoundingClientRect&&opt.match){const r0=at.getBoundingClientRect();p.style.minWidth=r0.width+'px';p.style.maxWidth=Math.max(r0.width,320)+'px';w=p.offsetWidth;h=p.offsetHeight}
   if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=document.documentElement.dir==='rtl'?r.right-w:r.left;y=r.bottom+6;if(y+h>H-8)y=r.top-h-6;
     if(opt.side){x=document.documentElement.dir==='rtl'?r.left-w-6:r.right+6;y=r.top}}
   else{x=at.x-w/2;y=at.y-h-14;if(y<8)y=at.y+14}
@@ -132,7 +133,7 @@ S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createEle
 document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target))S.closePop()},true);
 
 /* select field: <button class="s-sel" data-sel="key"> — the app gives the list through S.select(btn, items, value, onPick) */
-S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it.sw,ic:it.ic,on:String(it.v)===String(value),act:()=>onPick(it.v,it)})))};
+S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it.sw,ic:it.ic,on:String(it.v)===String(value),act:()=>onPick(it.v,it)})),{match:true})};
 
 /* ---------- dialog ---------- */
 let veil=null;
@@ -151,7 +152,8 @@ S.toast=function(msg,actions,ms){$$('.s-toast').forEach(x=>x.remove());clearTime
 
 /* ---------- info lines + version (bottom start of the workspace) ---------- */
 let APP='',VER='';
-S.info=function(lines){const e=$('#s-info');if(!e)return;e.innerHTML=(lines||[]).map(l=>'<span>'+esc(l)+'</span>').join('')+'<b>'+esc(APP+' '+VER)+'</b>'};
+S.info=function(lines){const e=$('#s-info'),v=$('#s-ver');if(!e)return;const L=(lines||[]).map(l=>'<span>'+esc(l)+'</span>').join('');
+  if(v){e.innerHTML=L;e.hidden=!L;v.innerHTML='<b>'+esc(APP+' '+VER)+'</b>'}else e.innerHTML=L+'<b>'+esc(APP+' '+VER)+'</b>'};
 
 /* ---------- tooltips: hover 0.4 s (mouse), or long press 0.5 s (finger, Pencil) without running the button ---------- */
 (function(){let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;

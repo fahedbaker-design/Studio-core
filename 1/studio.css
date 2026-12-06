@@ -182,7 +182,7 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 .s-pop{position:fixed;z-index:60;background:var(--menu);color:var(--menuink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:1px;
   box-shadow:0 10px 30px rgba(0,0,0,.28);min-width:180px;max-width:min(320px,92vw);max-height:70dvh;overflow:auto}
 .s-pop.h{flex-direction:row;min-width:0}
-.s-pop>button{height:var(--c);border:0;background:transparent;border-radius:var(--rb);display:flex;align-items:center;gap:10px;padding-inline:8px 12px;color:inherit;white-space:nowrap;text-align:start}
+.s-pop>button{height:var(--c);min-width:0;border:0;background:transparent;border-radius:var(--rb);display:flex;align-items:center;gap:10px;padding-inline:8px 12px;color:inherit;white-space:nowrap;text-align:start}
 .s-pop.h>button{flex-direction:column;justify-content:center;gap:3px;height:auto;min-height:48px;padding:6px 10px;font-size:var(--fx)}
 .s-pop>button:hover,.s-pop>button:focus-visible{background:var(--menuh);outline:0}
 .s-pop>button.on{background:var(--menuh);font-weight:600}
@@ -238,7 +238,7 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 .s-wbody{flex:1;min-height:0;overflow:auto;position:relative}
 /* ---- 1.2: hide-panels button lives in the toolbar; when panels are hidden the toolbar shrinks to that button ---- */
 .s-min .s-float.s-shrink{opacity:1;pointer-events:auto}
-.s-min .s-shrink .s-card.h>:not([data-s=hideui]){display:none}
+.s-min .s-shrink .s-card.h>:not([data-s=hideui]):not(.s-stay){display:none}
 /* ---- 1.2: motion ---- */
 [data-s=collapse] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .s-card.min [data-s=collapse] svg.i{transform:rotate(180deg)}
