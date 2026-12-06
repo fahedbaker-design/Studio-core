@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Studio UI</title>
-<link rel="stylesheet" href="./1/studio.css?v=1.5.0">
+<link rel="stylesheet" href="./1/studio.css?v=1.5.1">
 <style>
 /* ---- demo only ---- */
 .wrapc{display:flex;flex-direction:column}
@@ -29,8 +29,7 @@
 /* table workspace: a floating sheet with tabs; part of the workspace, so it never moves or hides */
 #tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
 .s-min #tcard{top:calc(var(--sat) + var(--m));bottom:calc(var(--sab) + var(--m))}
-#tcard>.s-top{gap:4px;transition:padding .28s cubic-bezier(.2,.8,.2,1)}
-.props-open:not(.s-min) #tcard>.s-top{padding-inline-end:calc(var(--cw) + var(--m) + 4px)}
+#tcard>.s-top{gap:4px}
 #tbl table{margin-bottom:72px}
 #tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
 #tbl th,#tbl td{height:32px;padding:0 12px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);white-space:nowrap;text-align:center}
@@ -98,10 +97,10 @@
   <div class="s-float s-be"><div class="s-info" id="s-ver"></div></div>
 </div>
 
-<script src="./1/icons.js?v=1.5.0"></script>
-<script src="./1/studio.js?v=1.5.0"></script>
+<script src="./1/icons.js?v=1.5.1"></script>
+<script src="./1/studio.js?v=1.5.1"></script>
 <script>
-const APP_VER='1.5.0';
+const APP_VER='1.5.1';
 const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
 const STR={
   menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
