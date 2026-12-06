@@ -1,0 +1,260 @@
+/* Studio Core 1 — shared behaviour for every Studio app.
+   Load after icons.js:  <link rel="stylesheet" href="…/studio-core/1/studio.css">
+                         <script src="…/studio-core/1/icons.js"></script><script src="…/studio-core/1/studio.js"></script>
+   Then: Studio.init({app:'Draw', ver:APP_VER, strings:{…}})
+   Everything here was first built and tested in Grade (3.4.3–3.4.4) and Marks (1.1–1.4) and is moved here unchanged in behaviour. */
+(function(){'use strict';
+const S={};window.Studio=S;
+const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+S.$=$;S.$$=$$;S.esc=esc;
+S.coreVer='1.0.0';
+
+/* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
+const UIK='studio-ui';
+let UI={lang:'ar',theme:'light'};
+try{Object.assign(UI,JSON.parse(localStorage.getItem(UIK)||'{}'))}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
+
+/* ---------- strings ---------- */
+const CORE_STR={
+  undo:['تراجع','Undo'],undoD:['يلغي آخر تعديل · ⌘Z','Reverses the last change · ⌘Z'],
+  redo:['إعادة','Redo'],redoD:['يعيد ما تراجعت عنه · ⇧⌘Z','Brings back what you undid · ⇧⌘Z'],
+  theme:['المظهر','Appearance'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
+  lang:['اللغة','Language'],langD:['العربية أو الإنجليزية، لكل تطبيقات Studio','Arabic or English, for every Studio app'],
+  notes:['ملاحظات التعديل','Notes for changes'],notesD:['اكتب ما تريد تغييره، فيصل إلى Claude عبر GitHub','Write what you want changed; it reaches Claude through GitHub'],
+  hideUI:['إخفاء اللوحات','Hide panels'],hideUID:['مساحة العمل كاملة · ⌘\\','Full workspace · ⌘\\'],
+  showUI:['إظهار اللوحات','Show panels'],
+  collapse:['طي','Collapse'],expand:['فتح','Expand'],
+  close:['إغلاق','Close'],more:['المزيد','More'],
+  nWhat:['ما الذي تريد تغييره؟','What do you want changed?'],nAdd:['إضافة','Add'],nNone:['لا ملاحظات بعد.','No notes yet.'],
+  nSent:['وصلت','Sent'],nWait:['لم تُرسل بعد','Not sent yet'],nDone:['نُفّذت','Done'],
+  nCopy:['نسخ الكل','Copy all'],nCopied:['نُسخت الملاحظات','Notes copied'],nNoCopy:['تعذّر النسخ','Could not copy'],
+  nKey:['مفتاح GitHub','GitHub key'],nKeyD:['يُلصق مرة واحدة، ويعمل في كل تطبيقات Studio على هذا الموقع. نفس مفتاح Organize.','Paste once; it works in every Studio app on this site. Same key as Organize.'],
+  nKeyOk:['المفتاح محفوظ','Key saved'],nNoKey:['بلا مفتاح: الملاحظات تبقى على الجهاز','No key: notes stay on this device'],
+  nSending:['جارٍ الإرسال…','Sending…'],nSendOk:['وصلت الملاحظات إلى GitHub','Notes reached GitHub'],nSendBad:['تعذّر الإرسال، ستُرسل لاحقًا','Could not send; will retry later'],
+  nDel:['حذف','Delete'],save:['حفظ','Save'],
+  newVer:['نسخة جديدة','New version'],update:['تحديث','Update'],later:['لاحقًا','Later']
+};
+let STR={};
+S.lang=()=>UI.lang;S.theme=()=>UI.theme;
+S.t=k=>{const s=STR[k]||CORE_STR[k];if(!s)return k;return Array.isArray(s)?(UI.lang==='en'?s[1]:s[0]):(s[UI.lang]||s.ar||k)};
+S.tr=(ar,en)=>UI.lang==='en'?en:ar;
+S.tip=k=>{const d=STR[k+'D']||CORE_STR[k+'D'];return S.t(k)+'|'+(d?S.t(k+'D'):'')};
+/* fill [data-t] text, [data-tk] tooltips (name|what it does) and aria-labels */
+S.apply=function(root){root=root||document;
+  $$('[data-t]',root).forEach(e=>{e.textContent=S.t(e.dataset.t)});
+  $$('[data-tk]',root).forEach(e=>{e.dataset.tip=S.tip(e.dataset.tk);e.setAttribute('aria-label',S.t(e.dataset.tk))});
+  $$('[data-ph]',root).forEach(e=>{e.placeholder=S.t(e.dataset.ph)})};
+
+/* ---------- icons ---------- */
+S.ic=(n,cls)=>{const b=(window.STUDIO_ICONS||{})[n];return '<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(b||'')+'</svg>'};
+const fillIcons=root=>$$('[data-ic]',root||document).forEach(e=>{if(e.dataset.icDone===e.dataset.ic)return;const old=e.querySelector(':scope>svg.i');const t=document.createElement('template');t.innerHTML=S.ic(e.dataset.ic);if(old)old.replaceWith(t.content);else e.prepend(t.content);e.dataset.icDone=e.dataset.ic});
+S.icons=fillIcons;
+
+/* ---------- language, theme, panels ---------- */
+let onLang=null,onTheme=null;
+S.setLang=function(l){UI.lang=l==='en'?'en':'ar';saveUI();const h=document.documentElement;h.lang=UI.lang;h.dir=UI.lang==='en'?'ltr':'rtl';
+  S.apply();themeBtns();if(onLang)onLang(UI.lang)};
+const themeBtns=()=>$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});
+S.setTheme=function(t){UI.theme=t==='dark'?'dark':'light';saveUI();document.documentElement.dataset.theme=UI.theme;
+  let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
+  m.content=getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim()||'#ececeb';themeBtns();if(onTheme)onTheme(UI.theme)};
+S.toggleUI=function(force){const a=$('.s-app')||document.body;const min=force==null?!a.classList.contains('s-min'):!!force;a.classList.toggle('s-min',min);
+  $$('[data-s=hideui]').forEach(b=>{b.dataset.ic=min?'minimize':'maximize';b.dataset.tk=min?'showUI':'hideUI';b.classList.toggle('on',min)});fillIcons();S.apply();
+  document.dispatchEvent(new CustomEvent('studio:ui',{detail:{min}}))};
+
+/* ---------- workspace insets: how much of each side the floating cards cover (so tables and lists can keep content clear of them) ---------- */
+S.insets=function(){const r={top:0,bottom:0,start:0,end:0},W=innerWidth,H=innerHeight,rtl=document.documentElement.dir==='rtl';
+  const a=$('.s-app');if(a&&a.classList.contains('s-min'))return r;
+  $$('.s-float').forEach(f=>{if(!f.offsetParent||f.classList.contains('s-keep')&&!f.classList.contains('s-cover'))return;const b=f.getBoundingClientRect();if(!b.width)return;
+    const left=b.right+12,right=W-b.left+12;
+    /* portrait: a short side card (folded, or with little in it) only covers the top; a tall one covers its side */
+    if(f.matches('.s-ts,.s-te')&&H>W&&b.height<H*.4)r.top=Math.max(r.top,b.bottom+12);
+    else if(f.matches('.s-ts')){rtl?(r.start=Math.max(r.start,right)):(r.start=Math.max(r.start,left))}
+    else if(f.matches('.s-te')){rtl?(r.end=Math.max(r.end,left)):(r.end=Math.max(r.end,right))}
+    else if(f.matches('.s-tc'))r.top=Math.max(r.top,b.bottom+12);
+    else if(f.matches('.s-bc,.s-bs,.s-be'))r.bottom=Math.max(r.bottom,H-b.top+12)});
+  return r};
+/* keep CSS variables --in-top/--in-bottom/--in-start/--in-end up to date on an element (e.g. a table's scroll box) */
+S.watchInsets=function(el){const set=()=>{const r=S.insets();el.style.setProperty('--in-top',r.top+'px');el.style.setProperty('--in-bottom',r.bottom+'px');el.style.setProperty('--in-start',r.start+'px');el.style.setProperty('--in-end',r.end+'px')};
+  const ro=new ResizeObserver(()=>requestAnimationFrame(set));$$('.s-float').forEach(f=>ro.observe(f));addEventListener('resize',set);document.addEventListener('studio:ui',()=>setTimeout(set,200));
+  new MutationObserver(()=>requestAnimationFrame(set)).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});set();return set};
+
+/* ---------- cards: collapse; segmented controls ---------- */
+document.addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('[data-s=collapse]');
+  if(c){const card=c.closest('.s-card');const min=!card.classList.contains('min');card.classList.toggle('min',min);c.dataset.ic=min?'chevron-down':'chevron-up';c.dataset.tk=min?'expand':'collapse';fillIcons(c.parentElement);S.apply(c.parentElement);
+    if(card.id)try{const k='studio-card-'+card.id;localStorage.setItem(k,min?'1':'0')}catch(_){}return}
+  const sb=e.target.closest&&e.target.closest('.s-seg>button');
+  if(sb&&!sb.disabled){const seg=sb.parentElement;if(sb.classList.contains('on')&&!seg.dataset.toggle)return;$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b===sb));
+    seg.dataset.value=sb.dataset.v||'';seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
+  const s=e.target.closest&&e.target.closest('[data-s]');if(!s)return;
+  const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes()});
+S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
+
+/* ---------- pop-up menu ---------- */
+let popEl=null,popClose=null;
+S.closePop=function(){if(popEl){popEl.remove();popEl=null;const f=popClose;popClose=null;if(f)f()}};
+/* at: an element (menu opens below/beside it) or {x,y}; items: [{ic,t,kbd,on,bad,act}] or '-' for a divider; opt.h = horizontal strip */
+S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createElement('div');p.className='s-pop'+(opt.h?' h':'');p.setAttribute('role','menu');
+  items.forEach((it,i)=>{if(it==='-'){p.appendChild(document.createElement('hr'));return}const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');
+    if(it.on)b.classList.add('on');if(it.bad)b.classList.add('bad');
+    b.innerHTML=(it.sw?'<i class="sw" style="background:'+esc(it.sw)+'"></i>':'')+(it.ic?S.ic(it.ic):'')+'<span class="l">'+esc(it.t)+'</span>'+(it.kbd&&!opt.h?'<span class="kbd">'+esc(it.kbd)+'</span>':'');
+    b.onclick=ev=>{ev.stopPropagation();S.closePop();if(it.act)it.act()};p.appendChild(b)});
+  document.body.appendChild(p);popEl=p;popClose=opt.onClose||null;
+  const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight;let x,y;
+  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=document.documentElement.dir==='rtl'?r.right-w:r.left;y=r.bottom+6;if(y+h>H-8)y=r.top-h-6;
+    if(opt.side){x=document.documentElement.dir==='rtl'?r.left-w-6:r.right+6;y=r.top}}
+  else{x=at.x-w/2;y=at.y-h-14;if(y<8)y=at.y+14}
+  p.style.left=Math.max(8,Math.min(W-w-8,x))+'px';p.style.top=Math.max(8,Math.min(H-h-8,y))+'px';
+  const first=p.querySelector('button');if(first&&opt.focus)first.focus();return p};
+document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target))S.closePop()},true);
+
+/* select field: <button class="s-sel" data-sel="key"> — the app gives the list through S.select(btn, items, value, onPick) */
+S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it.sw,ic:it.ic,on:String(it.v)===String(value),act:()=>onPick(it.v,it)})))};
+
+/* ---------- dialog ---------- */
+let veil=null;
+S.closeSheet=function(){if(veil){veil.remove();veil=null}};
+S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.className='s-veil';
+  v.innerHTML='<div class="s-sheet" role="dialog" aria-modal="true"><div class="s-head"><span class="s-title">'+esc(o.title||'')+'</span><button class="s-btn q" data-x data-tk="close">'+S.ic('x')+'</button></div><div class="b">'+(o.body||'')+'</div>'+(o.foot?'<div class="f">'+o.foot+'</div>':'')+'</div>';
+  document.body.appendChild(v);veil=v;S.apply(v);fillIcons(v);
+  v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]'))S.closeSheet()});
+  if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
+
+/* ---------- toast ---------- */
+let toastT=0;
+S.toast=function(msg,actions,ms){$$('.s-toast').forEach(x=>x.remove());clearTimeout(toastT);const d=document.createElement('div');d.className='s-toast';d.setAttribute('role','status');
+  d.innerHTML='<span>'+esc(msg)+'</span>';(actions||[]).forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>{d.remove();a[1]()};d.appendChild(b)});
+  document.body.appendChild(d);toastT=setTimeout(()=>d.remove(),ms||(actions&&actions.length?6000:2600))};
+
+/* ---------- info lines + version (bottom start of the workspace) ---------- */
+let APP='',VER='';
+S.info=function(lines){const e=$('#s-info');if(!e)return;e.innerHTML=(lines||[]).map(l=>'<span>'+esc(l)+'</span>').join('')+'<b>'+esc(APP+' '+VER)+'</b>'};
+
+/* ---------- tooltips: hover 0.4 s (mouse), or long press 0.5 s (finger, Pencil) without running the button ---------- */
+(function(){let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;
+  const box=()=>{let x=$('#s-tip');if(!x){x=document.createElement('div');x.id='s-tip';x.className='s-tip';x.hidden=true;x.setAttribute('role','tooltip');document.body.appendChild(x)}return x};
+  const show=el=>{if(!el.isConnected)return;const v=el.dataset.tip;if(!v)return;const i=v.indexOf('|'),a=i<0?v:v.slice(0,i),b=i<0?'':v.slice(i+1),x=box();
+    x.innerHTML='<b>'+esc(a)+'</b>'+(b?esc(b):'');x.hidden=false;const r=el.getBoundingClientRect(),w=x.offsetWidth,h=x.offsetHeight;let y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;
+    x.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';x.style.top=Math.max(8,y)+'px';hFor=el;hPend=null};
+  const hide=()=>{clearTimeout(hT);hFor=hPend=null;const x=$('#s-tip');if(x)x.hidden=true};S.hideTip=hide;
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||hLp)return;const el=e.target.closest&&e.target.closest('[data-tip]');if(!el||el===hFor||el===hPend)return;clearTimeout(hT);hPend=el;hT=setTimeout(()=>show(el),400)});
+  document.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;if(hPend===el){clearTimeout(hT);hPend=null}if(hFor===el)hide()});
+  document.addEventListener('pointerdown',e=>{hEat=false;hide();if(hLp){clearTimeout(hLp.t);hLp=null}const el=e.target.closest&&e.target.closest('[data-tip]');if(!el)return;
+    hLp={el,id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(()=>{if(!hLp)return;hLp=null;show(el);hEat=true;setTimeout(()=>{if(hFor===el)hide()},3500)},500)}},true);
+  document.addEventListener('pointermove',e=>{if(hLp&&hLp.id===e.pointerId&&Math.hypot(e.clientX-hLp.x,e.clientY-hLp.y)>10){clearTimeout(hLp.t);hLp=null}},true);
+  const end=e=>{if(hLp&&hLp.id===e.pointerId){clearTimeout(hLp.t);hLp=null}};document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+  document.addEventListener('click',e=>{if(hEat){hEat=false;e.preventDefault();e.stopPropagation()}},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))e.preventDefault()});
+  addEventListener('scroll',()=>{if(hFor)hide()},true);document.addEventListener('keydown',hide,true)})();
+
+/* ---------- keep the page still on iPad, and make every button answer the first tap (Grade 3.4.3) ---------- */
+let stageSel='.s-stage';
+(function(){const canScroll=el=>{for(let e=el;e&&e!==document.documentElement;e=e.parentElement){if(e.matches('input,textarea,select'))return e;const cs=getComputedStyle(e);
+    if((/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+1)||(/(auto|scroll)/.test(cs.overflowX)&&e.scrollWidth>e.clientWidth+1))return e}return null};
+  let x0=0,y0=0,box=null;
+  document.addEventListener('touchstart',e=>{box=e.touches.length===1?canScroll(e.target):null;x0=e.touches[0]?e.touches[0].clientX:0;y0=e.touches[0]?e.touches[0].clientY:0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(e.touches.length!==1)return;if(Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)<10)return;if(!box){if(e.cancelable)e.preventDefault();return}
+    if(box.matches('input,textarea,select'))return;const dy=e.touches[0].clientY-y0,top=box.scrollTop<=0,end=box.scrollTop+box.clientHeight>=box.scrollHeight-1;
+    if(box.scrollHeight>box.clientHeight+1&&box.scrollWidth<=box.clientWidth+1&&((top&&dy>0)||(end&&dy<0))&&e.cancelable)e.preventDefault()},{passive:false});
+  const TAP='button,[data-act],[data-tool],label.sw';let tap=null,pend=null,justSyn=null;
+  document.addEventListener('pointerdown',e=>{tap=null;if(e.pointerType==='mouse')return;const el=e.target.closest&&e.target.closest(TAP);if(!el||el.disabled)return;
+    const st=el.closest(stageSel);if(st&&!el.closest('.s-float'))return;tap={el,id:e.pointerId,x:e.clientX,y:e.clientY}},true);
+  document.addEventListener('pointerup',e=>{const t=tap;tap=null;if(!t||t.id!==e.pointerId||Math.hypot(e.clientX-t.x,e.clientY-t.y)>12||!t.el.isConnected||t.el.disabled)return;
+    const el=t.el;pend=el;setTimeout(()=>{if(pend!==el)return;pend=null;if(!el.isConnected||el.disabled)return;justSyn={el,t:Date.now()};el.click()},120)},true);
+  document.addEventListener('pointercancel',e=>{if(tap&&tap.id===e.pointerId)tap=null},true);
+  document.addEventListener('click',e=>{if(!e.isTrusted)return;if(pend&&pend.contains(e.target))pend=null;
+    if(justSyn&&Date.now()-justSyn.t<700&&justSyn.el.contains(e.target)){justSyn=null;e.preventDefault();e.stopPropagation()}},true);
+  ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+  document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))window.scrollTo(0,0)},60))})();
+
+/* ---------- keys ---------- */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(popEl){S.closePop();e.preventDefault();return}if(veil){S.closeSheet();e.preventDefault();return}}
+  if((e.metaKey||e.ctrlKey)&&e.key==='\\'){S.toggleUI();e.preventDefault()}});
+
+/* ---------- updates (Grade 3.4.4): a fresh launch gets the newest files; on return to the app, check once ---------- */
+S.registerSW=function(url){if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',()=>{navigator.serviceWorker.register(url||'./sw.js',{updateViaCache:'none'}).catch(()=>{})});
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}};
+let beforeReload=null;
+function watchUpdates(){let last=0,shown=false;
+  async function check(){if(shown||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
+    try{const t=await(await fetch('./index.html?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/APP_VER\s*=\s*['"]([^'"]+)['"]/);
+      if(!m||m[1]===VER)return;shown=true;try{const r=await navigator.serviceWorker.getRegistration();if(r)r.update()}catch(_){}
+      const b=document.createElement('div');b.className='s-upd';b.setAttribute('role','status');
+      b.innerHTML='<span>'+esc(S.t('newVer'))+' '+esc(m[1])+'</span><button type="button" class="go">'+esc(S.t('update'))+'</button><button type="button" class="x" aria-label="'+esc(S.t('later'))+'">'+S.ic('x')+'</button>';
+      b.querySelector('.go').onclick=()=>{try{if(beforeReload)beforeReload()}catch(_){}location.reload()};b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}catch(_){}}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+  addEventListener('pageshow',e=>{if(e.persisted)check()})}
+
+/* ---------- GitHub key: one key for every Studio app on this site (falls back to the key already saved in Organize) ---------- */
+const GHK='studio-gh',GH='https://api.github.com';
+S.gh=function(){let g={};try{g=JSON.parse(localStorage.getItem(GHK)||'{}')}catch(e){}
+  if(!g.token){try{const o=JSON.parse(localStorage.getItem('organize-db')||'{}');const og=o&&o.set&&o.set.gh;if(og&&og.token)g={token:og.token,owner:og.owner,repo:og.repo}}catch(e){}}
+  g.owner=g.owner||'fahedbaker-design';g.repo=g.repo||'organize-inbox';return g};
+S.setGh=function(token){const g=S.gh();g.token=String(token||'').trim();try{localStorage.setItem(GHK,JSON.stringify(g))}catch(e){}};
+const b64=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+S.ghFile=async function(path){const g=S.gh();if(!g.token)throw new Error('nokey');
+  const r=await fetch(GH+'/repos/'+g.owner+'/'+g.repo+'/contents/'+path,{headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
+  if(r.status===404)return{sha:null,text:null};if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();return{sha:j.sha,text:unb64(j.content)}};
+S.ghPut=async function(path,text,sha,msg){const g=S.gh();if(!g.token)throw new Error('nokey');
+  const r=await fetch(GH+'/repos/'+g.owner+'/'+g.repo+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+    body:JSON.stringify({message:msg||('Studio '+path),content:b64(text),sha:sha||undefined})});if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()};
+
+/* ---------- notes for changes: kept on the device, and sent to notes.json in the inbox repo so Claude reads them ---------- */
+const NK='studio-notes';
+const notesAll=()=>{try{return JSON.parse(localStorage.getItem(NK)||'[]')}catch(e){return[]}};
+const notesSet=L=>{try{localStorage.setItem(NK,JSON.stringify(L))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let sending=false;
+S.sendNotes=async function(quiet){const L=notesAll(),wait=L.filter(n=>!n.sent);if(!wait.length||sending||!navigator.onLine||!S.gh().token)return false;sending=true;
+  try{for(let k=0;k<3;k++){const f=await S.ghFile('notes.json');let o={notes:[]};try{if(f.text)o=JSON.parse(f.text)}catch(e){}o.notes=o.notes||[];
+      const have=new Set(o.notes.map(n=>n.id));wait.forEach(n=>{if(!have.has(n.id))o.notes.push({id:n.id,app:n.app,ver:n.ver,d:n.d,t:n.t,done:null})});
+      try{await S.ghPut('notes.json',JSON.stringify(o,null,1),f.sha,'Studio notes from '+APP);break}catch(e){if(e.status!==409&&e.status!==422||k===2)throw e}}
+    const ids=new Set(wait.map(n=>n.id));notesSet(notesAll().map(n=>ids.has(n.id)?Object.assign(n,{sent:1}):n));if(!quiet)S.toast(S.t('nSendOk'));return true}
+  catch(e){if(!quiet)S.toast(S.t('nSendBad'));return false}finally{sending=false;const d=$('#s-notes');if(d)d.dispatchEvent(new Event('redraw'))}};
+/* which notes Claude has already built (done = version) */
+async function pullDone(){try{const f=await S.ghFile('notes.json');if(!f.text)return;const o=JSON.parse(f.text),m={};(o.notes||[]).forEach(n=>{if(n.done)m[n.id]=n.done});
+  notesSet(notesAll().map(n=>m[n.id]?Object.assign(n,{done:m[n.id],sent:1}):n))}catch(e){}}
+S.notes=function(){const own=()=>notesAll().filter(n=>n.app===APP);
+  const sh=S.sheet({title:S.t('notes'),body:
+    '<textarea class="s-text" id="s-nT" dir="auto" data-ph="nWhat"></textarea>'+
+    '<div class="s-row" style="justify-content:space-between"><span class="s-badge" id="s-nK"></span><button class="s-btn w dark" id="s-nAdd">'+S.ic('send')+'<span data-t="nAdd"></span></button></div>'+
+    '<div class="s-notes" id="s-notes"></div>'+
+    '<details id="s-nKey"><summary class="s-sub" style="cursor:pointer" data-t="nKey"></summary><div class="s-hint" data-t="nKeyD"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></details>',
+    foot:'<button class="s-btn w" id="s-nCopy">'+S.ic('copy')+'<span data-t="nCopy"></span></button>',
+    onOpen:d=>{const list=d.querySelector('#s-notes');
+      const draw=()=>{const L=own().slice().reverse(),g=S.gh();
+        d.querySelector('#s-nK').innerHTML=g.token?'':esc(S.t('nNoKey'));
+        list.innerHTML=L.length?L.map(n=>'<div class="s-note"><span class="t" dir="auto">'+esc(n.t)+'</span><span class="m">'+esc(n.d)+'<br><span class="s-badge'+(n.sent?' ok':'')+'">'+esc(n.done?S.t('nDone')+' '+n.done:n.sent?S.t('nSent'):S.t('nWait'))+'</span></span>'+(n.sent?'':'<button class="s-btn" data-nd="'+esc(n.id)+'" data-tk="nDel">'+S.ic('trash-2')+'</button>')+'</div>').join(''):'<div class="s-hint">'+esc(S.t('nNone'))+'</div>';
+        S.apply(list)};
+      list.addEventListener('redraw',draw);draw();
+      d.querySelector('#s-nAdd').onclick=()=>{const ta=d.querySelector('#s-nT'),v=ta.value.trim();if(!v)return;const L=notesAll();
+        L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),app:APP,ver:VER,d:today(),t:v});notesSet(L);ta.value='';draw();S.sendNotes()};
+      list.addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b)return;notesSet(notesAll().filter(n=>n.id!==b.dataset.nd));draw()});
+      d.querySelector('#s-nSave').onclick=()=>{const v=d.querySelector('#s-nTok').value.trim();if(!v)return;S.setGh(v);d.querySelector('#s-nTok').value='';S.toast(S.t('nKeyOk'));draw();S.sendNotes()};
+      d.querySelector('#s-nCopy').onclick=async()=>{const txt=APP+' '+VER+' — '+S.t('notes')+'\n\n'+own().map(n=>'- '+n.d+': '+n.t).join('\n');try{await navigator.clipboard.writeText(txt);S.toast(S.t('nCopied'))}catch(err){S.toast(S.t('nNoCopy'))}};
+      setTimeout(()=>{const x=d.querySelector('#s-nT');if(x&&matchMedia('(hover:hover)').matches)x.focus()},60);
+      if(S.gh().token&&navigator.onLine)pullDone().then(draw)}})};
+
+/* ---------- init ---------- */
+S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};onLang=o.onLang||null;onTheme=o.onTheme||null;beforeReload=o.beforeReload||null;if(o.stage)stageSel=o.stage;
+  const h=document.documentElement;
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)h.classList.add('standalone');
+  if(!$('link[data-studio-fonts]')){const l=document.createElement('link');l.rel='stylesheet';l.dataset.studioFonts='1';
+    l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap';document.head.appendChild(l)}
+  if(!localStorage.getItem(UIK)&&o.lang)UI.lang=o.lang;
+  /* cards remember whether they were folded; on a portrait screen the cards marked data-fold="portrait" start folded */
+  $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;
+    const min=v!=null?v==='1':(c.dataset.fold==='portrait'&&port);c.classList.toggle('min',min);const b=c.querySelector('[data-s=collapse]');if(b){b.dataset.ic=min?'chevron-down':'chevron-up';b.dataset.tk=min?'expand':'collapse'}});
+  $$('[data-s=hideui]').forEach(b=>{b.dataset.ic='maximize';b.dataset.tk='hideUI'});
+  fillIcons();S.setTheme(UI.theme);S.setLang(UI.lang);
+  if(o.sw)S.registerSW(o.sw);
+  if(o.update!==false&&location.protocol.indexOf('http')===0)watchUpdates();
+  if(o.info)S.info(o.info);
+  addEventListener('online',()=>S.sendNotes(true));setTimeout(()=>S.sendNotes(true),3000);
+  return S};
+})();

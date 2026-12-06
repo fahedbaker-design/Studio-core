@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Studio UI</title>
+<link rel="stylesheet" href="./1/studio.css">
+<style>
+/* ---- demo only: drawing workspace ---- */
+#plan{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#plan .wall{fill:#3a3a3c}
+:root[data-theme=dark] #plan .wall{fill:#d6d6d3}
+#plan .wall.sel{fill:var(--acc)}
+#plan .gap{fill:var(--canvas)}
+#plan .sym{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+#plan .sym.thin{stroke-width:1}
+#plan .sym.sel{stroke:var(--acc);stroke-width:2.5}
+#plan .hit{fill:transparent;cursor:pointer}
+#plan .room{font:600 26px var(--font);fill:var(--ink2);text-anchor:middle}
+#plan .area{font:400 22px var(--font);fill:var(--ink3);text-anchor:middle}
+#plan .dim{stroke:var(--acc);stroke-width:1.2;vector-effect:non-scaling-stroke;fill:none}
+#plan .dimt{font:600 24px var(--font);fill:var(--acc);text-anchor:middle;paint-order:stroke;stroke:var(--canvas);stroke-width:6px}
+#plan .grid{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+#ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:var(--fl);font-weight:600;pointer-events:none}
+/* ---- demo only: table workspace ---- */
+#tbl{position:absolute;inset:0;top:max(12px,var(--in-top,0px));overflow:auto;padding:0 max(12px,var(--in-end,0px)) max(12px,var(--in-bottom,0px)) max(12px,var(--in-start,0px));transition:padding .18s,top .18s}
+[dir=rtl] #tbl{padding:0 max(12px,var(--in-start,0px)) max(12px,var(--in-bottom,0px)) max(12px,var(--in-end,0px))}
+#tbl table{border-collapse:separate;border-spacing:0;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);font-variant-numeric:tabular-nums}
+#tbl th,#tbl td{height:36px;padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:center}
+#tbl th{position:sticky;top:0;background:var(--card);z-index:2;font-size:var(--fs);color:var(--ink2);font-weight:600;cursor:pointer}
+#tbl th:first-child{border-start-start-radius:var(--rc)}#tbl th:last-child{border-start-end-radius:var(--rc)}
+#tbl td.nm{text-align:start;font-weight:600}#tbl td.id{color:var(--ink2)}
+#tbl tr:last-child td{border-bottom:0}
+#tbl td.c,#tbl th.c{cursor:pointer}
+#tbl .colsel{background:var(--accs)}
+#tbl td.cur{box-shadow:inset 0 0 0 2px var(--acc)}
+#tbl td.tot{font-weight:600}
+</style>
+</head>
+<body>
+<div class="s-app" id="app">
+  <div class="s-stage" id="stage">
+    <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="ph" hidden></div>
+    <div id="tbl" hidden></div>
+  </div>
+
+  <!-- start side: project, views, layers -->
+  <div class="s-float s-ts">
+    <div class="s-card" id="cNav" data-fold="portrait">
+      <div class="s-head"><button class="s-btn q" id="bMenu" data-ic="layers" data-tk="menu"></button><span class="s-title" id="pName"></span><button class="s-btn q" data-s="collapse" data-ic="chevron-up" data-tk="collapse"></button></div>
+      <div class="s-row"><div class="s-seg" id="demoSeg"><button data-v="draw" class="on" data-t="dDraw"></button><button data-v="marks" data-t="dMarks"></button></div></div>
+      <div id="navBody" class="s-col"></div>
+    </div>
+  </div>
+
+  <!-- top centre: view switch -->
+  <div class="s-float s-tc"><div class="s-card h" id="cView"></div></div>
+
+  <!-- end side: actions + properties of the selection -->
+  <div class="s-float s-te">
+    <div class="s-card" id="cProps">
+      <div class="s-head">
+        <button class="s-btn" id="bUndo" data-ic="undo-2" data-tk="undo"></button>
+        <button class="s-btn" id="bRedo" data-ic="redo-2" data-tk="redo"></button>
+        <button class="s-btn" data-s="notes" data-ic="message-square-text" data-tk="notes"></button>
+        <button class="s-btn" data-s="theme" data-ic="moon" data-tk="theme"></button>
+        <button class="s-btn" data-s="lang" data-ic="languages" data-tk="lang"></button>
+      </div>
+      <div class="s-head"><span class="s-title" id="selName"></span><button class="s-btn q" data-s="collapse" data-ic="chevron-up" data-tk="collapse"></button></div>
+      <div id="propBody" class="s-col"></div>
+    </div>
+  </div>
+
+  <!-- bottom centre: tools -->
+  <div class="s-float s-bc"><div class="s-card h" id="cTools"></div></div>
+  <!-- bottom end: hide / show panels (stays visible) -->
+  <div class="s-float s-be s-keep"><div class="s-card h"><button class="s-btn q" data-s="hideui"></button></div></div>
+  <!-- bottom start: info lines + version -->
+  <div class="s-float s-bs"><div class="s-info" id="s-info"></div></div>
+</div>
+
+<script src="./1/icons.js"></script>
+<script src="./1/studio.js"></script>
+<script>
+const APP_VER='1.0.0';
+const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
+const STR={
+  menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
+  dDraw:['رسم','Drawing'],dMarks:['جداول','Tables'],
+  views:['المناظر','Views'],layers:['الطبقات','Layers'],
+  vG:['مسقط الطابق الأرضي','Ground floor plan'],vF:['مسقط الطابق الأول','First floor plan'],v3:['نموذج 3D','3D model'],vS:['قطاع A–A','Section A–A'],vE:['واجهة شمالية','North elevation'],vP:['اللوحات','Sheets'],
+  lW:['الجدران','Walls'],lO:['الأبواب والشبابيك','Doors and windows'],lR:['الغرف','Rooms'],lD:['الأبعاد','Dimensions'],
+  plan:['مسقط','Plan'],m3d:['3D','3D'],split:['منقسم','Split'],
+  tSel:['تحديد','Select'],tSelD:['اختيار عنصر وتعديله · V','Pick an element to edit · V'],tWall:['جدار','Wall'],tWallD:['رسم جدار بخطين يلتحمان · W','Draw a wall that joins others · W'],
+  tDoor:['باب','Door'],tDoorD:['باب يقطع الجدار · D','A door that cuts the wall · D'],tWin:['شباك','Window'],tWinD:['شباك يقطع الجدار · N','A window that cuts the wall · N'],
+  tFloor:['أرضية','Floor'],tFloorD:['أرضية من حدود الغرفة · F','Floor from the room outline · F'],tFurn:['أثاث','Furniture'],tFurnD:['من المكتبة · L','From the library · L'],
+  tCut:['قطع','Section'],tCutD:['خط قطاع يفتح منظره · S','A section line that opens its view · S'],tCam:['كاميرا','Camera'],tCamD:['منظر داخلي أو خارجي · C','Inside or outside view · C'],
+  wall:['جدار','Wall'],column:['عمود','Column'],door:['باب','Door'],window:['شباك','Window'],nothing:['المسقط','Plan'],
+  asWall:['جدار','Wall'],asWallD:['هذا العنصر جدار','This element is a wall'],asCol:['عمود','Column'],asColD:['تصنيفه كعمود، مثل 60×60','Class it as a column, e.g. 60×60'],
+  flipF:['قلب الوجهين','Swap faces'],flipFD:['الخارجي يصبح داخليًا','Outside becomes inside'],splitW:['تقسيم','Split'],splitWD:['قسمة الجدار عند نقطة','Split the wall at a point'],del:['حذف','Delete'],delD:['حذف العنصر · ⌫','Delete the element · ⌫'],
+  axis:['محور','Axis'],face:['وجه','Face'],
+  mat:['المادة','Material'],hatch:['الهاتش','Hatch'],outF:['خ','E'],inF:['د','I'],
+  running:['متداخل','Running'],stack:['متراصف','Stack'],
+  hStart:['من البداية','From start'],hStartD:['أول وحدة كاملة عند بداية الجدار','First full unit at the wall start'],hMid:['متمركز','Centred'],hMidD:['الوحدات متمركزة على الجدار','Units centred on the wall'],hEnd:['من النهاية','From end'],hEndD:['أول وحدة كاملة عند نهاية الجدار','First full unit at the wall end'],
+  flipH:['قلب المفصلات','Flip hinges'],flipHD:['المفصلات إلى الجهة الأخرى','Hinges to the other side'],flipS:['قلب اتجاه الفتح','Flip swing'],flipSD:['يفتح إلى الجهة الأخرى','Opens to the other side'],
+  angle:['زاوية','Angle'],
+  vOpts:['العرض','Display'],grid:['الشبكة','Grid'],gridD:['إظهار شبكة 1 م','Show a 1 m grid'],snap:['الالتقاط','Snap'],snapD:['إلى النهايات والمحاور','To ends and axes'],dims:['أبعاد مؤقتة','Temporary dimensions'],dimsD:['طول العنصر المحدد','Length of the selected element'],
+  scale:['المقياس','Scale'],
+  hintPlan:['اضغط على جدار أو باب أو شباك. ضغطة مطولة على العنصر تفتح قائمته.','Tap a wall, door or window. A long press opens its menu.'],
+  offset:['إزاحة','Offset'],copy:['نسخ','Copy'],move:['تحريك','Move'],
+  notInDemo:['هذا الجزء لا يعمل في النموذج','Not active in this demo'],
+  in3d:['المنظر الثلاثي الأبعاد يُبنى في تطبيق النموذج','The 3D view is built in the model app'],
+  imp:['استيراد','Import'],exp:['تصدير','Export'],set:['الإعدادات','Settings'],keys:['اختصارات لوحة المفاتيح','Keyboard shortcuts'],
+  courses:['المساقات','Courses'],sheets:['الأوراق','Sheets'],
+  shG:['الدرجات','Grades'],shP:['المشاركة','Participation'],shR:['النتائج','Results'],shA:['التحليل','Analysis'],
+  mSel:['تحديد','Select'],mSelD:['خانة أو عمود · Esc','A cell or a column · Esc'],mStu:['طالب جديد','New student'],mStuD:['إضافة طالب أو استيراد من مودل','Add a student or import from Moodle'],
+  mCol:['عمود جديد','New column'],mColD:['تمرين أو اختبار','An exercise or a test'],mPad:['لوحة الأرقام','Number pad'],mPadD:['إدخال بالقلم','Entry with the Pencil'],
+  mFind:['بحث','Search'],mFindD:['بالاسم أو الرقم · ⌘F','By name or ID · ⌘F'],mFil:['تصفية','Filter'],mFilD:['حسب الشعبة','By section'],
+  mSum:['الإحصاء','Statistics'],mSumD:['المتوسط والتوزيع','Average and distribution'],mLock:['قفل الورقة','Lock sheet'],mLockD:['منع التعديل · ⌘L','Prevent edits · ⌘L'],
+  colName:['الاسم','Name'],max:['من','Max'],wt:['الوزن','Weight'],grp:['المجموعة','Group'],cw:['فصلي','Coursework'],fin:['نهائي','Final'],
+  stats:['إحصاءات العمود','Column statistics'],avg:['المتوسط','Average'],hi:['الأعلى','Highest'],lo:['الأدنى','Lowest'],cnt:['المرصود','Marked'],
+  sortA:['ترتيب','Sort'],sortAD:['من الأعلى إلى الأدنى','Highest first'],lockC:['قفل العمود','Lock column'],lockCD:['منع التعديل في هذا العمود','No edits in this column'],
+  pickCol:['اضغط على عنوان عمود أو خانة.','Tap a column title or a cell.'],
+  id:['الرقم','ID'],name:['الاسم','Name'],sec:['الشعبة','Sec.'],total:['المجموع','Total'],
+  students:['طالبًا','students'],cols:['أعمدة','columns'],elements:['عنصرًا','elements'],floors:['طابقان','2 floors'],layersN:['4 طبقات','4 layers'],
+  project:['شقة نموذجية','Sample apartment']
+};
+/* ======================= drawing demo ======================= */
+const MATS=[{v:'plaster',ar:'قصارة بيضاء',en:'White plaster',c:'#f1eee6'},{v:'stone',ar:'حجر',en:'Stone',c:'#d8cdb8'},{v:'brick',ar:'طوب',en:'Brick',c:'#b5653a'},{v:'concrete',ar:'خرسانة',en:'Concrete',c:'#a7a7a2'},{v:'wood',ar:'خشب',en:'Wood',c:'#a3713f'}];
+const matName=v=>{const m=MATS.find(x=>x.v===v)||MATS[0];return S.lang()==='en'?m.en:m.ar};
+const D={walls:[
+  {a:[0,0],b:[1200,0],t:20,h:300,base:0,col:0,out:'stone',inn:'plaster',hs:'start',hp:'running',hk:1},
+  {a:[1200,0],b:[1200,900],t:20,h:300,base:0,col:0,out:'stone',inn:'plaster',hs:'start',hp:'running',hk:1},
+  {a:[1200,900],b:[0,900],t:20,h:300,base:0,col:0,out:'stone',inn:'plaster',hs:'start',hp:'running',hk:1},
+  {a:[0,900],b:[0,0],t:20,h:300,base:0,col:0,out:'stone',inn:'plaster',hs:'start',hp:'running',hk:1},
+  {a:[500,0],b:[500,500],t:10,h:300,base:0,col:0,out:'plaster',inn:'plaster',hs:'mid',hp:'stack',hk:1},
+  {a:[0,500],b:[800,500],t:10,h:300,base:0,col:0,out:'plaster',inn:'plaster',hs:'start',hp:'running',hk:1},
+  {a:[800,500],b:[800,900],t:10,h:300,base:0,col:0,out:'plaster',inn:'plaster',hs:'start',hp:'running',hk:1},
+  {a:[800,250],b:[1200,250],t:10,h:300,base:0,col:0,out:'plaster',inn:'plaster',hs:'start',hp:'running',hk:1}],
+  doors:[{w:5,p:250,W:90,H:210,hinge:0,swing:0,ang:90},{w:6,p:140,W:80,H:210,hinge:1,swing:0,ang:90},{w:4,p:380,W:90,H:210,hinge:0,swing:1,ang:90},{w:2,p:1050,W:100,H:220,hinge:0,swing:1,ang:90}],
+  wins:[{w:0,p:250,W:150,H:140,S:90},{w:0,p:850,W:180,H:140,S:90},{w:3,p:200,W:120,H:140,S:90},{w:1,p:600,W:160,H:140,S:90},{w:2,p:400,W:200,H:140,S:90}],
+  rooms:[{x:250,y:250,ar:'معيشة',en:'Living',a:24.8},{x:850,y:125,ar:'مطبخ',en:'Kitchen',a:9.8},{x:850,y:380,ar:'نوم 1',en:'Bedroom 1',a:9.6},{x:400,y:700,ar:'نوم 2',en:'Bedroom 2',a:15.8},{x:1000,y:700,ar:'حمام',en:'Bath',a:7.8}]};
+const DV={sel:null,tool:'sel',grid:true,snap:true,dims:true,hide:{},view:'vG',mode:'plan',vb:null};
+const len=w=>Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);
+const dir=w=>{const L=len(w)||1;return[(w.b[0]-w.a[0])/L,(w.b[1]-w.a[1])/L]};
+const at=(w,p)=>{const d=dir(w);return[w.a[0]+d[0]*p,w.a[1]+d[1]*p]};
+function quad(w,p0,p1,half){const d=dir(w),n=[-d[1],d[0]],A=at(w,p0),B=at(w,p1);
+  return[[A[0]+n[0]*half,A[1]+n[1]*half],[B[0]+n[0]*half,B[1]+n[1]*half],[B[0]-n[0]*half,B[1]-n[1]*half],[A[0]-n[0]*half,A[1]-n[1]*half]].map(q=>q.join(',')).join(' ')}
+function drawPlan(){const svg=$('#plan');if(DV.mode!=='plan'){svg.innerHTML='';return}let h='';
+  if(DV.grid){for(let x=-100;x<=1300;x+=100)h+=`<line class="grid" x1="${x}" y1="-100" x2="${x}" y2="1000"/>`;for(let y=-100;y<=1000;y+=100)h+=`<line class="grid" x1="-100" y1="${y}" x2="1300" y2="${y}"/>`}
+  if(!DV.hide.lW)D.walls.forEach((w,i)=>{const e=w.t/2,sel=DV.sel&&DV.sel.k==='wall'&&DV.sel.i===i;h+=`<polygon class="wall${sel?' sel':''}" points="${quad(w,-e,len(w)+e,w.t/2)}"/>`});
+  if(!DV.hide.lW)D.walls.forEach((w,i)=>{h+=`<polygon class="hit" data-k="wall" data-i="${i}" points="${quad(w,0,len(w),Math.max(w.t/2,14))}"/>`});
+  if(!DV.hide.lO){
+    D.wins.forEach((o,i)=>{const w=D.walls[o.w],sel=DV.sel&&DV.sel.k==='win'&&DV.sel.i===i,c=sel?' sel':'';h+=`<polygon class="gap" points="${quad(w,o.p-o.W/2,o.p+o.W/2,w.t/2+.5)}"/>`;
+      const d=dir(w),n=[-d[1],d[0]],A=at(w,o.p-o.W/2),B=at(w,o.p+o.W/2);[-w.t/2,0,w.t/2].forEach(k=>{h+=`<line class="sym${k?'':' thin'}${c}" x1="${A[0]+n[0]*k}" y1="${A[1]+n[1]*k}" x2="${B[0]+n[0]*k}" y2="${B[1]+n[1]*k}"/>`});
+      h+=`<polygon class="hit" data-k="win" data-i="${i}" points="${quad(w,o.p-o.W/2,o.p+o.W/2,w.t/2+12)}"/>`});
+    D.doors.forEach((o,i)=>{const w=D.walls[o.w],sel=DV.sel&&DV.sel.k==='door'&&DV.sel.i===i,c=sel?' sel':'';h+=`<polygon class="gap" points="${quad(w,o.p-o.W/2,o.p+o.W/2,w.t/2+.5)}"/>`;
+      const d=dir(w),n0=[-d[1],d[0]],sg=o.swing?-1:1,n=[n0[0]*sg,n0[1]*sg],hp=o.hinge?o.p+o.W/2:o.p-o.W/2,fp=o.hinge?o.p-o.W/2:o.p+o.W/2,H=at(w,hp),F=at(w,fp);
+      const H2=[H[0]+n[0]*w.t/2,H[1]+n[1]*w.t/2],F2=[F[0]+n[0]*w.t/2,F[1]+n[1]*w.t/2],a=o.ang*Math.PI/180,v=[F2[0]-H2[0],F2[1]-H2[1]],r=o.W;
+      const rot=(x,y,th)=>[x*Math.cos(th)-y*Math.sin(th),x*Math.sin(th)+y*Math.cos(th)];
+      const cross=v[0]*n[1]-v[1]*n[0],th=cross>0?a:-a,L=rot(v[0],v[1],th),E=[H2[0]+L[0],H2[1]+L[1]];
+      h+=`<line class="sym${c}" x1="${H2[0]}" y1="${H2[1]}" x2="${E[0]}" y2="${E[1]}"/><path class="sym thin${c}" d="M${F2[0]} ${F2[1]} A${r} ${r} 0 0 ${th>0?1:0} ${E[0]} ${E[1]}"/>`;
+      h+=`<polygon class="hit" data-k="door" data-i="${i}" points="${quad(w,o.p-o.W/2,o.p+o.W/2,w.t/2+20)}"/>`})}
+  if(!DV.hide.lR)D.rooms.forEach(r=>{h+=`<text class="room" x="${r.x}" y="${r.y}">${esc(S.lang()==='en'?r.en:r.ar)}</text><text class="area" x="${r.x}" y="${r.y+30}" direction="ltr">${r.a.toFixed(1)} m²</text>`});
+  if(DV.dims&&!DV.hide.lD&&DV.sel&&DV.sel.k==='wall'){const w=D.walls[DV.sel.i],d=dir(w),n=[-d[1],d[0]],o=w.t/2+50,A=[w.a[0]+n[0]*o,w.a[1]+n[1]*o],B=[w.b[0]+n[0]*o,w.b[1]+n[1]*o],M=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+    h+=`<line class="dim" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;[A,B].forEach(P=>{h+=`<line class="dim" x1="${P[0]-n[0]*14-d[0]*10}" y1="${P[1]-n[1]*14-d[1]*10}" x2="${P[0]+n[0]*14+d[0]*10}" y2="${P[1]+n[1]*14+d[1]*10}"/>`});
+    let ang=Math.atan2(d[1],d[0])*180/Math.PI;if(ang>90||ang<=-90)ang+=180;h+=`<text class="dimt" x="${M[0]}" y="${M[1]}" dy="-8" direction="ltr" transform="rotate(${ang} ${M[0]} ${M[1]})">${(len(w)/100).toFixed(2)}</text>`}
+  svg.innerHTML=h;setVB()}
+/* view: fit the plan into the free area between the cards; pan with a finger or the mouse, pinch or wheel to zoom */
+function fitPlan(){const r=S.insets(),W=innerWidth,H=innerHeight,rtl=document.documentElement.dir==='rtl',L=rtl?r.end:r.start,R=rtl?r.start:r.end;
+  const bx=-60,by=-60,bw=1320,bh=1020,aw=Math.max(200,W-L-R),ah=Math.max(200,H-r.top-r.bottom),s=Math.min(aw/bw,ah/bh)*.94;
+  DV.vb={s,x:bx-(L+(aw-bw*s)/2)/s,y:by-(r.top+(ah-bh*s)/2)/s};setVB()}
+function setVB(){if(!DV.vb)return;const v=DV.vb;$('#plan').setAttribute('viewBox',`${v.x} ${v.y} ${innerWidth/v.s} ${innerHeight/v.s}`)}
+function zoomAt(px,py,f){const v=DV.vb,wx=v.x+px/v.s,wy=v.y+py/v.s;v.s=Math.max(.05,Math.min(20,v.s*f));v.x=wx-px/v.s;v.y=wy-py/v.s;setVB()}
+(function(){const svg=$('#plan'),P=new Map();let drag=null,lp=null,moved=false,pinch=null;
+  svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+    if(P.size===2){clearTimeout(lp&&lp.t);lp=null;const[a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};drag=null;return}
+    drag={x:e.clientX,y:e.clientY,vx:DV.vb.x,vy:DV.vb.y,hit:e.target.closest('.hit')};
+    if(drag.hit&&DV.tool==='sel'){const h=drag.hit;lp={t:setTimeout(()=>{lp=null;moved=true;select(h.dataset.k,+h.dataset.i);ctxMenu(e.clientX,e.clientY)},500)}}});
+  svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;zoomAt(cx,cy,d/pinch.d);DV.vb.x-=(cx-pinch.cx)/DV.vb.s;DV.vb.y-=(cy-pinch.cy)/DV.vb.s;setVB();pinch={d,cx,cy};return}
+    if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){moved=true;if(lp){clearTimeout(lp.t);lp=null}}
+    if(moved){DV.vb.x=drag.vx-(e.clientX-drag.x)/DV.vb.s;DV.vb.y=drag.vy-(e.clientY-drag.y)/DV.vb.s;setVB()}});
+  const up=e=>{if(lp){clearTimeout(lp.t);lp=null}P.delete(e.pointerId);if(P.size<2)pinch=null;
+    if(drag&&!moved&&e.type==='pointerup'){if(DV.tool!=='sel')S.toast(t('notInDemo'));else if(drag.hit)select(drag.hit.dataset.k,+drag.hit.dataset.i);else select(null)}if(!P.size)drag=null};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.01));else{DV.vb.x+=e.deltaX/DV.vb.s;DV.vb.y+=e.deltaY/DV.vb.s;setVB()}},{passive:false});
+  svg.addEventListener('contextmenu',e=>{e.preventDefault();const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest('.hit');if(h){select(h.dataset.k,+h.dataset.i);ctxMenu(e.clientX,e.clientY)}})})();
+function ctxMenu(x,y){if(!DV.sel)return;const k=DV.sel.k,del={ic:'trash-2',t:t('del'),bad:1,act:delSel};
+  const items=k==='wall'?[{ic:'split',t:t('splitW'),act:demo},{ic:'move',t:t('offset'),act:demo},{ic:'copy',t:t('copy'),act:demo},'-',del]:[{ic:'move',t:t('move'),act:demo},{ic:'copy',t:t('copy'),act:demo},'-',del];
+  S.pop({x,y},items,{h:true})}
+const demo=()=>S.toast(t('notInDemo'));
+/* undo / redo for the demo: snapshots of the drawing */
+const HIST={u:[],r:[]};const snap=()=>JSON.stringify({walls:D.walls,doors:D.doors,wins:D.wins});
+function track(){HIST.u.push(snap());if(HIST.u.length>60)HIST.u.shift();HIST.r=[];undoBtns()}
+function restore(s){const o=JSON.parse(s);D.walls=o.walls;D.doors=o.doors;D.wins=o.wins;if(DV.sel&&!(DV.sel.k==='wall'?D.walls:DV.sel.k==='door'?D.doors:D.wins)[DV.sel.i])DV.sel=null;drawPlan();props();info()}
+function undo(re){const a=re?HIST.r:HIST.u,b=re?HIST.u:HIST.r;if(!a.length)return;b.push(snap());restore(a.pop());undoBtns()}
+function undoBtns(){$('#bUndo').disabled=!HIST.u.length;$('#bRedo').disabled=!HIST.r.length}
+function delSel(){if(!DV.sel)return;track();const {k,i}=DV.sel;if(k==='wall'){D.walls.splice(i,1);D.doors=D.doors.filter(o=>o.w!==i).map(o=>Object.assign(o,{w:o.w>i?o.w-1:o.w}));D.wins=D.wins.filter(o=>o.w!==i).map(o=>Object.assign(o,{w:o.w>i?o.w-1:o.w}))}
+  else (k==='door'?D.doors:D.wins).splice(i,1);DV.sel=null;drawPlan();props();info()}
+function select(k,i){DV.sel=k?{k,i}:null;drawPlan();props()}
+/* ---- properties card: changes with the selection ---- */
+const fld=(k,key,val,unit,wide)=>`<label class="s-field${wide?' wide':''}"><span class="k">${esc(k)}</span><input inputmode="decimal" data-f="${key}" value="${esc(val)}">${unit?`<span class="u">${esc(unit)}</span>`:''}</label>`;
+const btn=(ic,tk,act,cls)=>`<button class="s-btn${cls?' '+cls:''}" data-ic="${ic}" data-tk="${tk}" data-act="${act}"></button>`;
+const row=h=>`<div class="s-row">${h}</div>`;
+function props(){const B=$('#propBody');let title,h='';
+  if(S.$('#tbl').hidden===false){marksProps();return}
+  const s=DV.sel;
+  if(!s){title=t('nothing');
+    h=`<div class="s-sub">${esc(t('vOpts'))}</div>`+row(btn('grid-2x2','grid','grid',DV.grid?'on':'')+btn('magnet','snap','snap',DV.snap?'on':'')+btn('ruler','dims','dims',DV.dims?'on':'')+`<button class="s-sel" data-act="scale"><span class="v num">1:100</span>${ic('chevron-down')}</button>`)+
+      `<div class="s-hint">${esc(t('hintPlan'))}</div>`}
+  else if(s.k==='wall'){const w=D.walls[s.i];title=t(w.col?'column':'wall')+' '+(s.i+1);const sw=v=>(MATS.find(m=>m.v===v)||MATS[0]).c;
+    h=row(btn('brick-wall','asWall','asWall',w.col?'':'on')+btn('square','asCol','asCol',w.col?'on':'')+btn('flip-horizontal-2','flipF','flipF')+btn('split','splitW','demo')+btn('trash-2','del','del','bad'))+
+      row(fld('L','L',(len(w)/100).toFixed(2),'')+fld('T','t',w.t,'')+fld('H','h',w.h,''))+
+      row(fld('B','base',w.base,'')+`<div class="s-seg" style="flex:2"><button data-v="ax" class="on">${esc(t('axis'))}</button><button data-v="fc">${esc(t('face'))}</button></div>`)+
+      `<div class="s-sub">${esc(t('mat'))}</div>`+
+      row(`<button class="s-sel" data-act="matOut"><span class="k" style="font-size:12px;font-weight:600;color:var(--ink2)">${esc(t('outF'))}</span><i class="sw" style="background:${sw(w.out)}"></i><span class="v">${esc(matName(w.out))}</span>${ic('chevron-down')}</button>`)+
+      row(`<button class="s-sel" data-act="matIn"><span class="k" style="font-size:12px;font-weight:600;color:var(--ink2)">${esc(t('inF'))}</span><i class="sw" style="background:${sw(w.inn)}"></i><span class="v">${esc(matName(w.inn))}</span>${ic('chevron-down')}</button>`)+
+      `<div class="s-sub">${esc(t('hatch'))}</div>`+
+      row(`<div class="s-seg" data-k="hs">${['start','mid','end'].map((v,j)=>`<button data-v="${v}" class="${w.hs===v?'on':''}" data-tk="${['hStart','hMid','hEnd'][j]}">${ic(['align-horizontal-justify-start','align-horizontal-justify-center','align-horizontal-justify-end'][j])}</button>`).join('')}</div>`)+
+      row(`<div class="s-seg" data-k="hp"><button data-v="running" class="${w.hp==='running'?'on':''}">${esc(t('running'))}</button><button data-v="stack" class="${w.hp==='stack'?'on':''}">${esc(t('stack'))}</button></div>`)+
+      row(`<label class="s-slider"><span class="k">×</span><input type="range" min="0.25" max="4" step="0.25" value="${w.hk}" data-sl="hk"><span class="v">${w.hk.toFixed(2)}</span></label>`)}
+  else if(s.k==='door'){const o=D.doors[s.i];title=t('door')+' '+(s.i+1);
+    h=row(btn('flip-horizontal-2','flipH','flipH')+btn('flip-vertical-2','flipS','flipS')+btn('copy','copy','demo')+btn('move','move','demo')+btn('trash-2','del','del','bad'))+
+      row(fld('W','W',o.W,'')+fld('H','H',o.H,''))+
+      row(`<label class="s-slider"><span class="k">${esc(t('angle'))}</span><input type="range" min="0" max="180" step="5" value="${o.ang}" data-sl="ang"><span class="v">${o.ang}°</span></label>`)}
+  else{const o=D.wins[s.i];title=t('window')+' '+(s.i+1);
+    h=row(btn('copy','copy','demo')+btn('move','move','demo')+btn('trash-2','del','del','bad'))+row(fld('W','W',o.W,'')+fld('H','H',o.H,'')+fld('S','S',o.S,''))}
+  $('#selName').textContent=title;B.innerHTML=h;S.icons(B);S.apply(B)}
+function cur(){const s=DV.sel;return s?(s.k==='wall'?D.walls:s.k==='door'?D.doors:D.wins)[s.i]:null}
+$('#propBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!$('#tbl').hidden)return;const a=b.dataset.act,o=cur();
+  if(a==='grid'||a==='snap'||a==='dims'){DV[a]=!DV[a];drawPlan();props();return}
+  if(a==='scale'){S.select(b,['1:50','1:100','1:200'].map(v=>({v,t:v})),'1:100',()=>demo());return}
+  if(a==='demo')return demo();if(a==='del')return delSel();
+  if(a==='asWall'||a==='asCol'){track();o.col=a==='asCol'?1:0;if(o.col){o.t=Math.max(o.t,30)}props();drawPlan();return}
+  if(a==='flipF'){track();[o.out,o.inn]=[o.inn,o.out];props();return}
+  if(a==='flipH'){track();o.hinge^=1;drawPlan();return}if(a==='flipS'){track();o.swing^=1;drawPlan();return}
+  if(a==='matOut'||a==='matIn'){const key=a==='matOut'?'out':'inn';S.select(b,MATS.map(m=>({v:m.v,t:S.lang()==='en'?m.en:m.ar,sw:m.c})),o[key],v=>{track();o[key]=v;props()});return}});
+$('#propBody').addEventListener('change',e=>{if(!$('#tbl').hidden)return;const o=cur();if(!o)return;
+  const seg=e.target.closest('.s-seg[data-k]');if(seg){track();o[seg.dataset.k]=e.detail.value;return}
+  const f=e.target.dataset.f;if(!f)return;const v=parseFloat(String(e.target.value).replace(',','.'));if(!isFinite(v)||v<=0&&f!=='base'){props();return}track();
+  if(f==='L'){const d=dir(o);o.b=[o.a[0]+d[0]*v*100,o.a[1]+d[1]*v*100]}else if(f==='t')o.t=Math.min(100,v);else if(f==='h')o.h=v;else if(f==='base')o.base=v;else o[f]=v;drawPlan();props()});
+$('#propBody').addEventListener('input',e=>{const sl=e.target.dataset.sl;if(!sl||!$('#tbl').hidden)return;const o=cur(),v=+e.target.value;o[sl]=v;e.target.nextElementSibling.textContent=sl==='ang'?v+'°':v.toFixed(2);drawPlan()});
+$('#propBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
+/* ---- navigation card ---- */
+function navDraw(){const V=['vG','vF','v3','vS','vE','vP'],I=['layout-grid','layout-grid','box','scissors-line-dashed','building-2','file-text'],L=['lW','lO','lR','lD'];
+  $('#navBody').innerHTML=`<div class="s-sub">${esc(t('views'))}</div>`+V.map((v,j)=>`<button class="s-li${DV.view===v?' on':''}" data-view="${v}">${ic(I[j])}<span class="l">${esc(t(v))}</span></button>`).join('')+
+    `<div class="s-sub">${esc(t('layers'))}</div>`+L.map(l=>`<div class="s-li${DV.hide[l]?' off':''}">${ic(DV.hide[l]?'eye-off':'eye')}<span class="l">${esc(t(l))}</span><button class="s-btn" data-lay="${l}" aria-label="${esc(t(l))}">${ic(DV.hide[l]?'eye-off':'eye')}</button></div>`).join('')}
+$('#navBody').addEventListener('click',e=>{const v=e.target.closest('[data-view]'),l=e.target.closest('[data-lay]'),c=e.target.closest('[data-course]'),sh=e.target.closest('[data-sheet]');
+  if(v){if(v.dataset.view==='vG'||v.dataset.view==='vF'){DV.view=v.dataset.view;navDraw()}else S.toast(t('in3d'))}
+  if(l){DV.hide[l.dataset.lay]=!DV.hide[l.dataset.lay];navDraw();drawPlan()}
+  if(c){MV.course=+c.dataset.course;navMarks();drawTable()}
+  if(sh){MV.sheet=sh.dataset.sheet;S.seg($('#cView .s-seg'),MV.sheet)}});
+/* ---- top centre ---- */
+function viewDraw(){$('#cView').innerHTML=`<div class="s-seg" style="width:140px;flex:none"><button data-v="plan" class="${DV.mode==='plan'?'on':''}" data-tk="plan">${ic('layout-grid')}</button><button data-v="3d" class="${DV.mode==='3d'?'on':''}" data-tk="m3d">${ic('box')}</button><button data-v="split" class="${DV.mode==='split'?'on':''}" data-tk="split">${ic('columns-2')}</button></div>`;S.apply($('#cView'))}
+$('#cView').addEventListener('change',e=>{const v=e.detail&&e.detail.value;if(!v)return;if(!$('#tbl').hidden){MV.sheet=v;return}DV.mode=v;$('#ph').hidden=v==='plan';$('#ph').textContent=t('in3d');drawPlan()});
+/* ---- tools ---- */
+function toolsDraw(){const T=[['sel','mouse-pointer-2','tSel'],['wall','brick-wall','tWall'],['door','door-open','tDoor'],['win','app-window','tWin'],['floor','grid-2x2','tFloor'],['furn','sofa','tFurn'],['cut','scissors-line-dashed','tCut'],['cam','camera','tCam']];
+  $('#cTools').innerHTML=T.map(x=>`<button class="s-btn q${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('');S.icons($('#cTools'));S.apply($('#cTools'))}
+$('#cTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;if(!$('#tbl').hidden){if(b.dataset.tool!=='sel')demo();return}
+  DV.tool=b.dataset.tool;$$('#cTools [data-tool]').forEach(x=>x.classList.toggle('on',x===b))});
+/* ======================= table demo ======================= */
+const FN=['أحمد','محمد','يوسف','عمر','خالد','سارة','مريم','ليان','نور','آية','حمزة','إبراهيم','جنى','رهف','علي','دانة','زيد','هبة','كريم','لينا'],LN=['النجار','الحداد','العطار','الخطيب','الصباغ','الشامي','البنا','السقا','الفرا','الحلو'];
+const FNe=['Ahmad','Mohammad','Yousef','Omar','Khaled','Sara','Maryam','Layan','Nour','Aya','Hamza','Ibrahim','Jana','Rahaf','Ali','Dana','Zaid','Hiba','Karim','Lina'],LNe=['Najjar','Haddad','Attar','Khatib','Sabbagh','Shami','Banna','Saqqa','Farra','Helou'];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const COURSES=[{ar:'نظرية العمارة',en:'Theory of Architecture',n:40},{ar:'الرسم الحر',en:'Freehand Drawing',n:32},{ar:'التصميم الداخلي',en:'Interior Design',n:24}];
+COURSES.forEach(c=>{c.cols=[{ar:'تمرين 1',en:'Ex. 1',max:10,wt:5,g:'cw'},{ar:'تمرين 2',en:'Ex. 2',max:10,wt:5,g:'cw'},{ar:'تمرين 3',en:'Ex. 3',max:20,wt:10,g:'cw'},{ar:'نصفي',en:'Midterm',max:30,wt:20,g:'cw'},{ar:'مشروع',en:'Project',max:20,wt:20,g:'cw'},{ar:'نهائي',en:'Final',max:40,wt:40,g:'fin'}];
+  c.st=Array.from({length:c.n},(_,i)=>{const f=Math.floor(rnd()*20),l=Math.floor(rnd()*10);return{id:'1202'+String(10000+Math.floor(rnd()*89999)),ar:FN[f]+' '+LN[l],en:FNe[f]+' '+LNe[l],sec:1+Math.floor(rnd()*3),m:c.cols.map(col=>rnd()<.08?null:Math.round(col.max*(.45+rnd()*.55)))}})});
+const MV={course:0,sheet:'shG',col:null,cell:null};
+const C=()=>COURSES[MV.course];
+const nm=o=>S.lang()==='en'?o.en:o.ar;
+function total(s){let x=0;C().cols.forEach((c,j)=>{if(s.m[j]!=null)x+=s.m[j]/c.max*c.wt});return Math.round(x*10)/10}
+function drawTable(){const c=C();let h=`<table><thead><tr><th>${esc(t('id'))}</th><th style="text-align:start">${esc(t('name'))}</th><th>${esc(t('sec'))}</th>`+c.cols.map((col,j)=>`<th class="c${MV.col===j?' colsel':''}" data-col="${j}">${esc(nm(col))}<br><span style="font-weight:400" class="num">${col.max}</span></th>`).join('')+`<th>${esc(t('total'))}</th></tr></thead><tbody>`;
+  c.st.forEach((s,i)=>{h+=`<tr><td class="id num">${s.id}</td><td class="nm">${esc(nm(s))}</td><td class="num">${s.sec}</td>`+s.m.map((v,j)=>`<td class="c num${MV.col===j?' colsel':''}${MV.cell&&MV.cell[0]===i&&MV.cell[1]===j?' cur':''}" data-r="${i}" data-c="${j}">${v==null?'':v}</td>`).join('')+`<td class="tot num">${total(s)}</td></tr>`});
+  $('#tbl').innerHTML=h+'</tbody></table>'}
+$('#tbl').addEventListener('click',e=>{const th=e.target.closest('[data-col]'),td=e.target.closest('td[data-c]');if(th){MV.col=+th.dataset.col;MV.cell=null}else if(td){MV.col=+td.dataset.c;MV.cell=[+td.dataset.r,+td.dataset.c]}else return;drawTable();marksProps()});
+function marksProps(){const B=$('#propBody'),c=C();if(MV.col==null){$('#selName').textContent=nm(c);B.innerHTML=`<div class="s-hint">${esc(t('pickCol'))}</div>`;return}
+  const col=c.cols[MV.col],v=c.st.map(s=>s.m[MV.col]).filter(x=>x!=null),avg=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;$('#selName').textContent=nm(col);
+  B.innerHTML=row(`<label class="s-field wide"><span class="k">${esc(t('colName'))}</span><input value="${esc(nm(col))}" data-mf="name"></label>`)+
+    row(`<label class="s-field"><span class="k">${esc(t('max'))}</span><input inputmode="decimal" value="${col.max}" data-mf="max"></label><label class="s-field"><span class="k">${esc(t('wt'))}</span><input inputmode="decimal" value="${col.wt}" data-mf="wt"><span class="u">%</span></label>`)+
+    row(`<div class="s-seg" data-mk="g"><button data-v="cw" class="${col.g==='cw'?'on':''}">${esc(t('cw'))}</button><button data-v="fin" class="${col.g==='fin'?'on':''}">${esc(t('fin'))}</button></div>`)+
+    row(btn('list-plus','sortA','mdemo')+btn('lock','lockC','mdemo')+btn('calculator','mPad','mdemo')+btn('trash-2','del','mdemo','bad'))+
+    `<div class="s-sub">${esc(t('stats'))}</div>`+[['avg',avg.toFixed(1)],['hi',v.length?Math.max(...v):'–'],['lo',v.length?Math.min(...v):'–'],['cnt',v.length+' / '+c.st.length]].map(x=>`<div class="s-val"><span class="l">${esc(t(x[0]))}</span><span class="v">${x[1]}</span></div>`).join('');
+  S.icons(B);S.apply(B)}
+$('#propBody').addEventListener('click',e=>{if($('#tbl').hidden)return;const b=e.target.closest('[data-act]');if(b&&b.dataset.act==='mdemo')demo()});
+$('#propBody').addEventListener('change',e=>{if($('#tbl').hidden||MV.col==null)return;const col=C().cols[MV.col];
+  const seg=e.target.closest('.s-seg[data-mk]');if(seg){col.g=e.detail.value;return}
+  const f=e.target.dataset.mf;if(!f)return;if(f==='name'){col[S.lang()==='en'?'en':'ar']=e.target.value.trim()||nm(col)}else{const v=parseFloat(e.target.value);if(isFinite(v)&&v>0)col[f]=v}drawTable();marksProps()});
+function navMarks(){$('#navBody').innerHTML=`<div class="s-sub">${esc(t('courses'))}</div>`+COURSES.map((c,i)=>`<button class="s-li${MV.course===i?' on':''}" data-course="${i}">${ic('table-2')}<span class="l">${esc(nm(c))}</span><span class="n">${c.n}</span></button>`).join('')}
+function viewMarks(){$('#cView').innerHTML=`<div class="s-seg" style="flex:none">${['shG','shP','shR','shA'].map(k=>`<button data-v="${k}" class="${MV.sheet===k?'on':''}" style="flex:none;padding-inline:14px">${esc(t(k))}</button>`).join('')}</div>`}
+function toolsMarks(){const T=[['sel','mouse-pointer-2','mSel'],['stu','user-plus','mStu'],['col','list-plus','mCol'],['pad','calculator','mPad'],['find','search','mFind'],['fil','filter','mFil'],['sum','sigma','mSum'],['lock','lock','mLock']];
+  $('#cTools').innerHTML=T.map((x,j)=>`<button class="s-btn q${j?'':' on'}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('');S.icons($('#cTools'));S.apply($('#cTools'))}
+/* ======================= switching between the two demo screens ======================= */
+let mode='draw';
+function info(){if(mode==='draw')S.info([t('floors')+' · '+t('layersN'),(D.walls.length+D.doors.length+D.wins.length)+' '+t('elements')]);else S.info([C().n+' '+t('students')+' · '+C().cols.length+' '+t('cols')])}
+function show(m){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tbl').hidden=draw;
+  if(draw){navDraw();viewDraw();toolsDraw();drawPlan();props()}else{navMarks();viewMarks();toolsMarks();drawTable();marksProps()}
+  $('#pName').textContent=draw?t('project'):S.tr('دفتر الدرجات','Gradebook');info();S.apply()}
+$('#demoSeg').addEventListener('change',e=>show(e.detail.value));
+$('#bUndo').onclick=()=>mode==='draw'?undo(false):demo();$('#bRedo').onclick=()=>mode==='draw'?undo(true):demo();
+$('#bMenu').onclick=e=>S.pop(e.currentTarget,[{ic:'download',t:t('imp'),act:demo},{ic:'upload',t:t('exp'),act:demo},'-',{ic:'sliders-horizontal',t:t('set'),act:demo},{ic:'keyboard',t:t('keys'),kbd:'?',act:demo}]);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();
+  if((e.metaKey||e.ctrlKey)&&k==='z'){undo(e.shiftKey);e.preventDefault();return}
+  if(mode==='draw'&&(k==='backspace'||k==='delete')&&DV.sel){delSel();e.preventDefault()}
+  if(mode==='draw'&&!e.metaKey&&!e.ctrlKey){const m={v:'sel',w:'wall',d:'door',n:'win',f:'floor',l:'furn',s:'cut',c:'cam'}[k];if(m){DV.tool=m;toolsDraw()}}});
+S.init({app:'Studio UI',ver:APP_VER,strings:STR,lang:'ar',update:false,
+  onLang:()=>{if(!$('#navBody'))return;show(mode);setTimeout(fitPlan,60)}});
+undoBtns();show('draw');
+S.watchInsets($('#tbl'));
+setTimeout(fitPlan,80);addEventListener('resize',()=>setTimeout(fitPlan,80));document.addEventListener('studio:ui',()=>setTimeout(fitPlan,220));
+</script>
+</body>
+</html>

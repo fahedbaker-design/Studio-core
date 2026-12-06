@@ -1,0 +1,189 @@
+/* Studio Core 1 — shared UI system for all Studio apps (Grade, Marks, Check, Organize, Draw, Design, ...)
+   Floating cards over a fixed workspace, in the spirit of modern canvas apps, with Studio's own look.
+   Every size comes from one unit (--u) and one gap (--g). Change a token here and every app follows. */
+
+:root{
+  /* ---- unit system ---- */
+  --u:44px;            /* button = field = row height = slider row (comfortable touch target) */
+  --g:4px;             /* gap between controls, and card padding */
+  --row:48px;          /* one card row = unit + gap; card height is always rows x 48 + 4 */
+  --m:12px;            /* distance of floating cards from the screen edge and from each other */
+  --cw:244px;          /* side card width = 5 buttons x 44 + 4 gaps x 4 + padding 8 */
+  --rc:12px;           /* card corner */
+  --rb:8px;            /* button / field corner */
+  --ic:20px;           /* icon size inside a button */
+  /* ---- type ---- */
+  --font:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;
+  --f:14px;--fs:12px;--fl:16px;
+  /* ---- safe area (iPad status bar / home indicator) ---- */
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  /* ---- colours, light ---- */
+  --canvas:#ececeb;--card:#ffffff;--btn:#f2f2f1;--btnh:#e7e7e5;--line:#e3e3e0;
+  --ink:#1d1d1f;--ink2:#6e6e73;--ink3:#a1a1a6;
+  --on:#2d2d30;--onink:#ffffff;            /* chosen tool / toggled button: Studio graphite */
+  --acc:#2f6fed;--accs:rgba(47,111,237,.14);/* selection in the workspace, focus rings */
+  --menu:#2d2d30;--menuink:#f2f2f1;--menuh:#3d3d41;  /* pop-up menus over the drawing stay dark */
+  --bad:#d93a2b;--good:#2e9d57;
+  --sh:0 0 0 .5px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+html.standalone{--sat:max(20px,env(safe-area-inset-top,0px))}
+:root[data-theme=dark]{
+  --canvas:#1b1b1d;--card:#2a2a2d;--btn:#36363a;--btnh:#414146;--line:#3a3a3e;
+  --ink:#f2f2f1;--ink2:#a6a6ab;--ink3:#6e6e73;
+  --on:#f2f2f1;--onink:#1b1b1d;
+  --acc:#5b8cff;--accs:rgba(91,140,255,.2);
+  --menu:#3a3a3e;--menuink:#f2f2f1;--menuh:#4a4a4f;
+  --sh:0 0 0 .5px rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+/* ---- page: still, like a native app ---- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+*{overscroll-behavior:contain}
+body{font:400 var(--f)/1.35 var(--font);color:var(--ink);background:var(--canvas);-webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
+
+/* ---- app frame: the workspace fills the screen and never moves; everything else floats over it ---- */
+.s-app{position:fixed;inset:0;overflow:hidden;background:var(--canvas)}
+.s-stage{position:absolute;inset:0;overflow:hidden}
+.s-float{position:absolute;z-index:20;transition:opacity .18s,transform .18s}
+.s-ts{top:calc(var(--sat) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
+.s-te{top:calc(var(--sat) + var(--m));inset-inline-end:calc(var(--m) + var(--sar))}
+.s-tc{top:calc(var(--sat) + var(--m));left:50%;transform:translateX(-50%)}
+.s-bc{bottom:calc(var(--sab) + var(--m));left:50%;transform:translateX(-50%)}
+.s-be{bottom:calc(var(--sab) + var(--m));inset-inline-end:calc(var(--m) + var(--sar))}
+.s-bs{bottom:calc(var(--sab) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
+/* hide the panels (button or Cmd+\): only items marked .s-keep stay */
+.s-min .s-float:not(.s-keep){opacity:0;pointer-events:none}
+.s-min .s-ts{transform:translateX(calc(-1 * var(--m)))}[dir=rtl] .s-min .s-ts{transform:translateX(var(--m))}
+.s-min .s-te{transform:translateX(var(--m))}[dir=rtl] .s-min .s-te{transform:translateX(calc(-1 * var(--m)))}
+
+/* ---- card ---- */
+.s-card{background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);padding:var(--g);display:flex;flex-direction:column;gap:var(--g);
+  width:var(--cw);max-height:calc(100dvh - var(--sat) - var(--sab) - 2 * var(--m) - var(--row) - var(--m));overflow:auto;scrollbar-width:none}
+.s-card::-webkit-scrollbar{display:none}
+.s-card.h{flex-direction:row;width:auto;max-height:none;overflow:visible}  /* horizontal card: toolbar, view switch */
+.s-card.min>:not(.s-head){display:none}
+.s-col{display:flex;flex-direction:column;gap:var(--g)}
+.s-row{display:flex;gap:var(--g);align-items:center;min-height:var(--u)}
+.s-row>.s-fill{flex:1;min-width:0}
+.s-head{display:flex;align-items:center;gap:var(--g);min-height:var(--u)}
+.s-title{flex:1;min-width:0;font-weight:600;padding-inline:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-sub{font-size:var(--fs);font-weight:600;color:var(--ink2);padding-inline:8px;min-height:24px;display:flex;align-items:center;gap:6px}
+.s-sub+.s-sub{margin-top:0}
+.s-sep{height:1px;background:var(--line);margin:0 4px;flex:none}
+.s-card.h>.s-sep{width:1px;height:auto;margin:6px 0}
+.s-hint{color:var(--ink2);font-size:var(--fs);padding:6px 8px;line-height:1.5}
+
+/* ---- buttons: square, one size everywhere ---- */
+.s-btn{width:var(--u);height:var(--u);flex:none;border:0;border-radius:var(--rb);background:var(--btn);display:grid;place-items:center;padding:0;position:relative}
+.s-btn.q{background:transparent}
+@media (hover:hover){.s-btn:hover{background:var(--btnh)}.s-btn.q:hover{background:var(--btn)}}
+.s-btn.on,.s-btn.on:hover{background:var(--on);color:var(--onink)}
+.s-btn.dark{background:var(--on);color:var(--onink)}
+.s-btn.bad{color:var(--bad)}
+.s-btn:disabled{opacity:.35;pointer-events:none}
+.s-btn .dot{position:absolute;top:8px;inset-inline-end:8px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.s-btn.w{width:auto;padding-inline:12px;gap:8px;display:inline-flex;align-items:center;font-weight:600}  /* button with a word, used only in dialogs */
+.s-btn:focus-visible,.s-field:focus-within,.s-sel:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+
+/* ---- fields: same height as a button ---- */
+.s-field{height:var(--u);flex:1;min-width:0;background:var(--btn);border-radius:var(--rb);display:flex;align-items:center;gap:6px;padding-inline:10px}
+.s-field>.k{font-size:var(--fs);font-weight:600;color:var(--ink2);flex:none;min-width:12px}
+.s-field>input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;padding:0;font-variant-numeric:tabular-nums;font-size:var(--f)}
+.s-field>.u{font-size:var(--fs);color:var(--ink3);flex:none}
+.s-field.wide{flex:2}
+.s-text{width:100%;min-height:calc(var(--u) * 2);border:0;border-radius:var(--rb);background:var(--btn);padding:10px 12px;outline:0;resize:vertical;font-size:var(--f);line-height:1.5}
+/* select: looks like a field, opens a pop-up list */
+.s-sel{height:var(--u);flex:1;min-width:0;background:var(--btn);border:0;border-radius:var(--rb);display:flex;align-items:center;gap:8px;padding-inline:10px;text-align:start}
+.s-sel>.v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-sel>.sw{width:18px;height:18px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2)}
+.s-sel>svg.i{width:16px;height:16px;color:var(--ink2)}
+
+/* ---- segmented control ---- */
+.s-seg{height:var(--u);flex:1;min-width:0;display:flex;background:var(--btn);border-radius:var(--rb);padding:3px;gap:2px}
+.s-seg>button{flex:1;min-width:0;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;padding:0 6px;font-weight:600;font-size:var(--fs);color:var(--ink2);white-space:nowrap}
+.s-seg>button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 3px rgba(0,0,0,.12)}
+:root[data-theme=dark] .s-seg>button.on{background:var(--btnh)}
+.s-seg>button svg.i{width:18px;height:18px}
+
+/* ---- slider: a full row, the value sits at the end ---- */
+.s-slider{height:var(--u);flex:1;min-width:0;background:var(--btn);border-radius:var(--rb);display:flex;align-items:center;gap:8px;padding-inline:10px}
+.s-slider>.k{font-size:var(--fs);font-weight:600;color:var(--ink2);flex:none}
+.s-slider>input{flex:1;min-width:0;height:var(--u);margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:none}
+.s-slider>input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+.s-slider>input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--card);box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.22)}
+.s-slider>input::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+.s-slider>input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--card);box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.22)}
+.s-slider>.v{min-width:36px;text-align:end;font-variant-numeric:tabular-nums;font-size:var(--fs);font-weight:600}
+
+/* ---- list rows (views, layers, courses ...) ---- */
+.s-li{height:var(--u);flex:none;display:flex;align-items:center;gap:10px;padding-inline:12px 4px;border:0;border-radius:var(--rb);background:transparent;width:100%;text-align:start}
+@media (hover:hover){.s-li:hover{background:var(--btn)}}
+.s-li.on{background:var(--btn);font-weight:600}
+.s-li>.l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-li>.n{color:var(--ink2);font-size:var(--fs);font-variant-numeric:tabular-nums}
+.s-li>.s-btn{width:36px;height:36px;background:transparent}
+.s-li.off>.l,.s-li.off>svg.i{opacity:.4}
+.s-val{display:flex;align-items:center;min-height:32px;padding-inline:8px;gap:8px}
+.s-val>.l{flex:1;color:var(--ink2)}
+.s-val>.v{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---- pop-up menu (dark, floats over the workspace) ---- */
+.s-pop{position:fixed;z-index:60;background:var(--menu);color:var(--menuink);border-radius:var(--rc);padding:var(--g);display:flex;flex-direction:column;gap:2px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);min-width:180px;max-width:min(320px,92vw);max-height:70dvh;overflow:auto}
+.s-pop.h{flex-direction:row;min-width:0}
+.s-pop>button{height:var(--u);border:0;background:transparent;border-radius:var(--rb);display:flex;align-items:center;gap:10px;padding-inline:10px 14px;color:inherit;white-space:nowrap;text-align:start}
+.s-pop.h>button{flex-direction:column;justify-content:center;gap:2px;height:auto;min-height:var(--u);padding:6px 10px;font-size:11px}
+.s-pop>button:hover,.s-pop>button:focus-visible{background:var(--menuh);outline:0}
+.s-pop>button.on{background:var(--menuh);font-weight:600}
+.s-pop>button.bad{color:#ff8a7a}
+.s-pop>button>.l{flex:1}
+.s-pop>button>.kbd{color:#a1a1a6;font-size:var(--fs);direction:ltr}
+.s-pop>hr{border:0;height:1px;background:rgba(255,255,255,.1);margin:2px 6px}
+.s-pop.h>hr{width:1px;height:auto;margin:6px 2px}
+.s-pop .sw{width:18px;height:18px;border-radius:5px;flex:none}
+
+/* ---- dialog (sheet) ---- */
+.s-veil{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.28);display:grid;place-items:center;padding:calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px)}
+.s-sheet{width:min(520px,100%);max-height:100%;background:var(--card);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+.s-sheet>.s-head{padding:var(--g);padding-inline-start:12px}
+.s-sheet>.b{padding:4px 12px 12px;overflow:auto;display:flex;flex-direction:column;gap:var(--g)}
+.s-sheet>.f{padding:var(--g) 12px 12px;display:flex;gap:var(--g);justify-content:flex-end;flex-wrap:wrap}
+
+/* ---- tooltip: name | what it does ---- */
+.s-tip{position:fixed;z-index:90;max-width:min(280px,90vw);background:var(--menu);color:var(--menuink);border-radius:var(--rb);padding:8px 12px;font-size:var(--fs);line-height:1.5;pointer-events:none;unicode-bidi:plaintext;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.s-tip b{display:block;font-size:var(--f);font-weight:600}
+
+/* ---- toast and update bar (above the toolbar) ---- */
+.s-toast,.s-upd{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + var(--m) + var(--row) + 12px);background:var(--menu);color:var(--menuink);
+  border-radius:var(--rc);padding:4px 4px 4px 14px;display:flex;align-items:center;gap:8px;min-height:var(--u);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw}
+[dir=rtl] .s-toast,[dir=rtl] .s-upd{padding:4px 14px 4px 4px}
+.s-toast>span,.s-upd>span{padding-block:8px}
+.s-toast>button,.s-upd>button{height:36px;border:0;border-radius:var(--rb);background:var(--menuh);color:inherit;padding-inline:12px;font-weight:600}
+.s-toast>button.x,.s-upd>button.x{width:36px;padding:0;background:transparent}
+
+/* ---- info lines + version, bottom start of the workspace ---- */
+.s-info{display:flex;flex-direction:column;gap:1px;font-size:var(--fs);color:var(--ink3);pointer-events:none;line-height:1.4;font-variant-numeric:tabular-nums}
+.s-info>b{font-weight:600;color:var(--ink2)}
+
+/* ---- notes window ---- */
+.s-notes{display:flex;flex-direction:column;gap:2px}
+.s-note{display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:var(--rb);background:var(--btn)}
+.s-note>.t{flex:1;min-width:0;white-space:pre-wrap;line-height:1.5;unicode-bidi:plaintext}
+.s-note>.m{font-size:11px;color:var(--ink2);white-space:nowrap;padding-top:2px}
+.s-note>.s-btn{width:32px;height:32px;background:transparent}
+.s-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink2)}
+.s-badge.ok{color:var(--good)}
+
+/* ---- portrait / narrow screens: side cards narrower, nothing else changes ---- */
+@media (max-width:700px){:root{--m:8px}}
