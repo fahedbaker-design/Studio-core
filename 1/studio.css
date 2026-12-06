@@ -48,6 +48,7 @@
 /* ---- page: still, like a native app ---- */
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:relative}
 html{background:var(--canvas)}
 *{overscroll-behavior:contain}
 body{font:400 var(--f)/1.35 var(--font);color:var(--ink);background:var(--canvas);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
@@ -60,7 +61,8 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 .num{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
 
 /* ---- app frame: the workspace fills the screen and never moves; everything else floats over it ---- */
-.s-app{position:fixed;inset:0;overflow:hidden;background:var(--canvas)}
+/* not position:fixed: iPadOS 26 tints the status bar from the page background, and a fixed full-screen layer on top keeps it from repainting when the theme changes */
+.s-app{position:absolute;inset:0;overflow:hidden;background:var(--canvas)}
 .s-stage{position:absolute;inset:0;overflow:hidden}
 .s-float{position:absolute;z-index:20;transition:opacity .22s ease,translate .28s cubic-bezier(.2,.8,.2,1)}
 .s-ts{top:calc(var(--sat) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}

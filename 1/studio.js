@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.5.3';
+S.coreVer='1.5.4';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -59,9 +59,7 @@ S.setLang=function(l){UI.lang=l==='en'?'en':'ar';saveUI();const h=document.docum
 const themeBtns=()=>$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});
 let inited=false;
 S.setTheme=function(t){const was=UI.theme;UI.theme=t==='dark'?'dark':'light';saveUI();document.documentElement.dataset.theme=UI.theme;
-  /* iPadOS 26 takes the status bar colour from the page background when the Home Screen app opens, and does not repaint it later:
-     in the Home Screen app a theme change reloads the page (after saving) so the status bar follows. */
-  if(inited&&was!==UI.theme&&document.documentElement.classList.contains('standalone')){setTimeout(()=>{try{if(beforeReload)beforeReload()}catch(_){}location.reload()},180)}
+
   let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
   m.content=UI.theme==='dark'?'#1b1b1d':'#ececeb';  /* the status bar takes the workspace colour (same values as --canvas) */themeBtns();if(onTheme)onTheme(UI.theme)};
 const motionOK=()=>!!document.body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
