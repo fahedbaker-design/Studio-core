@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.5.0';
+S.coreVer='1.5.2';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -59,7 +59,7 @@ S.setLang=function(l){UI.lang=l==='en'?'en':'ar';saveUI();const h=document.docum
 const themeBtns=()=>$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});
 S.setTheme=function(t){UI.theme=t==='dark'?'dark':'light';saveUI();document.documentElement.dataset.theme=UI.theme;
   let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
-  m.content=getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim()||'#ececeb';themeBtns();if(onTheme)onTheme(UI.theme)};
+  m.content=UI.theme==='dark'?'#1b1b1d':'#ececeb';  /* the status bar takes the workspace colour (same values as --canvas) */themeBtns();if(onTheme)onTheme(UI.theme)};
 const motionOK=()=>!!document.body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const EASE='cubic-bezier(.2,.8,.2,1)';
 S.toggleUI=function(force){const a=$('.s-app')||document.body;const min=force==null?!a.classList.contains('s-min'):!!force;

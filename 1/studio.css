@@ -34,7 +34,6 @@
   --shs:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.1);
   color-scheme:light;
 }
-html.standalone{--sat:max(20px,env(safe-area-inset-top,0px))}
 :root[data-theme=dark]{
   --canvas:#1b1b1d;--card:#2a2a2d;--btn:#353539;--btnh:#3f3f44;--line:#36363a;--line2:#404045;
   --ink:#f2f2f1;--ink2:#a6a6ab;--ink3:#6e6e73;
@@ -49,6 +48,7 @@ html.standalone{--sat:max(20px,env(safe-area-inset-top,0px))}
 /* ---- page: still, like a native app ---- */
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+html{background:var(--canvas)}
 *{overscroll-behavior:contain}
 body{font:400 var(--f)/1.35 var(--font);color:var(--ink);background:var(--canvas);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
