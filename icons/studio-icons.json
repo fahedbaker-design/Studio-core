@@ -1,0 +1,2477 @@
+[
+{
+"n": 1,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تراجع",
+"en": "Undo",
+"src": "Lucide",
+"key": "undo-2",
+"svg": "<path d=\"M9 14 4 9l5-5\"/> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/>"
+},
+{
+"n": 2,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إعادة",
+"en": "Redo",
+"src": "Lucide",
+"key": "redo-2",
+"svg": "<path d=\"m15 14 5-5-5-5\"/> <path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13\"/>"
+},
+{
+"n": 3,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "الإعدادات",
+"en": "Settings",
+"src": "Lucide",
+"key": "sliders-horizontal",
+"svg": "<path d=\"M10 5H3\"/> <path d=\"M12 19H3\"/> <path d=\"M14 3v4\"/> <path d=\"M16 17v4\"/> <path d=\"M21 12h-9\"/> <path d=\"M21 19h-5\"/> <path d=\"M21 5h-7\"/> <path d=\"M8 10v4\"/> <path d=\"M8 12H3\"/>"
+},
+{
+"n": 4,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "المظهر داكن",
+"en": "Dark mode",
+"src": "Lucide",
+"key": "moon",
+"svg": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>"
+},
+{
+"n": 5,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "المظهر فاتح",
+"en": "Light mode",
+"src": "Lucide",
+"key": "sun",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>"
+},
+{
+"n": 6,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "اللغة",
+"en": "Language",
+"src": "Lucide",
+"key": "languages",
+"svg": "<path d=\"m5 8 6 6\"/> <path d=\"m4 14 6-6 2-3\"/> <path d=\"M2 5h12\"/> <path d=\"M7 2h1\"/> <path d=\"m22 22-5-10-5 10\"/> <path d=\"M14 18h6\"/>"
+},
+{
+"n": 7,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "ملاحظات التعديل",
+"en": "Notes for changes",
+"src": "Lucide",
+"key": "message-square-text",
+"svg": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/> <path d=\"M7 11h10\"/> <path d=\"M7 15h6\"/> <path d=\"M7 7h8\"/>"
+},
+{
+"n": 8,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إخفاء اللوحات",
+"en": "Hide panels",
+"src": "Lucide",
+"key": "maximize",
+"svg": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>"
+},
+{
+"n": 9,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إظهار اللوحات",
+"en": "Show panels",
+"src": "Lucide",
+"key": "minimize",
+"svg": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/> <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/> <path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/> <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>"
+},
+{
+"n": 10,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "طي البطاقة",
+"en": "Collapse card",
+"src": "Lucide",
+"key": "chevron-up",
+"svg": "<path d=\"m18 15-6-6-6 6\"/>"
+},
+{
+"n": 11,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "فتح البطاقة",
+"en": "Expand card",
+"src": "Lucide",
+"key": "chevron-down",
+"svg": "<path d=\"m6 9 6 6 6-6\"/>"
+},
+{
+"n": 12,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إغلاق",
+"en": "Close",
+"src": "Lucide",
+"key": "x",
+"svg": "<path d=\"M18 6 6 18\"/> <path d=\"m6 6 12 12\"/>"
+},
+{
+"n": 13,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "المزيد",
+"en": "More",
+"src": "Lucide",
+"key": "ellipsis",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"1\"/> <circle cx=\"19\" cy=\"12\" r=\"1\"/> <circle cx=\"5\" cy=\"12\" r=\"1\"/>"
+},
+{
+"n": 14,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "القائمة",
+"en": "Menu",
+"src": "Lucide",
+"key": "menu",
+"svg": "<path d=\"M4 5h16\"/> <path d=\"M4 12h16\"/> <path d=\"M4 19h16\"/>"
+},
+{
+"n": 15,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "استيراد",
+"en": "Import",
+"src": "Lucide",
+"key": "download",
+"svg": "<path d=\"M12 15V3\"/> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/> <path d=\"m7 10 5 5 5-5\"/>"
+},
+{
+"n": 16,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تصدير",
+"en": "Export",
+"src": "Lucide",
+"key": "upload",
+"svg": "<path d=\"M12 3v12\"/> <path d=\"m17 8-5-5-5 5\"/> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>"
+},
+{
+"n": 17,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "مشاركة",
+"en": "Share",
+"src": "Lucide",
+"key": "share",
+"svg": "<path d=\"M12 2v13\"/> <path d=\"m16 6-4-4-4 4\"/> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/>"
+},
+{
+"n": 18,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "حفظ",
+"en": "Save",
+"src": "Lucide",
+"key": "save",
+"svg": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>"
+},
+{
+"n": 19,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "نسخة احتياطية",
+"en": "Backup",
+"src": "Lucide",
+"key": "archive",
+"svg": "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/> <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/> <path d=\"M10 12h4\"/>"
+},
+{
+"n": 20,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "مزامنة",
+"en": "Sync",
+"src": "Lucide",
+"key": "refresh-cw",
+"svg": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/> <path d=\"M21 3v5h-5\"/> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/> <path d=\"M8 16H3v5\"/>"
+},
+{
+"n": 21,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "بلا إنترنت",
+"en": "Offline",
+"src": "Lucide",
+"key": "cloud-off",
+"svg": "<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/> <path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/> <path d=\"m2 2 20 20\"/>"
+},
+{
+"n": 22,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "رفع للسحابة",
+"en": "Cloud upload",
+"src": "Lucide",
+"key": "cloud-upload",
+"svg": "<path d=\"M12 13v8\"/> <path d=\"M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742\"/> <path d=\"m9 16 3-3 3 3\"/>"
+},
+{
+"n": 23,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "حذف",
+"en": "Delete",
+"src": "Lucide",
+"key": "trash-2",
+"svg": "<path d=\"M10 11v6\"/> <path d=\"M14 11v6\"/> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/> <path d=\"M3 6h18\"/> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>"
+},
+{
+"n": 24,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "نسخ",
+"en": "Copy",
+"src": "Lucide",
+"key": "copy",
+"svg": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>"
+},
+{
+"n": 25,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "لصق",
+"en": "Paste",
+"src": "Lucide",
+"key": "clipboard-paste",
+"svg": "<path d=\"M12 14h8\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v2.37\"/> <path d=\"m17 17 3-3-3-3\"/> <path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37\"/> <rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>"
+},
+{
+"n": 26,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تكرار",
+"en": "Duplicate",
+"src": "Lucide",
+"key": "copy-plus",
+"svg": "<line x1=\"15\" x2=\"15\" y1=\"12\" y2=\"18\"/> <line x1=\"12\" x2=\"18\" y1=\"15\" y2=\"15\"/> <rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>"
+},
+{
+"n": 27,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "بحث",
+"en": "Search",
+"src": "Lucide",
+"key": "search",
+"svg": "<path d=\"m21 21-4.34-4.34\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/>"
+},
+{
+"n": 28,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تصفية",
+"en": "Filter",
+"src": "Lucide",
+"key": "filter",
+"svg": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>"
+},
+{
+"n": 29,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "ترتيب",
+"en": "Sort",
+"src": "Lucide",
+"key": "arrow-down-wide-narrow",
+"svg": "<path d=\"m3 16 4 4 4-4\"/> <path d=\"M7 20V4\"/> <path d=\"M11 4h10\"/> <path d=\"M11 8h7\"/> <path d=\"M11 12h4\"/>"
+},
+{
+"n": 30,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إضافة",
+"en": "Add",
+"src": "Lucide",
+"key": "plus",
+"svg": "<path d=\"M5 12h14\"/> <path d=\"M12 5v14\"/>"
+},
+{
+"n": 31,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تم",
+"en": "Done",
+"src": "Lucide",
+"key": "check",
+"svg": "<path d=\"M20 6 9 17l-5-5\"/>"
+},
+{
+"n": 32,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تنبيه",
+"en": "Warning",
+"src": "Lucide",
+"key": "triangle-alert",
+"svg": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/> <path d=\"M12 9v4\"/> <path d=\"M12 17h.01\"/>"
+},
+{
+"n": 33,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "مساعدة",
+"en": "Help",
+"src": "Lucide",
+"key": "circle-help",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/> <path d=\"M12 17h.01\"/>"
+},
+{
+"n": 34,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "معلومات",
+"en": "Info",
+"src": "Lucide",
+"key": "info",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 16v-4\"/> <path d=\"M12 8h.01\"/>"
+},
+{
+"n": 35,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "قفل",
+"en": "Lock",
+"src": "Lucide",
+"key": "lock",
+"svg": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>"
+},
+{
+"n": 36,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "فتح القفل",
+"en": "Unlock",
+"src": "Lucide",
+"key": "lock-open",
+"svg": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>"
+},
+{
+"n": 37,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إظهار",
+"en": "Show",
+"src": "Lucide",
+"key": "eye",
+"svg": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>"
+},
+{
+"n": 38,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إخفاء",
+"en": "Hide",
+"src": "Lucide",
+"key": "eye-off",
+"svg": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/> <path d=\"m2 2 20 20\"/>"
+},
+{
+"n": 39,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "اختصارات لوحة المفاتيح",
+"en": "Keyboard shortcuts",
+"src": "Lucide",
+"key": "keyboard",
+"svg": "<path d=\"M10 8h.01\"/> <path d=\"M12 12h.01\"/> <path d=\"M14 8h.01\"/> <path d=\"M16 12h.01\"/> <path d=\"M18 8h.01\"/> <path d=\"M6 8h.01\"/> <path d=\"M7 16h10\"/> <path d=\"M8 12h.01\"/> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>"
+},
+{
+"n": 40,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "السحب لإعادة الترتيب",
+"en": "Drag handle",
+"src": "Lucide",
+"key": "grip-vertical",
+"svg": "<circle cx=\"9\" cy=\"12\" r=\"1\"/> <circle cx=\"9\" cy=\"5\" r=\"1\"/> <circle cx=\"9\" cy=\"19\" r=\"1\"/> <circle cx=\"15\" cy=\"12\" r=\"1\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <circle cx=\"15\" cy=\"19\" r=\"1\"/>"
+},
+{
+"n": 41,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "التحديث",
+"en": "Update",
+"src": "Lucide",
+"key": "rotate-cw",
+"svg": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/> <path d=\"M21 3v5h-5\"/>"
+},
+{
+"n": 42,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "رابط",
+"en": "Link",
+"src": "Lucide",
+"key": "link",
+"svg": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/> <path d=\"m9 15 6-6\"/>"
+},
+{
+"n": 43,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "تقويم",
+"en": "Calendar",
+"src": "Lucide",
+"key": "calendar",
+"svg": "<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/>"
+},
+{
+"n": 44,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "قلم التصحيح",
+"en": "Marking pen",
+"src": "Lucide",
+"key": "pen-line",
+"svg": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>"
+},
+{
+"n": 45,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "قلم التظليل",
+"en": "Highlighter",
+"src": "Lucide",
+"key": "highlighter",
+"svg": "<path d=\"m9 11-6 6v3h9l3-3\"/> <path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\"/>"
+},
+{
+"n": 46,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "قلم عريض",
+"en": "Chisel pen",
+"src": "Lucide",
+"key": "pen-tool",
+"svg": "<path d=\"m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18\"/> <path d=\"M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z\"/> <path d=\"m3 3 6.586 6.586\"/> <circle cx=\"11\" cy=\"11\" r=\"2\"/>"
+},
+{
+"n": 47,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "ممحاة",
+"en": "Eraser",
+"src": "Lucide",
+"key": "eraser",
+"svg": "<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/> <path d=\"m5.082 11.09 8.828 8.828\"/>"
+},
+{
+"n": 48,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "خط مستقيم",
+"en": "Straight line",
+"src": "Lucide",
+"key": "minus",
+"svg": "<path d=\"M5 12h14\"/>"
+},
+{
+"n": 49,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "مسح الكل",
+"en": "Clear all",
+"src": "Lucide",
+"key": "brush-cleaning",
+"svg": "<path d=\"m16 22-1-4\"/> <path d=\"M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1\"/> <path d=\"M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z\"/> <path d=\"m8 22 1-4\"/>"
+},
+{
+"n": 50,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "تدوير",
+"en": "Rotate",
+"src": "Lucide",
+"key": "rotate-ccw",
+"svg": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/>"
+},
+{
+"n": 51,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "قلب أفقي",
+"en": "Flip horizontal",
+"src": "Lucide",
+"key": "flip-horizontal-2",
+"svg": "<path d=\"M10 12H8\"/> <path d=\"M16 12h-2\"/> <path d=\"M22 12h-2\"/> <path d=\"M4 12H2\"/> <path d=\"M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z\"/> <path d=\"M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z\"/>"
+},
+{
+"n": 52,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "قلب رأسي",
+"en": "Flip vertical",
+"src": "Lucide",
+"key": "flip-vertical-2",
+"svg": "<path d=\"M12 14v2\"/> <path d=\"M12 20v2\"/> <path d=\"M12 2v2\"/> <path d=\"M12 8v2\"/> <path d=\"M20.288 16.703A1 1 0 0 0 22 16V8a1 1 0 0 0-1.712-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z\"/> <path d=\"M3.712 16.703A1 1 0 0 1 2 16V8a1 1 0 0 1 1.712-.703l3.99 3.991a1 1 0 0 1 .001 1.424z\"/>"
+},
+{
+"n": 53,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "التباين",
+"en": "Contrast",
+"src": "Lucide",
+"key": "contrast",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 18a6 6 0 0 0 0-12z\"/>"
+},
+{
+"n": 54,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "إخفاء التصحيح",
+"en": "Hide markup",
+"src": "Lucide",
+"key": "pen-off",
+"svg": "<path d=\"m10 10-6.157 6.162a2 2 0 0 0-.5.833l-1.322 4.36a.5.5 0 0 0 .622.624l4.358-1.323a2 2 0 0 0 .83-.5L14 13.982\"/> <path d=\"m12.829 7.172 4.359-4.346a1 1 0 1 1 3.986 3.986l-4.353 4.353\"/> <path d=\"m2 2 20 20\"/>"
+},
+{
+"n": 55,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "الرسم بالإصبع",
+"en": "Finger drawing",
+"src": "Lucide",
+"key": "pointer",
+"svg": "<path d=\"M22 14a8 8 0 0 1-8 8\"/> <path d=\"M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2\"/> <path d=\"M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1\"/> <path d=\"M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10\"/> <path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>"
+},
+{
+"n": 56,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "مرجع",
+"en": "Reference",
+"src": "Lucide",
+"key": "book-open",
+"svg": "<path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>"
+},
+{
+"n": 57,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "لوحة التصحيح",
+"en": "Grading panel",
+"src": "Lucide",
+"key": "clipboard-check",
+"svg": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"m9 14 2 2 4-4\"/>"
+},
+{
+"n": 58,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "ملاءمة",
+"en": "Fit",
+"src": "Lucide",
+"key": "scan",
+"svg": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>"
+},
+{
+"n": 59,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "وضع التركيز",
+"en": "Focus mode",
+"src": "Lucide",
+"key": "focus",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"3\"/> <path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>"
+},
+{
+"n": 60,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "شبكة المنظور",
+"en": "Perspective grid",
+"src": "Lucide",
+"key": "grid-3x3",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M3 15h18\"/> <path d=\"M9 3v18\"/> <path d=\"M15 3v18\"/>"
+},
+{
+"n": 61,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "تكبير منطقة",
+"en": "Zoom box",
+"src": "Lucide",
+"key": "zoom-in",
+"svg": "<circle cx=\"11\" cy=\"11\" r=\"8\"/> <line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/> <line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/> <line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>"
+},
+{
+"n": 62,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "الطالب السابق",
+"en": "Previous student",
+"src": "Lucide",
+"key": "chevron-right",
+"svg": "<path d=\"m9 18 6-6-6-6\"/>"
+},
+{
+"n": 63,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "الطالب التالي",
+"en": "Next student",
+"src": "Lucide",
+"key": "chevron-left",
+"svg": "<path d=\"m15 18-6-6 6-6\"/>"
+},
+{
+"n": 64,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "التصحيح السريع",
+"en": "Quick grading",
+"src": "Lucide",
+"key": "zap",
+"svg": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"
+},
+{
+"n": 65,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "سحب من مودل",
+"en": "Pull from Moodle",
+"src": "Lucide",
+"key": "cloud-download",
+"svg": "<path d=\"M12 21v-8\"/> <path d=\"M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742\"/> <path d=\"m9 18 3 3 3-3\"/>"
+},
+{
+"n": 66,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "الطلاب",
+"en": "Students",
+"src": "Lucide",
+"key": "users",
+"svg": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/>"
+},
+{
+"n": 67,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "طالب جديد",
+"en": "New student",
+"src": "Lucide",
+"key": "user-plus",
+"svg": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>"
+},
+{
+"n": 68,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "عمود جديد",
+"en": "New column",
+"src": "Lucide",
+"key": "between-vertical-start",
+"svg": "<rect width=\"7\" height=\"13\" x=\"3\" y=\"8\" rx=\"1\"/> <path d=\"m15 2-3 3-3-3\"/> <rect width=\"7\" height=\"13\" x=\"14\" y=\"8\" rx=\"1\"/>"
+},
+{
+"n": 69,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "المجموعات والأوزان",
+"en": "Groups and weights",
+"src": "Lucide",
+"key": "scale",
+"svg": "<path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>"
+},
+{
+"n": 70,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "لوحة الأرقام",
+"en": "Number pad",
+"src": "Lucide",
+"key": "calculator",
+"svg": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/> <path d=\"M16 10h.01\"/> <path d=\"M12 10h.01\"/> <path d=\"M8 10h.01\"/> <path d=\"M12 14h.01\"/> <path d=\"M8 14h.01\"/> <path d=\"M12 18h.01\"/> <path d=\"M8 18h.01\"/>"
+},
+{
+"n": 71,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "المشاركة",
+"en": "Participation",
+"src": "Lucide",
+"key": "hand",
+"svg": "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>"
+},
+{
+"n": 72,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "إضافي",
+"en": "Extra marks",
+"src": "Lucide",
+"key": "badge-plus",
+"svg": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"16\"/> <line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/>"
+},
+{
+"n": 73,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "التعديل بالانحراف المعياري",
+"en": "Standard deviation scaling",
+"src": "Lucide",
+"key": "chart-bell-curve",
+"svg": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M7 16c3.5 0 2.5-10 6-10s2.5 10 6 10\"/>"
+},
+{
+"n": 74,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "النتائج",
+"en": "Results",
+"src": "Lucide",
+"key": "list-checks",
+"svg": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>"
+},
+{
+"n": 75,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "التحليل",
+"en": "Analysis",
+"src": "Lucide",
+"key": "chart-column",
+"svg": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M18 17V9\"/> <path d=\"M13 17V5\"/> <path d=\"M8 17v-3\"/>"
+},
+{
+"n": 76,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "المتوسط",
+"en": "Average",
+"src": "Lucide",
+"key": "sigma",
+"svg": "<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\"/>"
+},
+{
+"n": 77,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "استيراد من Grade",
+"en": "Import from Grade",
+"src": "Lucide",
+"key": "file-input",
+"svg": "<path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1\"/> <path d=\"M4 15h8\"/> <path d=\"m9 18 3-3-3-3\"/>"
+},
+{
+"n": 78,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "قفل الورقة",
+"en": "Lock sheet",
+"src": "Lucide",
+"key": "lock-keyhole",
+"svg": "<circle cx=\"12\" cy=\"16\" r=\"1\"/> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>"
+},
+{
+"n": 79,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "شعبة",
+"en": "Section",
+"src": "Lucide",
+"key": "users-round",
+"svg": "<path d=\"M18 21a8 8 0 0 0-16 0\"/> <circle cx=\"10\" cy=\"8\" r=\"5\"/> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>"
+},
+{
+"n": 80,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "كشف الذكاء الاصطناعي",
+"en": "AI detection",
+"src": "Lucide",
+"key": "scan-search",
+"svg": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/> <path d=\"m16 16-1.9-1.9\"/>"
+},
+{
+"n": 81,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "صفر",
+"en": "Zero mark",
+"src": "Lucide",
+"key": "circle-slash",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <line x1=\"9\" x2=\"15\" y1=\"15\" y2=\"9\"/>"
+},
+{
+"n": 82,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "تشابه",
+"en": "Similarity",
+"src": "Lucide",
+"key": "copy-check",
+"svg": "<path d=\"m12 15 2 2 4-4\"/> <rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>"
+},
+{
+"n": 83,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "إفصاح",
+"en": "Disclosure",
+"src": "Lucide",
+"key": "message-circle-warning",
+"svg": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>"
+},
+{
+"n": 84,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "غير ملتزم",
+"en": "Non-compliant",
+"src": "Lucide",
+"key": "file-x",
+"svg": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"m14.5 12.5-5 5\"/> <path d=\"m9.5 12.5 5 5\"/>"
+},
+{
+"n": 85,
+"sec": "التصحيح والدرجات · Grade · Marks · Check",
+"ar": "القراءة",
+"en": "Reading",
+"src": "Lucide",
+"key": "book-open-text",
+"svg": "<path d=\"M12 5v16\"/> <path d=\"M16 13h2\"/> <path d=\"M16 9h2\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/> <path d=\"M6 13h2\"/> <path d=\"M6 9h2\"/>"
+},
+{
+"n": 86,
+"sec": "التنظيم · Organize",
+"ar": "السابق",
+"en": "Previous",
+"src": "Lucide",
+"key": "chevron-right",
+"svg": "<path d=\"m9 18 6-6-6-6\"/>"
+},
+{
+"n": 87,
+"sec": "التنظيم · Organize",
+"ar": "اليوم",
+"en": "Today",
+"src": "Lucide",
+"key": "calendar-check",
+"svg": "<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"m9 15 2 2 4-4\"/>"
+},
+{
+"n": 88,
+"sec": "التنظيم · Organize",
+"ar": "التالي",
+"en": "Next",
+"src": "Lucide",
+"key": "chevron-left",
+"svg": "<path d=\"m15 18-6-6 6-6\"/>"
+},
+{
+"n": 89,
+"sec": "التنظيم · Organize",
+"ar": "أسبوع",
+"en": "Week view",
+"src": "Lucide",
+"key": "calendar-range",
+"svg": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M16 2v3\"/> <path d=\"M3 9h18\"/> <path d=\"M8 2v3\"/> <path d=\"M17 13h-6\"/> <path d=\"M13 17H7\"/> <path d=\"M7 13h.01\"/> <path d=\"M17 17h.01\"/>"
+},
+{
+"n": 90,
+"sec": "التنظيم · Organize",
+"ar": "شهر",
+"en": "Month view",
+"src": "Lucide",
+"key": "calendar-days",
+"svg": "<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M8 13h.01\"/> <path d=\"M12 13h.01\"/> <path d=\"M16 13h.01\"/> <path d=\"M8 17h.01\"/> <path d=\"M12 17h.01\"/> <path d=\"M16 17h.01\"/>"
+},
+{
+"n": 91,
+"sec": "التنظيم · Organize",
+"ar": "سنة",
+"en": "Year view",
+"src": "Lucide",
+"key": "calendar-1",
+"svg": "<path d=\"M11 13h1v4\"/> <path d=\"M16 2v3\"/> <path d=\"M3 9h18\"/> <path d=\"M8 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>"
+},
+{
+"n": 92,
+"sec": "التنظيم · Organize",
+"ar": "مهمة جديدة",
+"en": "New task",
+"src": "Lucide",
+"key": "list-plus",
+"svg": "<path d=\"M16 5H3\"/> <path d=\"M11 12H3\"/> <path d=\"M16 19H3\"/> <path d=\"M18 9v6\"/> <path d=\"M21 12h-6\"/>"
+},
+{
+"n": 93,
+"sec": "التنظيم · Organize",
+"ar": "مهمة فرعية",
+"en": "Subtask",
+"src": "Lucide",
+"key": "list-tree",
+"svg": "<path d=\"M8 5h13\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"M3 10a2 2 0 0 0 2 2h3\"/> <path d=\"M3 5v12a2 2 0 0 0 2 2h3\"/>"
+},
+{
+"n": 94,
+"sec": "التنظيم · Organize",
+"ar": "موجز اليوم",
+"en": "Today brief",
+"src": "Lucide",
+"key": "sunrise",
+"svg": "<path d=\"M12 3v6\"/> <path d=\"M16 17a4 4 0 0 0-8 0\"/> <path d=\"m19.07 9.93-1.41 1.41\"/> <path d=\"M2 17h2\"/> <path d=\"M20 17h2\"/> <path d=\"M22 21H2\"/> <path d=\"m4.93 9.93 1.41 1.41\"/> <path d=\"m9 6 3-3 3 3\"/>"
+},
+{
+"n": 95,
+"sec": "التنظيم · Organize",
+"ar": "تقويم آبل",
+"en": "Apple Calendar",
+"src": "Lucide",
+"key": "calendar-sync",
+"svg": "<path d=\"M11 10v4h4\"/> <path d=\"m11 14 1.535-1.605a5 5 0 0 1 8 1.5\"/> <path d=\"M16 2v3\"/> <path d=\"m21 18-1.535 1.605a5 5 0 0 1-8-1.5\"/> <path d=\"M21 22v-4h-4\"/> <path d=\"M21 8.517V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.517\"/> <path d=\"M3 9h4\"/> <path d=\"M8 2v3\"/>"
+},
+{
+"n": 96,
+"sec": "التنظيم · Organize",
+"ar": "المساقات واللقاءات المتكررة",
+"en": "Courses and recurring meetings",
+"src": "Lucide",
+"key": "repeat",
+"svg": "<path d=\"m17 2 4 4-4 4\"/> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/> <path d=\"m7 22-4-4 4-4\"/> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>"
+},
+{
+"n": 97,
+"sec": "التنظيم · Organize",
+"ar": "التصنيفات",
+"en": "Categories",
+"src": "Lucide",
+"key": "tags",
+"svg": "<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/> <path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/> <circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>"
+},
+{
+"n": 98,
+"sec": "التنظيم · Organize",
+"ar": "لقاء ملغى",
+"en": "Cancelled meeting",
+"src": "Lucide",
+"key": "calendar-x",
+"svg": "<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"m14 13-4 4\"/> <path d=\"m10 13 4 4\"/>"
+},
+{
+"n": 99,
+"sec": "التنظيم · Organize",
+"ar": "لقاء منقول",
+"en": "Moved meeting",
+"src": "Lucide",
+"key": "calendar-arrow-up",
+"svg": "<path d=\"m15 18 3-3 3 3\"/> <path d=\"M16 2v3\"/> <path d=\"M18 21v-6\"/> <path d=\"M21 12.343V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7\"/> <path d=\"M3 9h18\"/> <path d=\"M8 2v3\"/>"
+},
+{
+"n": 100,
+"sec": "التنظيم · Organize",
+"ar": "مهمة رئيسية",
+"en": "Main task",
+"src": "Lucide",
+"key": "star",
+"svg": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>"
+},
+{
+"n": 101,
+"sec": "التنظيم · Organize",
+"ar": "بحاجة إلى تأكيد",
+"en": "Needs confirmation",
+"src": "Lucide",
+"key": "circle-dashed",
+"svg": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>"
+},
+{
+"n": 102,
+"sec": "التنظيم · Organize",
+"ar": "متأخر",
+"en": "Overdue",
+"src": "Lucide",
+"key": "clock-alert",
+"svg": "<path d=\"M12 6v6l4 2\"/> <path d=\"M20 12v5\"/> <path d=\"M20 21h.01\"/> <path d=\"M21.25 8.2A10 10 0 1 0 16 21.16\"/>"
+},
+{
+"n": 103,
+"sec": "التنظيم · Organize",
+"ar": "وارد من Claude",
+"en": "From Claude",
+"src": "Lucide",
+"key": "inbox",
+"svg": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/> <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>"
+},
+{
+"n": 104,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تحديد",
+"en": "Select",
+"src": "Lucide",
+"key": "mouse-pointer-2",
+"svg": "<path d=\"M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z\"/>"
+},
+{
+"n": 105,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تحديد مباشر للنقاط",
+"en": "Direct select",
+"src": "Lucide",
+"key": "mouse-pointer",
+"svg": "<path d=\"M12.79 14.52a3 3 0 0 1 1.73-1.73l4.98-1.92a1 1 0 0 0-.13-1.8l-15-6a1 1 0 0 0-1.3 1.3l6 15a1 1 0 0 0 1.86-.01z\"/> <path d=\"M13.47 13.47 21 21\"/>"
+},
+{
+"n": 106,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "قلم المسارات",
+"en": "Pen (bezier)",
+"src": "Lucide",
+"key": "pen-tool",
+"svg": "<path d=\"m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18\"/> <path d=\"M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z\"/> <path d=\"m3 3 6.586 6.586\"/> <circle cx=\"11\" cy=\"11\" r=\"2\"/>"
+},
+{
+"n": 107,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "قلم رصاص",
+"en": "Pencil",
+"src": "Lucide",
+"key": "pencil",
+"svg": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/> <path d=\"m15 5 4 4\"/>"
+},
+{
+"n": 108,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "فرشاة",
+"en": "Brush",
+"src": "Lucide",
+"key": "brush",
+"svg": "<path d=\"m11 10 3 3\"/> <path d=\"M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z\"/> <path d=\"M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031\"/>"
+},
+{
+"n": 109,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "خط",
+"en": "Line",
+"src": "Lucide",
+"key": "slash",
+"svg": "<path d=\"M22 2 2 22\"/>"
+},
+{
+"n": 110,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "مستطيل",
+"en": "Rectangle",
+"src": "Lucide",
+"key": "square",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>"
+},
+{
+"n": 111,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "شكل بيضاوي",
+"en": "Ellipse",
+"src": "Lucide",
+"key": "circle",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>"
+},
+{
+"n": 112,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "مضلع",
+"en": "Polygon",
+"src": "Lucide",
+"key": "pentagon",
+"svg": "<path d=\"M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z\"/>"
+},
+{
+"n": 113,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "قوس",
+"en": "Arc",
+"src": "Studio",
+"key": "arc",
+"svg": "<path d=\"M4 4a16 16 0 0 1 16 16\"/><circle cx=\"4\" cy=\"4\" r=\"1.5\"/><circle cx=\"20\" cy=\"20\" r=\"1.5\"/>"
+},
+{
+"n": 114,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "قوس بثلاث نقاط",
+"en": "3-point arc",
+"src": "Studio",
+"key": "3-point-arc",
+"svg": "<path d=\"M4 18a8 8 0 0 1 16 0\"/><circle cx=\"4\" cy=\"18\" r=\"1.5\"/><circle cx=\"12\" cy=\"10\" r=\"1.5\"/><circle cx=\"20\" cy=\"18\" r=\"1.5\"/>"
+},
+{
+"n": 115,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "نص",
+"en": "Text",
+"src": "Lucide",
+"key": "type",
+"svg": "<path d=\"M12 4v16\"/> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/> <path d=\"M9 20h6\"/>"
+},
+{
+"n": 116,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "إطار نص",
+"en": "Text frame",
+"src": "Lucide",
+"key": "text-cursor-input",
+"svg": "<path d=\"M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6\"/> <path d=\"M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7\"/> <path d=\"M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1\"/> <path d=\"M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1\"/> <path d=\"M9 6v12\"/>"
+},
+{
+"n": 117,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "ربط إطارات النص",
+"en": "Thread text frames",
+"src": "Studio",
+"key": "thread-text-frames",
+"svg": "<rect x=\"2\" y=\"3\" width=\"8\" height=\"10\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"8\" height=\"10\" rx=\"1\"/><path d=\"M4.5 6.5h3M4.5 9.5h3M16.5 14.5h3M16.5 17.5h3\"/><path d=\"M10 8h2a2 2 0 0 1 2 2v1\"/>"
+},
+{
+"n": 118,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "صورة",
+"en": "Image",
+"src": "Lucide",
+"key": "image",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/> <circle cx=\"9\" cy=\"9\" r=\"2\"/> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>"
+},
+{
+"n": 119,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "قطّارة الألوان",
+"en": "Eyedropper",
+"src": "Lucide",
+"key": "pipette",
+"svg": "<path d=\"m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12\"/> <path d=\"m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z\"/> <path d=\"m2 22 .414-.414\"/>"
+},
+{
+"n": 120,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "يد للتحريك",
+"en": "Hand (pan)",
+"src": "Lucide",
+"key": "hand",
+"svg": "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>"
+},
+{
+"n": 121,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تكبير",
+"en": "Zoom",
+"src": "Lucide",
+"key": "zoom-in",
+"svg": "<circle cx=\"11\" cy=\"11\" r=\"8\"/> <line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/> <line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/> <line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>"
+},
+{
+"n": 122,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "مقص المسارات",
+"en": "Scissors (cut path)",
+"src": "Lucide",
+"key": "scissors",
+"svg": "<circle cx=\"6\" cy=\"6\" r=\"3\"/> <path d=\"M8.12 8.12 12 12\"/> <path d=\"M20 4 8.12 15.88\"/> <circle cx=\"6\" cy=\"18\" r=\"3\"/> <path d=\"M14.8 14.8 20 20\"/>"
+},
+{
+"n": 123,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "وصل نقطتين",
+"en": "Join points",
+"src": "Studio",
+"key": "join-points",
+"svg": "<path d=\"M3 18l6-6M21 18l-6-6\"/><path d=\"M11 12h2\"/><circle cx=\"9\" cy=\"12\" r=\"1.5\"/><circle cx=\"15\" cy=\"12\" r=\"1.5\"/><path d=\"M10 7l2-2 2 2\"/>"
+},
+{
+"n": 124,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة يمين",
+"en": "Align right",
+"src": "Lucide",
+"key": "align-horizontal-justify-end",
+"svg": "<rect width=\"6\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/> <rect width=\"6\" height=\"10\" x=\"12\" y=\"7\" rx=\"2\"/> <path d=\"M22 2v20\"/>"
+},
+{
+"n": 125,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة وسط أفقي",
+"en": "Align centre",
+"src": "Lucide",
+"key": "align-horizontal-justify-center",
+"svg": "<rect width=\"6\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/> <rect width=\"6\" height=\"10\" x=\"16\" y=\"7\" rx=\"2\"/> <path d=\"M12 2v20\"/>"
+},
+{
+"n": 126,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة يسار",
+"en": "Align left",
+"src": "Lucide",
+"key": "align-horizontal-justify-start",
+"svg": "<rect width=\"6\" height=\"14\" x=\"6\" y=\"5\" rx=\"2\"/> <rect width=\"6\" height=\"10\" x=\"16\" y=\"7\" rx=\"2\"/> <path d=\"M2 2v20\"/>"
+},
+{
+"n": 127,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة أعلى",
+"en": "Align top",
+"src": "Lucide",
+"key": "align-vertical-justify-start",
+"svg": "<rect width=\"14\" height=\"6\" x=\"5\" y=\"16\" rx=\"2\"/> <rect width=\"10\" height=\"6\" x=\"7\" y=\"6\" rx=\"2\"/> <path d=\"M2 2h20\"/>"
+},
+{
+"n": 128,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة وسط رأسي",
+"en": "Align middle",
+"src": "Lucide",
+"key": "align-vertical-justify-center",
+"svg": "<rect width=\"14\" height=\"6\" x=\"5\" y=\"16\" rx=\"2\"/> <rect width=\"10\" height=\"6\" x=\"7\" y=\"2\" rx=\"2\"/> <path d=\"M2 12h20\"/>"
+},
+{
+"n": 129,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة أسفل",
+"en": "Align bottom",
+"src": "Lucide",
+"key": "align-vertical-justify-end",
+"svg": "<rect width=\"14\" height=\"6\" x=\"5\" y=\"12\" rx=\"2\"/> <rect width=\"10\" height=\"6\" x=\"7\" y=\"2\" rx=\"2\"/> <path d=\"M2 22h20\"/>"
+},
+{
+"n": 130,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "توزيع أفقي",
+"en": "Distribute horizontally",
+"src": "Lucide",
+"key": "align-horizontal-space-around",
+"svg": "<rect width=\"6\" height=\"10\" x=\"9\" y=\"7\" rx=\"2\"/> <path d=\"M4 22V2\"/> <path d=\"M20 22V2\"/>"
+},
+{
+"n": 131,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "توزيع رأسي",
+"en": "Distribute vertically",
+"src": "Lucide",
+"key": "align-vertical-space-around",
+"svg": "<rect width=\"10\" height=\"6\" x=\"7\" y=\"9\" rx=\"2\"/> <path d=\"M22 20H2\"/> <path d=\"M22 4H2\"/>"
+},
+{
+"n": 132,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تجميع",
+"en": "Group",
+"src": "Lucide",
+"key": "group",
+"svg": "<path d=\"M3 7V5c0-1.1.9-2 2-2h2\"/> <path d=\"M17 3h2c1.1 0 2 .9 2 2v2\"/> <path d=\"M21 17v2c0 1.1-.9 2-2 2h-2\"/> <path d=\"M7 21H5c-1.1 0-2-.9-2-2v-2\"/> <rect width=\"7\" height=\"5\" x=\"7\" y=\"7\" rx=\"1\"/> <rect width=\"7\" height=\"5\" x=\"10\" y=\"12\" rx=\"1\"/>"
+},
+{
+"n": 133,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "فك التجميع",
+"en": "Ungroup",
+"src": "Lucide",
+"key": "ungroup",
+"svg": "<rect x=\"11\" y=\"14\" width=\"10\" height=\"7\" rx=\"2\"/> <rect x=\"3\" y=\"3\" width=\"10\" height=\"7\" rx=\"2\"/>"
+},
+{
+"n": 134,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "إلى الأمام",
+"en": "Bring forward",
+"src": "Lucide",
+"key": "bring-to-front",
+"svg": "<rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"2\"/> <path d=\"M4 10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2\"/> <path d=\"M14 20a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2\"/>"
+},
+{
+"n": 135,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "إلى الخلف",
+"en": "Send backward",
+"src": "Lucide",
+"key": "send-to-back",
+"svg": "<rect x=\"14\" y=\"14\" width=\"8\" height=\"8\" rx=\"2\"/> <rect x=\"2\" y=\"2\" width=\"8\" height=\"8\" rx=\"2\"/> <path d=\"M7 14v1a2 2 0 0 0 2 2h1\"/> <path d=\"M14 7h1a2 2 0 0 1 2 2v1\"/>"
+},
+{
+"n": 136,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "دمج الأشكال",
+"en": "Union",
+"src": "Lucide",
+"key": "squares-unite",
+"svg": "<path d=\"M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-3a1 1 0 0 0-1-1z\"/>"
+},
+{
+"n": 137,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "طرح",
+"en": "Subtract",
+"src": "Lucide",
+"key": "squares-subtract",
+"svg": "<path d=\"M10 22a2 2 0 0 1-2-2\"/> <path d=\"M16 22h-2\"/> <path d=\"M16 4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5a2 2 0 0 1 2-2h5a1 1 0 0 0 1-1z\"/> <path d=\"M20 8a2 2 0 0 1 2 2\"/> <path d=\"M22 14v2\"/> <path d=\"M22 20a2 2 0 0 1-2 2\"/>"
+},
+{
+"n": 138,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تقاطع",
+"en": "Intersect",
+"src": "Lucide",
+"key": "squares-intersect",
+"svg": "<path d=\"M10 22a2 2 0 0 1-2-2\"/> <path d=\"M14 2a2 2 0 0 1 2 2\"/> <path d=\"M16 22h-2\"/> <path d=\"M2 10V8\"/> <path d=\"M2 4a2 2 0 0 1 2-2\"/> <path d=\"M20 8a2 2 0 0 1 2 2\"/> <path d=\"M22 14v2\"/> <path d=\"M22 20a2 2 0 0 1-2 2\"/> <path d=\"M4 16a2 2 0 0 1-2-2\"/> <path d=\"M8 10a2 2 0 0 1 2-2h5a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H9a1 1 0 0 1-1-1z\"/> <path d=\"M8 2h2\"/>"
+},
+{
+"n": 139,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "استبعاد",
+"en": "Exclude",
+"src": "Lucide",
+"key": "squares-exclude",
+"svg": "<path d=\"M16 12v2a2 2 0 0 1-2 2H9a1 1 0 0 0-1 1v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2\"/> <path d=\"M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1h-5a2 2 0 0 0-2 2v2\"/>"
+},
+{
+"n": 140,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "ارتفاع السطر",
+"en": "Leading (line height)",
+"src": "Tabler",
+"key": "line-height",
+"svg": "<path d=\"M3 8l3 -3l3 3\"/> <path d=\"M3 16l3 3l3 -3\"/> <path d=\"M6 5l0 14\"/> <path d=\"M13 6l7 0\"/> <path d=\"M13 12l7 0\"/> <path d=\"M13 18l7 0\"/>"
+},
+{
+"n": 141,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تباعد الحروف",
+"en": "Tracking (letter spacing)",
+"src": "Tabler",
+"key": "letter-spacing",
+"svg": "<path d=\"M5 12v-5.5a2.5 2.5 0 0 1 5 0v5.5m0 -4h-5\"/> <path d=\"M13 4l3 8l3 -8\"/> <path d=\"M5 18h14\"/> <path d=\"M17 20l2 -2l-2 -2\"/> <path d=\"M7 16l-2 2l2 2\"/>"
+},
+{
+"n": 142,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "حجم الخط",
+"en": "Font size",
+"src": "Lucide",
+"key": "a-large-small",
+"svg": "<path d=\"m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16\"/> <path d=\"M15.697 14h5.606\"/> <path d=\"m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16\"/> <path d=\"M3.304 13h6.392\"/>"
+},
+{
+"n": 143,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة النص يمين",
+"en": "Text align right",
+"src": "Lucide",
+"key": "text-align-end",
+"svg": "<path d=\"M21 5H3\"/> <path d=\"M21 12H9\"/> <path d=\"M21 19H7\"/>"
+},
+{
+"n": 144,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة النص وسط",
+"en": "Text align centre",
+"src": "Lucide",
+"key": "text-align-center",
+"svg": "<path d=\"M21 5H3\"/> <path d=\"M17 12H7\"/> <path d=\"M19 19H5\"/>"
+},
+{
+"n": 145,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "محاذاة النص يسار",
+"en": "Text align left",
+"src": "Lucide",
+"key": "text-align-start",
+"svg": "<path d=\"M21 5H3\"/> <path d=\"M15 12H3\"/> <path d=\"M17 19H3\"/>"
+},
+{
+"n": 146,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "ضبط النص",
+"en": "Justify",
+"src": "Lucide",
+"key": "text-align-justify",
+"svg": "<path d=\"M3 5h18\"/> <path d=\"M3 12h18\"/> <path d=\"M3 19h18\"/>"
+},
+{
+"n": 147,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "مسافة قبل الفقرة",
+"en": "Space before paragraph",
+"src": "Studio",
+"key": "space-before-paragraph",
+"svg": "<path d=\"M3 4h18M3 7.5h12M3 16.5h18M3 20h12\"/><path d=\"m10 10.5 2-1.5 2 1.5M10 13.5l2 1.5 2-1.5\"/>"
+},
+{
+"n": 148,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "امتداد (كشيدة)",
+"en": "Kashida (tatweel)",
+"src": "Studio",
+"key": "kashida-tatweel",
+"svg": "<path d=\"M3 17h18\"/><path d=\"M4 17V8\"/><path d=\"M20 17a4 4 0 0 0-4-4\"/><path d=\"M9 6h6M10.5 4.5 9 6l1.5 1.5M13.5 4.5 15 6l-1.5 1.5\"/>"
+},
+{
+"n": 149,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "حرف بديل",
+"en": "Alternate glyph",
+"src": "Studio",
+"key": "alternate-glyph",
+"svg": "<path d=\"M3 19 7.5 6 12 19M4.7 14.5h5.6\"/><path d=\"M15 9a4 4 0 0 1 7 0M22 5v4h-4\"/><path d=\"M22 15a4 4 0 0 1-7 0M15 19v-4h4\"/>"
+},
+{
+"n": 150,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "لون الخط (الحد)",
+"en": "Stroke",
+"src": "Lucide",
+"key": "square-dashed",
+"svg": "<path d=\"M5 3a2 2 0 0 0-2 2\"/> <path d=\"M19 3a2 2 0 0 1 2 2\"/> <path d=\"M21 19a2 2 0 0 1-2 2\"/> <path d=\"M5 21a2 2 0 0 1-2-2\"/> <path d=\"M9 3h1\"/> <path d=\"M9 21h1\"/> <path d=\"M14 3h1\"/> <path d=\"M14 21h1\"/> <path d=\"M3 9v1\"/> <path d=\"M21 9v1\"/> <path d=\"M3 14v1\"/> <path d=\"M21 14v1\"/>"
+},
+{
+"n": 151,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "لون التعبئة",
+"en": "Fill",
+"src": "Lucide",
+"key": "paint-bucket",
+"svg": "<path d=\"M11 7 6 2\"/> <path d=\"M18.992 12H2.041\"/> <path d=\"M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595\"/> <path d=\"m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33\"/>"
+},
+{
+"n": 152,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "سماكة الخط",
+"en": "Stroke weight",
+"src": "Studio",
+"key": "stroke-weight",
+"svg": "<path d=\"M3 5h18\"/><rect x=\"3\" y=\"9.5\" width=\"18\" height=\"2.5\" rx=\"1.25\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"2\"/>"
+},
+{
+"n": 153,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "شفافية",
+"en": "Opacity",
+"src": "Lucide",
+"key": "blend",
+"svg": "<circle cx=\"15\" cy=\"9\" r=\"7\"/> <circle cx=\"9\" cy=\"15\" r=\"7\"/>"
+},
+{
+"n": 154,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "طبقة جديدة",
+"en": "New layer",
+"src": "Lucide",
+"key": "layers-plus",
+"svg": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 .83.18 2 2 0 0 0 .83-.18l8.58-3.9a1 1 0 0 0 0-1.831z\"/> <path d=\"M16 17h6\"/> <path d=\"M19 14v6\"/> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 .825.178\"/> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l2.116-.962\"/>"
+},
+{
+"n": 155,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "لوحة / صفحة",
+"en": "Sheet (artboard)",
+"src": "Lucide",
+"key": "file",
+"svg": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/>"
+},
+{
+"n": 156,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "نافذة عرض",
+"en": "Viewport",
+"src": "Studio",
+"key": "viewport",
+"svg": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 16V8h6v8H9\"/><path d=\"M16 8v3\"/>"
+},
+{
+"n": 157,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تحديث نافذة العرض",
+"en": "Update viewport",
+"src": "Studio",
+"key": "update-viewport",
+"svg": "<path d=\"M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6\"/><path d=\"M7 15V8h6\"/><path d=\"M21 15a3.5 3.5 0 0 0-6.2-1.5M14 18a3.5 3.5 0 0 0 6.2 1.5\"/><path d=\"M14.5 11.5v2.3h2.3M20.5 22v-2.3h-2.3\"/>"
+},
+{
+"n": 158,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "قص نافذة العرض",
+"en": "Crop viewport",
+"src": "Lucide",
+"key": "crop",
+"svg": "<path d=\"M6 2v14a2 2 0 0 0 2 2h14\"/> <path d=\"M18 22V8a2 2 0 0 0-2-2H2\"/>"
+},
+{
+"n": 159,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "أدلة",
+"en": "Guides",
+"src": "Studio",
+"key": "guides",
+"svg": "<path d=\"M3 3h18M3 3v18\"/><path d=\"M3 9h3M9 9h3M15 9h3M21 9h0\"/><path d=\"M15 3v3M15 12v3M15 18v3\"/>"
+},
+{
+"n": 160,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "شبكة",
+"en": "Grid",
+"src": "Lucide",
+"key": "grid-3x3",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M3 15h18\"/> <path d=\"M9 3v18\"/> <path d=\"M15 3v18\"/>"
+},
+{
+"n": 161,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "التقاط",
+"en": "Snap",
+"src": "Lucide",
+"key": "magnet",
+"svg": "<path d=\"m12 15 4 4\"/> <path d=\"M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z\"/> <path d=\"m5 8 4 4\"/>"
+},
+{
+"n": 162,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تقييد الزاوية",
+"en": "Constrain angle",
+"src": "Studio",
+"key": "constrain-angle",
+"svg": "<path d=\"M3 20h18\"/><path d=\"M3 20 16 7\"/><path d=\"M10 20a7 7 0 0 0-2-5\"/><path d=\"M14 4.5 18 5l.5 4\"/>"
+},
+{
+"n": 163,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "المؤشر المتقاطع",
+"en": "Crosshair cursor",
+"src": "Lucide",
+"key": "crosshair",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\"/> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\"/> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\"/> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\"/>"
+},
+{
+"n": 164,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تصدير PDF",
+"en": "Export PDF",
+"src": "Lucide",
+"key": "file-down",
+"svg": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M12 18v-6\"/> <path d=\"m9 15 3 3 3-3\"/>"
+},
+{
+"n": 165,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تصدير DXF",
+"en": "Export DXF",
+"src": "Studio",
+"key": "export-dxf",
+"svg": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v4a1 1 0 0 0 1 1h5\"/><path d=\"M8 18l4-7 4 7z\"/>"
+},
+{
+"n": 166,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تصدير SVG",
+"en": "Export SVG",
+"src": "Lucide",
+"key": "file-code",
+"svg": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M10 12.5 8 15l2 2.5\"/> <path d=\"m14 12.5 2 2.5-2 2.5\"/>"
+},
+{
+"n": 167,
+"sec": "الرسم والجرافيكس · Draw",
+"ar": "تصدير صورة",
+"en": "Export image",
+"src": "Lucide",
+"key": "image-down",
+"svg": "<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\"/> <path d=\"m14 19 3 3v-5.5\"/> <path d=\"m17 22 3-3\"/> <circle cx=\"9\" cy=\"9\" r=\"2\"/>"
+},
+{
+"n": 168,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "جدار",
+"en": "Wall",
+"src": "Studio",
+"key": "wall",
+"svg": "<path d=\"M3 8h18v8H3z\"/><path d=\"M7 8l-4 4M13 8l-8 8M19 8l-8 8M21 12l-4 4\"/>"
+},
+{
+"n": 169,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "جدار خارجي",
+"en": "Exterior wall",
+"src": "Studio",
+"key": "exterior-wall",
+"svg": "<path d=\"M3 21V3h18v5H8v13z\"/><path d=\"M3 12l5-5M3 18l5-5M11 8l5-5M17 8l4-4\"/>"
+},
+{
+"n": 170,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "عمود",
+"en": "Column",
+"src": "Studio",
+"key": "column",
+"svg": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1\"/><path d=\"M6 6l12 12M18 6 6 18\"/>"
+},
+{
+"n": 171,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "باب",
+"en": "Door",
+"src": "Lucide",
+"key": "door-open",
+"svg": "<path d=\"M10 21H2\"/> <path d=\"M10 3H7a2 2 0 0 0-2 2v16\"/> <path d=\"M14 12h.01\"/> <path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\"/> <path d=\"M22 21h-3\"/>"
+},
+{
+"n": 172,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "باب مزدوج",
+"en": "Double door",
+"src": "Studio",
+"key": "double-door",
+"svg": "<path d=\"M2 18h3M19 18h3\"/><path d=\"M5 18v-7M19 18v-7\"/><path d=\"M5 11a7 7 0 0 1 7 7M19 11a7 7 0 0 0-7 7\"/>"
+},
+{
+"n": 173,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "شباك",
+"en": "Window",
+"src": "Studio",
+"key": "window",
+"svg": "<path d=\"M2 9h4v6H2M22 9h-4v6h4\"/><path d=\"M6 9h12M6 12h12M6 15h12\"/>"
+},
+{
+"n": 174,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "أرضية",
+"en": "Floor",
+"src": "Studio",
+"key": "floor",
+"svg": "<path d=\"M12 4l9 5-9 5-9-5z\"/><path d=\"M3 9v3l9 5 9-5V9\"/>"
+},
+{
+"n": 175,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "سقف",
+"en": "Ceiling / slab",
+"src": "Studio",
+"key": "ceiling-slab",
+"svg": "<path d=\"M3 5h18v4H3z\"/><path d=\"M7 5 3 9M13 5l-4 4M19 5l-4 4\"/><path d=\"M6 9v12M18 9v12\"/>"
+},
+{
+"n": 176,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "درج",
+"en": "Stairs",
+"src": "Studio",
+"key": "stairs",
+"svg": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M5 7h14M5 11h14M5 15h14\"/><path d=\"M12 19V5M10 7l2-2 2 2\"/>"
+},
+{
+"n": 177,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "منحدر",
+"en": "Ramp",
+"src": "Studio",
+"key": "ramp",
+"svg": "<path d=\"M3 19h18V9z\"/><path d=\"M8 13.5l7-3.5M15 10l-3 .2M15 10l-1.8 2.4\"/>"
+},
+{
+"n": 178,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "درابزين",
+"en": "Railing",
+"src": "Studio",
+"key": "railing",
+"svg": "<path d=\"M3 6h18\"/><path d=\"M3 21h18\"/><path d=\"M4 6v15M8 6v15M12 6v15M16 6v15M20 6v15\"/>"
+},
+{
+"n": 179,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "تصوينة (Parapet)",
+"en": "Parapet",
+"src": "Studio",
+"key": "parapet",
+"svg": "<path d=\"M3 15h18M3 19h18\"/><path d=\"M3 19V9h3v6M21 19V9h-3v6\"/>"
+},
+{
+"n": 180,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "أثاث",
+"en": "Furniture",
+"src": "Lucide",
+"key": "sofa",
+"svg": "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/> <path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/> <path d=\"M4 18v2\"/> <path d=\"M20 18v2\"/> <path d=\"M12 4v9\"/>"
+},
+{
+"n": 181,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "مكتبة العناصر",
+"en": "Library",
+"src": "Lucide",
+"key": "library",
+"svg": "<path d=\"m16 6 4 14\"/> <path d=\"M12 6v14\"/> <path d=\"M8 8v12\"/> <path d=\"M4 4v16\"/>"
+},
+{
+"n": 182,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "محرر القطع",
+"en": "Piece editor",
+"src": "Studio",
+"key": "piece-editor",
+"svg": "<path d=\"M12 3 4 7.5v9L12 21l8-4.5v-3\"/><path d=\"M4 7.5l8 4.5 2.5-1.4\"/><path d=\"M12 12v9\"/><path d=\"M18.6 3.4a1.4 1.4 0 0 1 2 2L15 11l-2.8.6.6-2.8z\"/>"
+},
+{
+"n": 183,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "استيراد STL",
+"en": "Import STL",
+"src": "Lucide",
+"key": "file-box",
+"svg": "<path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M14.692 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.804\"/> <path d=\"M2.264 13.752 7 16.5l4.737-2.748\"/> <path d=\"M2.995 13.014A2 2 0 0 0 2 14.744v3.516a2 2 0 0 0 .996 1.73l3 1.74a2 2 0 0 0 2.008 0l3-1.74A2 2 0 0 0 12 18.26v-3.517a2 2 0 0 0-.995-1.73l-3-1.742a2 2 0 0 0-1.892-.064z\"/> <path d=\"M7 16.5V22\"/>"
+},
+{
+"n": 184,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "رسم من المحور",
+"en": "Draw from axis",
+"src": "Studio",
+"key": "draw-from-axis",
+"svg": "<path d=\"M3 8h18M3 16h18\"/><path d=\"M3 12h2M8 12h2M13 12h2M18 12h3\"/><circle cx=\"11.5\" cy=\"12\" r=\"2\"/>"
+},
+{
+"n": 185,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "رسم من الوجه",
+"en": "Draw from face",
+"src": "Studio",
+"key": "draw-from-face",
+"svg": "<path d=\"M3 8h18M3 16h18\"/><path d=\"M3 12h2M8 12h2M13 12h2M18 12h3\"/><circle cx=\"11.5\" cy=\"8\" r=\"2\"/>"
+},
+{
+"n": 186,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "قلب الوجهين",
+"en": "Swap faces",
+"src": "Studio",
+"key": "swap-faces",
+"svg": "<path d=\"M3 10h18M3 14h18\"/><path d=\"M8 7V3M6 5l2-2 2 2\"/><path d=\"M16 17v4M14 19l2 2 2-2\"/>"
+},
+{
+"n": 187,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "تقسيم",
+"en": "Split element",
+"src": "Lucide",
+"key": "split",
+"svg": "<path d=\"M16 3h5v5\"/> <path d=\"M8 3H3v5\"/> <path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"/> <path d=\"m15 9 6-6\"/>"
+},
+{
+"n": 188,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "قص",
+"en": "Trim",
+"src": "Studio",
+"key": "trim",
+"svg": "<path d=\"M14 3v18\"/><path d=\"M3 12h11\"/><path d=\"M16 12h1M19 12h2\"/><path d=\"m16.5 6.5 3 3M19.5 6.5l-3 3\"/>"
+},
+{
+"n": 189,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "تمديد",
+"en": "Extend",
+"src": "Studio",
+"key": "extend",
+"svg": "<path d=\"M20 3v18\"/><path d=\"M3 12h7\"/><path d=\"M12 12h1M15 12h2\"/><path d=\"m15 9 3 3-3 3\"/>"
+},
+{
+"n": 190,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "وصل",
+"en": "Join walls",
+"src": "Studio",
+"key": "join-walls",
+"svg": "<path d=\"M4 21V11M11 4h10\"/><path d=\"M4 8V5a1 1 0 0 1 1-1h3\"/>"
+},
+{
+"n": 191,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "إزاحة (Offset)",
+"en": "Offset",
+"src": "Studio",
+"key": "offset",
+"svg": "<path d=\"M3 6h14M7 18h14\"/><path d=\"M12 9v6M10 13l2 2 2-2\"/>"
+},
+{
+"n": 192,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "تحريك",
+"en": "Move",
+"src": "Lucide",
+"key": "move",
+"svg": "<path d=\"M12 2v20\"/> <path d=\"m15 19-3 3-3-3\"/> <path d=\"m19 9 3 3-3 3\"/> <path d=\"M2 12h20\"/> <path d=\"m5 9-3 3 3 3\"/> <path d=\"m9 5 3-3 3 3\"/>"
+},
+{
+"n": 193,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "تدوير",
+"en": "Rotate element",
+"src": "Lucide",
+"key": "rotate-cw-square",
+"svg": "<path d=\"M12 5H6a2 2 0 0 0-2 2v3\"/> <path d=\"m9 8 3-3-3-3\"/> <path d=\"M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2\"/>"
+},
+{
+"n": 194,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "عكس",
+"en": "Mirror",
+"src": "Lucide",
+"key": "flip-horizontal-2",
+"svg": "<path d=\"M10 12H8\"/> <path d=\"M16 12h-2\"/> <path d=\"M22 12h-2\"/> <path d=\"M4 12H2\"/> <path d=\"M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z\"/> <path d=\"M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z\"/>"
+},
+{
+"n": 195,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "مصفوفة",
+"en": "Array",
+"src": "Studio",
+"key": "array",
+"svg": "<rect x=\"2\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9.5\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"17\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/><path d=\"M4.5 17h15M17 15l2.5 2-2.5 2\"/>"
+},
+{
+"n": 196,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "فيليت",
+"en": "Fillet",
+"src": "Studio",
+"key": "fillet",
+"svg": "<path d=\"M4 20v-8a8 8 0 0 1 8-8h8\"/><path d=\"M4 7V4h3\"/>"
+},
+{
+"n": 197,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "شانفر",
+"en": "Chamfer",
+"src": "Studio",
+"key": "chamfer",
+"svg": "<path d=\"M4 20V10l6-6h10\"/><path d=\"M4 7V4h3\"/>"
+},
+{
+"n": 198,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "بُعد",
+"en": "Dimension",
+"src": "Lucide",
+"key": "ruler-dimension-line",
+"svg": "<path d=\"M10 15v-3\"/> <path d=\"M14 15v-3\"/> <path d=\"M18 15v-3\"/> <path d=\"M2 8V4\"/> <path d=\"M22 6H2\"/> <path d=\"M22 8V4\"/> <path d=\"M6 15v-3\"/> <rect x=\"2\" y=\"12\" width=\"20\" height=\"8\" rx=\"2\"/>"
+},
+{
+"n": 199,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "بُعد مؤقت",
+"en": "Temporary dimension",
+"src": "Studio",
+"key": "temporary-dimension",
+"svg": "<path d=\"M3 8v8M21 8v8\"/><path d=\"M3 12h3M18 12h3\"/><rect x=\"7\" y=\"9.5\" width=\"10\" height=\"5\" rx=\"1.5\"/>"
+},
+{
+"n": 200,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "زاوية",
+"en": "Angle",
+"src": "Lucide",
+"key": "angle",
+"svg": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M3 11a10 10 0 0 1 10 10\"/>"
+},
+{
+"n": 201,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "منسوب",
+"en": "Level",
+"src": "Studio",
+"key": "level",
+"svg": "<path d=\"M3 16h18\"/><path d=\"M8 16 5 11h6z\"/><path d=\"M13 11h7\"/>"
+},
+{
+"n": 202,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "محور",
+"en": "Grid axis",
+"src": "Studio",
+"key": "grid-axis",
+"svg": "<circle cx=\"12\" cy=\"5\" r=\"3\"/><path d=\"M12 8v3M12 14v2M12 19v2\"/>"
+},
+{
+"n": 203,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "محاور مرقمة",
+"en": "Numbered axes",
+"src": "Studio",
+"key": "numbered-axes",
+"svg": "<circle cx=\"7\" cy=\"5\" r=\"3\"/><circle cx=\"17\" cy=\"5\" r=\"3\"/><path d=\"M7 8v13M17 8v13\"/><path d=\"M3 15h18\"/>"
+},
+{
+"n": 204,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "غرفة ومساحة",
+"en": "Room and area",
+"src": "Studio",
+"key": "room-and-area",
+"svg": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\"/><path d=\"M8 10h8M9.5 14h5\"/>"
+},
+{
+"n": 205,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "جدول المساحات",
+"en": "Area schedule",
+"src": "Lucide",
+"key": "table-2",
+"svg": "<path d=\"M3 9h18\"/> <path d=\"M9 3v18\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>"
+},
+{
+"n": 206,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "مادة",
+"en": "Material",
+"src": "Lucide",
+"key": "swatch-book",
+"svg": "<path d=\"M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z\"/> <path d=\"M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7\"/> <path d=\"M7 17h.01\"/> <path d=\"m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8\"/>"
+},
+{
+"n": 207,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "هاتش",
+"en": "Hatch",
+"src": "Studio",
+"key": "hatch",
+"svg": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 11 11 3M3 19 19 3M11 21 21 11\"/>"
+},
+{
+"n": 208,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "بداية الهاتش",
+"en": "Hatch start point",
+"src": "Studio",
+"key": "hatch-start-point",
+"svg": "<path d=\"M9 3h10a2 2 0 0 1 2 2v10\"/><path d=\"M9 11l8-8M9 19 21 7M17 19l4-4\"/><path d=\"M9 3v4M17 19h4\"/><circle cx=\"5\" cy=\"19\" r=\"3\"/><path d=\"M5 19h0\"/>"
+},
+{
+"n": 209,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "نمط متداخل",
+"en": "Running bond",
+"src": "Studio",
+"key": "running-bond",
+"svg": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9.3h18M3 14.7h18\"/><path d=\"M12 4v5.3M7.5 9.3v5.4M16.5 9.3v5.4M12 14.7V20\"/>"
+},
+{
+"n": 210,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "نمط متراصف",
+"en": "Stack bond",
+"src": "Studio",
+"key": "stack-bond",
+"svg": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9.3h18M3 14.7h18M9 4v16M15 4v16\"/>"
+},
+{
+"n": 211,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "بلاط أرضيات",
+"en": "Floor tiles",
+"src": "Studio",
+"key": "floor-tiles",
+"svg": "<path d=\"M12 3 21 12 12 21 3 12z\"/><path d=\"M7.5 7.5l9 9M16.5 7.5l-9 9\"/>"
+},
+{
+"n": 212,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "مسقط",
+"en": "Plan view",
+"src": "Studio",
+"key": "plan-view",
+"svg": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\"/><path d=\"M3 12h6M13 12h8M12 3v5\"/>"
+},
+{
+"n": 213,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "قطاع",
+"en": "Section",
+"src": "Studio",
+"key": "section",
+"svg": "<path d=\"M3 21h18\"/><path d=\"M5 21V10l7-6 7 6v11\"/><path d=\"M5 14.5h14\"/>"
+},
+{
+"n": 214,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "خط القطع",
+"en": "Section line",
+"src": "Studio",
+"key": "section-line",
+"svg": "<path d=\"M6 12h3M11 12h2M15 12h3\"/><path d=\"M4 12V6M20 12V6\"/><path d=\"M2 8l2-2 2 2M18 8l2-2 2 2\"/><path d=\"M3 12h1M20 12h1\"/>"
+},
+{
+"n": 215,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "واجهة",
+"en": "Elevation",
+"src": "Studio",
+"key": "elevation",
+"svg": "<path d=\"M3 21h18\"/><path d=\"M5 21V7h14v14\"/><rect x=\"8\" y=\"10\" width=\"3\" height=\"3\"/><rect x=\"13\" y=\"10\" width=\"3\" height=\"3\"/><path d=\"M10 21v-4h4v4\"/>"
+},
+{
+"n": 216,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "رمز الواجهة",
+"en": "Elevation marker",
+"src": "Studio",
+"key": "elevation-marker",
+"svg": "<circle cx=\"12\" cy=\"14\" r=\"6\"/><path d=\"M12 3 7.5 9.5M12 3l4.5 6.5\"/><path d=\"M6 14h12\"/>"
+},
+{
+"n": 217,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "تفصيلة",
+"en": "Detail callout",
+"src": "Studio",
+"key": "detail-callout",
+"svg": "<rect x=\"2\" y=\"2\" width=\"10\" height=\"10\" rx=\"3\"/><path d=\"M11 11l3 3\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"4\"/><path d=\"M13.5 17.5h8\"/>"
+},
+{
+"n": 218,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "نموذج 3D",
+"en": "3D model",
+"src": "Lucide",
+"key": "box",
+"svg": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/> <path d=\"m3.3 7 8.7 5 8.7-5\"/> <path d=\"M12 22V12\"/>"
+},
+{
+"n": 219,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "منقسم",
+"en": "Split view",
+"src": "Lucide",
+"key": "columns-2",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M12 3v18\"/>"
+},
+{
+"n": 220,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "منظور",
+"en": "Perspective",
+"src": "Tabler",
+"key": "perspective",
+"svg": "<path d=\"M6.141 4.163l12 1.714a1 1 0 0 1 .859 .99v10.266a1 1 0 0 1 -.859 .99l-12 1.714a1 1 0 0 1 -1.141 -.99v-13.694a1 1 0 0 1 1.141 -.99\"/>"
+},
+{
+"n": 221,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "أكسونومتري",
+"en": "Axonometric",
+"src": "Studio",
+"key": "axonometric",
+"svg": "<path d=\"M12 13V3M12 13l-8.5 5M12 13l8.5 5\"/><path d=\"M10 5l2-2 2 2M5 15.5 3.5 18l3 .4M19 15.5l1.5 2.5-3 .4\"/>"
+},
+{
+"n": 222,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "كاميرا",
+"en": "Camera",
+"src": "Lucide",
+"key": "camera",
+"svg": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>"
+},
+{
+"n": 223,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "ارتفاع العين",
+"en": "Eye height",
+"src": "Studio",
+"key": "eye-height",
+"svg": "<path d=\"M3 21h18\"/><path d=\"M6 21V9M4 11l2-2 2 2\"/><path d=\"M10 9s2-3 5.5-3S21 9 21 9s-2 3-5.5 3S10 9 10 9z\"/><circle cx=\"15.5\" cy=\"9\" r=\"1\"/>"
+},
+{
+"n": 224,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "اتجاه الشمس",
+"en": "Sun direction",
+"src": "Studio",
+"key": "sun-direction",
+"svg": "<circle cx=\"7\" cy=\"7\" r=\"3\"/><path d=\"M7 2v1M7 11v1M2 7h1M11 7h1M3.5 3.5l.7.7M9.8 9.8l.7.7M10.5 3.5l-.7.7M3.5 10.5l.7-.7\"/><path d=\"M13 13l8 8M21 15v6h-6\"/>"
+},
+{
+"n": 225,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "الظلال",
+"en": "Shadows",
+"src": "Studio",
+"key": "shadows",
+"svg": "<rect x=\"5\" y=\"3\" width=\"7\" height=\"14\" rx=\"1\"/><path d=\"M12 17h3l6 4H8l-3-4\"/>"
+},
+{
+"n": 226,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "الشمال",
+"en": "North arrow",
+"src": "Studio",
+"key": "north-arrow",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 5l3.5 11L12 13.5 8.5 16z\"/>"
+},
+{
+"n": 227,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "طابق",
+"en": "Floor level",
+"src": "Lucide",
+"key": "layers",
+"svg": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>"
+},
+{
+"n": 228,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "طابق جديد",
+"en": "New floor",
+"src": "Studio",
+"key": "new-floor",
+"svg": "<path d=\"M3 21h12\"/><path d=\"M4 21V9h10v12M4 15h10\"/><path d=\"M19 4v6M16 7h6\"/>"
+},
+{
+"n": 229,
+"sec": "التصميم الأولي · Design / Build",
+"ar": "إطار اللوحة وجدول العنوان",
+"en": "Title block",
+"src": "Studio",
+"key": "title-block",
+"svg": "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"1\"/><path d=\"M13 20v-6h9M13 17h9M17.5 14v6\"/>"
+},
+{
+"n": 230,
+"sec": "المسجّل · Recorder",
+"ar": "رصاص صلب H",
+"en": "Pencil H",
+"src": "Studio",
+"key": "pencil-h",
+"svg": "<path d=\"M14.5 3.5l3 3L8 16l-4 1 1-4z\"/><path d=\"M15 14v7M20 14v7M15 17.5h5\"/>"
+},
+{
+"n": 231,
+"sec": "المسجّل · Recorder",
+"ar": "رصاص لين B",
+"en": "Pencil B",
+"src": "Studio",
+"key": "pencil-b",
+"svg": "<path d=\"M14.5 3.5l3 3L8 16l-4 1 1-4z\"/><path d=\"M15 14v7h3.2a1.75 1.75 0 0 0 0-3.5H15M15 17.5h2.7a1.75 1.75 0 0 0 0-3.5H15\"/>"
+},
+{
+"n": 232,
+"sec": "المسجّل · Recorder",
+"ar": "قلم حبر",
+"en": "Ink pen",
+"src": "Lucide",
+"key": "pen",
+"svg": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>"
+},
+{
+"n": 233,
+"sec": "المسجّل · Recorder",
+"ar": "تهشير",
+"en": "Hatching tool",
+"src": "Studio",
+"key": "hatching-tool",
+"svg": "<path d=\"M3 14l6-6M3 20 15 8M9 20l6-6\"/><path d=\"M18 3l3 3-5.5 5.5-3.7.7.7-3.7z\"/>"
+},
+{
+"n": 234,
+"sec": "المسجّل · Recorder",
+"ar": "مسطرة",
+"en": "Ruler",
+"src": "Lucide",
+"key": "ruler",
+"svg": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/> <path d=\"m14.5 12.5 2-2\"/> <path d=\"m11.5 9.5 2-2\"/> <path d=\"m8.5 6.5 2-2\"/> <path d=\"m17.5 15.5 2-2\"/>"
+},
+{
+"n": 235,
+"sec": "المسجّل · Recorder",
+"ar": "منظور بنقطة",
+"en": "1-point perspective",
+"src": "Studio",
+"key": "1-point-perspective",
+"svg": "<path d=\"M2 12h20\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><path d=\"M3 21l7.8-7.8M21 21l-7.8-7.8M3 3l7.8 7.8M21 3l-7.8 7.8\"/>"
+},
+{
+"n": 236,
+"sec": "المسجّل · Recorder",
+"ar": "منظور بنقطتين",
+"en": "2-point perspective",
+"src": "Studio",
+"key": "2-point-perspective",
+"svg": "<path d=\"M2 8h20\"/><path d=\"M12 5v15\"/><path d=\"M3 8l9-3M3 8l9 12M21 8l-9-3M21 8l-9 12\"/>"
+},
+{
+"n": 237,
+"sec": "المسجّل · Recorder",
+"ar": "منظور بثلاث نقاط",
+"en": "3-point perspective",
+"src": "Studio",
+"key": "3-point-perspective",
+"svg": "<path d=\"M3 5l7 6M21 5l-7 6M10 11h4M10 11l2 10M14 11l-2 10\"/><circle cx=\"3\" cy=\"5\" r=\"1\"/><circle cx=\"21\" cy=\"5\" r=\"1\"/>"
+},
+{
+"n": 238,
+"sec": "المسجّل · Recorder",
+"ar": "شبكة أيزومترية",
+"en": "Isometric grid",
+"src": "Studio",
+"key": "isometric-grid",
+"svg": "<path d=\"M12 3 21 8v8l-9 5-9-5V8z\"/><path d=\"M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5M16.5 5.5l-9 5\"/>"
+},
+{
+"n": 239,
+"sec": "المسجّل · Recorder",
+"ar": "تسجيل",
+"en": "Record",
+"src": "Lucide",
+"key": "circle-dot",
+"svg": "<circle cx=\"12\" cy=\"12\" r=\"1\"/> <circle cx=\"12\" cy=\"12\" r=\"10\"/>"
+},
+{
+"n": 240,
+"sec": "المسجّل · Recorder",
+"ar": "إيقاف مؤقت",
+"en": "Pause",
+"src": "Lucide",
+"key": "pause",
+"svg": "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>"
+},
+{
+"n": 241,
+"sec": "المسجّل · Recorder",
+"ar": "استئناف",
+"en": "Resume",
+"src": "Lucide",
+"key": "play",
+"svg": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>"
+},
+{
+"n": 242,
+"sec": "المسجّل · Recorder",
+"ar": "مقطع جديد",
+"en": "New clip",
+"src": "Studio",
+"key": "new-clip",
+"svg": "<rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M6 6v12M2 10h4M2 14h4\"/><path d=\"M20 9v6M17 12h5\"/>"
+},
+{
+"n": 243,
+"sec": "المسجّل · Recorder",
+"ar": "علامة",
+"en": "Marker",
+"src": "Lucide",
+"key": "flag",
+"svg": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>"
+},
+{
+"n": 244,
+"sec": "المسجّل · Recorder",
+"ar": "قص الصمت",
+"en": "Cut silences",
+"src": "Studio",
+"key": "cut-silences",
+"svg": "<path d=\"M2 10v4M5 7v10M8 9v6M18 9v6M21 7v10\"/><path d=\"M11 12h0M13 12h0M15 12h0\"/><path d=\"m11.5 5 3 3M14.5 5l-3 3\"/>"
+},
+{
+"n": 245,
+"sec": "المسجّل · Recorder",
+"ar": "تسريع الرسم",
+"en": "Time-lapse",
+"src": "Studio",
+"key": "time-lapse",
+"svg": "<path d=\"M12 21a9 9 0 1 1 9-9\"/><path d=\"M12 7v5l3 2\"/><path d=\"m14 16 3.5 2.5L14 21zM18 16l3.5 2.5L18 21z\"/>"
+},
+{
+"n": 246,
+"sec": "المسجّل · Recorder",
+"ar": "إعادة التشغيل",
+"en": "Replay",
+"src": "Lucide",
+"key": "rotate-ccw",
+"svg": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/>"
+},
+{
+"n": 247,
+"sec": "المسجّل · Recorder",
+"ar": "مقاس 16:9",
+"en": "Aspect 16:9",
+"src": "Lucide",
+"key": "rectangle-horizontal",
+"svg": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/>"
+},
+{
+"n": 248,
+"sec": "المسجّل · Recorder",
+"ar": "مقاس 9:16",
+"en": "Aspect 9:16",
+"src": "Lucide",
+"key": "rectangle-vertical",
+"svg": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\"/>"
+},
+{
+"n": 249,
+"sec": "المسجّل · Recorder",
+"ar": "مقاس 1:1",
+"en": "Aspect 1:1",
+"src": "Lucide",
+"key": "square",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>"
+},
+{
+"n": 250,
+"sec": "المسجّل · Recorder",
+"ar": "تصدير فيديو",
+"en": "Export video",
+"src": "Lucide",
+"key": "file-video",
+"svg": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z\"/>"
+},
+{
+"n": 251,
+"sec": "استوديو الحركة · Motion",
+"ar": "المسرح",
+"en": "Stage",
+"src": "Studio",
+"key": "stage",
+"svg": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"8\" width=\"10\" height=\"8\" rx=\"1\"/>"
+},
+{
+"n": 252,
+"sec": "استوديو الحركة · Motion",
+"ar": "الخط الزمني",
+"en": "Timeline",
+"src": "Studio",
+"key": "timeline",
+"svg": "<rect x=\"3\" y=\"5\" width=\"8\" height=\"3\" rx=\"1.5\"/><rect x=\"7\" y=\"10.5\" width=\"10\" height=\"3\" rx=\"1.5\"/><rect x=\"4\" y=\"16\" width=\"6\" height=\"3\" rx=\"1.5\"/><path d=\"M14 3v18M12.5 3h3\"/>"
+},
+{
+"n": 253,
+"sec": "استوديو الحركة · Motion",
+"ar": "مفتاح حركة",
+"en": "Keyframe",
+"src": "Tabler",
+"key": "keyframe",
+"svg": "<path d=\"M13.225 18.412a1.595 1.595 0 0 1 -1.225 .588c-.468 0 -.914 -.214 -1.225 -.588l-4.361 -5.248a1.844 1.844 0 0 1 0 -2.328l4.361 -5.248a1.595 1.595 0 0 1 1.225 -.588c.468 0 .914 .214 1.225 .588l4.361 5.248a1.844 1.844 0 0 1 0 2.328l-4.361 5.248\"/>"
+},
+{
+"n": 254,
+"sec": "استوديو الحركة · Motion",
+"ar": "إضافة مفتاح",
+"en": "Add keyframe",
+"src": "Studio",
+"key": "add-keyframe",
+"svg": "<path d=\"M9 4l6 8-6 8-6-8z\"/><path d=\"M19 9v6M16 12h6\"/>"
+},
+{
+"n": 255,
+"sec": "استوديو الحركة · Motion",
+"ar": "تسجيل الحركة",
+"en": "Record motion",
+"src": "Studio",
+"key": "record-motion",
+"svg": "<path d=\"M3 19c3 0 4-3 6-7s4-6 6-6\" /><path d=\"M15 3v6\"/><circle cx=\"18\" cy=\"17\" r=\"4\"/><circle cx=\"18\" cy=\"17\" r=\"1.2\"/>"
+},
+{
+"n": 256,
+"sec": "استوديو الحركة · Motion",
+"ar": "انتقال سحري",
+"en": "Magic move",
+"src": "Studio",
+"key": "magic-move",
+"svg": "<rect x=\"3\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><circle cx=\"17\" cy=\"7\" r=\"4\"/><path d=\"M6.5 10a6 6 0 0 1 5-4.5\"/><path d=\"M9.5 3.8l2 1.7-2.2 1.4\"/>"
+},
+{
+"n": 257,
+"sec": "استوديو الحركة · Motion",
+"ar": "كاميرا: تحريك",
+"en": "Camera pan",
+"src": "Studio",
+"key": "camera-pan",
+"svg": "<rect x=\"5\" y=\"7\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M1.5 12H3M21 12h1.5\"/><path d=\"M3.5 10 2 12l1.5 2M20.5 10l1.5 2-1.5 2\"/>"
+},
+{
+"n": 258,
+"sec": "استوديو الحركة · Motion",
+"ar": "كاميرا: تقريب",
+"en": "Camera zoom",
+"src": "Studio",
+"key": "camera-zoom",
+"svg": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"8\" y=\"9\" width=\"8\" height=\"6\" rx=\"1\"/><path d=\"M5.5 7.5 8 9M18.5 7.5 16 9M5.5 16.5 8 15M18.5 16.5 16 15\"/>"
+},
+{
+"n": 259,
+"sec": "استوديو الحركة · Motion",
+"ar": "منحنى التسارع",
+"en": "Easing curve",
+"src": "Lucide",
+"key": "spline",
+"svg": "<circle cx=\"19\" cy=\"5\" r=\"2\"/> <circle cx=\"5\" cy=\"19\" r=\"2\"/> <path d=\"M5 17A12 12 0 0 1 17 5\"/>"
+},
+{
+"n": 260,
+"sec": "استوديو الحركة · Motion",
+"ar": "مسار التعليق الصوتي",
+"en": "Voice-over track",
+"src": "Lucide",
+"key": "mic",
+"svg": "<path d=\"M12 19v3\"/> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>"
+},
+{
+"n": 261,
+"sec": "استوديو الحركة · Motion",
+"ar": "مسار المؤثرات",
+"en": "Effects track",
+"src": "Studio",
+"key": "effects-track",
+"svg": "<rect x=\"2\" y=\"14\" width=\"20\" height=\"6\" rx=\"2\"/><path d=\"M12 2l1.2 3.3L16.5 6.5l-3.3 1.2L12 11l-1.2-3.3L7.5 6.5l3.3-1.2z\"/>"
+},
+{
+"n": 262,
+"sec": "استوديو الحركة · Motion",
+"ar": "شكل الموجة",
+"en": "Waveform",
+"src": "Lucide",
+"key": "audio-waveform",
+"svg": "<path d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\"/>"
+},
+{
+"n": 263,
+"sec": "استوديو الحركة · Motion",
+"ar": "علامة صمت تلقائية",
+"en": "Silence marker",
+"src": "Studio",
+"key": "silence-marker",
+"svg": "<path d=\"M3 19h18\"/><path d=\"M12 15V4\"/><path d=\"M12 4h6l-1.5 2.5L18 9h-6\"/>"
+},
+{
+"n": 264,
+"sec": "استوديو الحركة · Motion",
+"ar": "صوت العنصر",
+"en": "Element sound",
+"src": "Studio",
+"key": "element-sound",
+"svg": "<rect x=\"2\" y=\"9\" width=\"7\" height=\"7\" rx=\"1\"/><path d=\"M12 10.5h2l3-3v10l-3-3h-2z\"/><path d=\"M20 9.5a4 4 0 0 1 0 6\"/>"
+},
+{
+"n": 265,
+"sec": "استوديو الحركة · Motion",
+"ar": "كتم",
+"en": "Mute",
+"src": "Lucide",
+"key": "volume-x",
+"svg": "<path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\"/> <path d=\"m16.5 14.5 5-5\"/> <path d=\"m16.5 9.5 5 5\"/>"
+},
+{
+"n": 266,
+"sec": "استوديو الحركة · Motion",
+"ar": "تأثير انحناء الورقة",
+"en": "Page curl",
+"src": "Studio",
+"key": "page-curl",
+"svg": "<path d=\"M19 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8\"/><path d=\"M13 21c0-4.5 2.5-8.5 6-9-.5 4.5-2.5 9-6 9z\"/>"
+},
+{
+"n": 267,
+"sec": "استوديو الحركة · Motion",
+"ar": "تأثير النص",
+"en": "Text effect",
+"src": "Studio",
+"key": "text-effect",
+"svg": "<path d=\"M3 6V4h11v2M8.5 4v16M6.5 20h4\"/><path d=\"M15 12h6M17 16h5M19 20h3\"/>"
+},
+{
+"n": 268,
+"sec": "استوديو الحركة · Motion",
+"ar": "عمق ثلاثي الأبعاد",
+"en": "3D depth",
+"src": "Studio",
+"key": "3d-depth",
+"svg": "<path d=\"M5 4l9 2v12l-9 2z\"/><path d=\"M18 8a6 6 0 0 1 0 8\"/><path d=\"M20.3 15.2 18 16l-.6-2.3\"/>"
+},
+{
+"n": 269,
+"sec": "استوديو الحركة · Motion",
+"ar": "نقاط / رموز",
+"en": "Halftone",
+"src": "Studio",
+"key": "halftone",
+"svg": "<circle cx=\"5\" cy=\"5\" r=\"2\"/><circle cx=\"12\" cy=\"5\" r=\"1.5\"/><circle cx=\"19\" cy=\"5\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\".5\"/><circle cx=\"5\" cy=\"19\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\".5\"/>"
+},
+{
+"n": 270,
+"sec": "استوديو الحركة · Motion",
+"ar": "انتقال",
+"en": "Transition",
+"src": "Tabler",
+"key": "transition-right",
+"svg": "<path d=\"M18 3a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3\"/> <path d=\"M3 18v-12a3 3 0 1 1 6 0v12a3 3 0 0 1 -6 0\"/> <path d=\"M9 12h8\"/> <path d=\"M14 15l3 -3l-3 -3\"/>"
+},
+{
+"n": 271,
+"sec": "استوديو الحركة · Motion",
+"ar": "شكل",
+"en": "Shape",
+"src": "Lucide",
+"key": "shapes",
+"svg": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>"
+},
+{
+"n": 272,
+"sec": "استوديو الحركة · Motion",
+"ar": "تشغيل",
+"en": "Play",
+"src": "Lucide",
+"key": "play",
+"svg": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>"
+},
+{
+"n": 273,
+"sec": "استوديو الحركة · Motion",
+"ar": "إيقاف",
+"en": "Stop",
+"src": "Lucide",
+"key": "square",
+"svg": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>"
+},
+{
+"n": 274,
+"sec": "استوديو الحركة · Motion",
+"ar": "دخول العنصر",
+"en": "In point",
+"src": "Studio",
+"key": "in-point",
+"svg": "<path d=\"M9 4H6v16h3\"/><path d=\"M12 12h9M18 9l3 3-3 3\"/>"
+},
+{
+"n": 275,
+"sec": "استوديو الحركة · Motion",
+"ar": "خروج العنصر",
+"en": "Out point",
+"src": "Studio",
+"key": "out-point",
+"svg": "<path d=\"M15 4h3v16h-3\"/><path d=\"M3 12h9M9 9l3 3-3 3\"/>"
+}
+]
