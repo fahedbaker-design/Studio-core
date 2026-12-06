@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.0.0';
+S.coreVer='1.2.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -84,13 +84,19 @@ S.watchInsets=function(el){const set=()=>{const r=S.insets();el.style.setPropert
 /* ---------- cards: collapse; segmented controls ---------- */
 document.addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('[data-s=collapse]');
-  if(c){const card=c.closest('.s-card');const min=!card.classList.contains('min');card.classList.toggle('min',min);c.dataset.ic=min?'chevron-down':'chevron-up';c.dataset.tk=min?'expand':'collapse';fillIcons(c.parentElement);S.apply(c.parentElement);
-    if(card.id)try{const k='studio-card-'+card.id;localStorage.setItem(k,min?'1':'0')}catch(_){}return}
-  const sb=e.target.closest&&e.target.closest('.s-seg>button');
+  if(c){const card=c.closest('.s-card');S.fold(card,!card.classList.contains('min'),true);return}
+  const sb=e.target.closest&&e.target.closest('.s-seg>button,.s-tabs>button');
   if(sb&&!sb.disabled){const seg=sb.parentElement;if(sb.classList.contains('on')&&!seg.dataset.toggle)return;$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b===sb));
     seg.dataset.value=sb.dataset.v||'';seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
   const s=e.target.closest&&e.target.closest('[data-s]');if(!s)return;
   const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes()});
+/* fold / unfold a card with a short height animation; the chevron turns (CSS) */
+S.fold=function(card,min,remember){const h0=card.offsetHeight;card.classList.toggle('min',!!min);const h1=card.offsetHeight;
+  $$('[data-s=collapse]',card).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'});fillIcons(card);S.apply(card);
+  if(h0!==h1&&card.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){card.animate([{height:h0+'px'},{height:h1+'px'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
+    if(!min)$$(':scope>:not(.s-top)',card).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}))}
+  if(remember&&card.id)try{localStorage.setItem('studio-card-'+card.id,min?'1':'0')}catch(_){}
+  document.dispatchEvent(new CustomEvent('studio:fold',{detail:{card,min}}))};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */
@@ -247,7 +253,7 @@ S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};o
   if(!localStorage.getItem(UIK)&&o.lang)UI.lang=o.lang;
   /* cards remember whether they were folded; on a portrait screen the cards marked data-fold="portrait" start folded */
   $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;
-    const min=v!=null?v==='1':(c.dataset.fold==='portrait'&&port);c.classList.toggle('min',min);const b=c.querySelector('[data-s=collapse]');if(b){b.dataset.ic=min?'chevron-down':'chevron-up';b.dataset.tk=min?'expand':'collapse'}});
+    const min=v!=null?v==='1':(c.dataset.fold==='portrait'&&port);c.classList.toggle('min',min);$$('[data-s=collapse]',c).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'})});
   $$('[data-s=hideui]').forEach(b=>{b.dataset.ic='maximize';b.dataset.tk='hideUI'});
   fillIcons();S.setTheme(UI.theme);S.setLang(UI.lang);
   if(o.sw)S.registerSW(o.sw);

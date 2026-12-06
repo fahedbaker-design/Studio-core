@@ -26,9 +26,9 @@
 #plan .dimt{font:600 22px var(--font);fill:var(--acc);text-anchor:middle;paint-order:stroke;stroke:var(--canvas);stroke-width:6px}
 #plan .grid{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
 #ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:var(--fl);font-weight:600;pointer-events:none}
-/* table workspace: the sheet itself fills the workspace below the top band; it never moves */
-#tbl{position:absolute;inset:0;top:calc(var(--sat) + var(--m) + 48px + var(--m));overflow:auto;background:var(--card);border-top:1px solid var(--line2)}
-#tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums;margin-bottom:84px}
+/* table workspace: a floating sheet with tabs; part of the workspace, so it never moves or hides */
+#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(2 * var(--m) + var(--cw) + var(--sar))}
+#tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
 #tbl th,#tbl td{height:32px;padding:0 12px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);white-space:nowrap;text-align:center}
 #tbl th{position:sticky;top:0;background:var(--btn);z-index:2;font-size:var(--fs);color:var(--ink2);font-weight:600;cursor:pointer;height:40px;line-height:1.25}
 #tbl th small{font-weight:400;color:var(--ink3)}
@@ -41,7 +41,11 @@
 #tbl th.colsel{background:color-mix(in srgb,var(--acc) 18%,var(--btn))}
 #tbl td.cur{box-shadow:inset 0 0 0 2px var(--acc)}
 #tbl td.tot{font-weight:600}
-#tbl .pad{width:calc(var(--cw) + 2 * var(--m));border:0;background:transparent}
+#tbl .lv{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;font-size:var(--fs);font-weight:600}
+#tbl .lv1{background:var(--accs);color:var(--acc)}#tbl .lv2{background:var(--acc);color:#fff}#tbl .lv0{color:var(--ink3)}
+#tbl .ok{color:var(--good);font-weight:600}#tbl .no{color:var(--bad);font-weight:600}
+.chart{padding:16px 20px;display:flex;flex-direction:column;gap:20px}.chart h4{margin:0 0 8px;font-size:var(--fs);color:var(--ink2)}
+.chart svg{width:100%;max-width:620px;height:auto;display:block;overflow:visible;margin-inline:auto}.chart .bar{fill:var(--acc)}.chart .bar2{fill:var(--ink3)}.chart text{font:11px var(--font);fill:var(--ink2)}.chart .ax{stroke:var(--line2)}
 </style>
 </head>
 <body>
@@ -49,7 +53,10 @@
   <div class="s-stage" id="stage">
     <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="ph" hidden></div>
-    <div id="tbl" hidden></div>
+    <div class="s-wcard" id="tcard" hidden>
+      <div class="s-top"><div class="s-tabs" id="tabs"></div><span class="sp"></span><button class="s-btn" data-ic="search" data-tk="mFind" data-act="mdemo"></button><button class="s-btn" data-ic="filter" data-tk="mFil" data-act="mdemo"></button></div>
+      <div class="s-wbody" id="tbl"></div>
+    </div>
   </div>
 
   <!-- start: project, views, layers -->
@@ -63,8 +70,8 @@
     </div>
   </div>
 
-  <!-- top centre: view / sheet switch (always visible) -->
-  <div class="s-float s-tc s-keep"><div class="s-card h" id="cView"></div></div>
+  <!-- top centre: view switch (always visible) -->
+  <div class="s-float s-tc s-keep" id="fView"><div class="s-card h" id="cView"></div></div>
 
   <!-- end: actions + properties of the selection -->
   <div class="s-float s-te">
@@ -82,18 +89,16 @@
     </div>
   </div>
 
-  <!-- bottom centre: tools -->
-  <div class="s-float s-bc"><div class="s-card h" id="cTools"></div></div>
-  <!-- bottom end: hide / show panels (always visible) -->
-  <div class="s-float s-be s-keep"><div class="s-card h"><button class="s-btn" data-s="hideui"></button></div></div>
-  <!-- bottom start: info lines + version -->
-  <div class="s-float s-bs"><div class="s-info" id="s-info"></div></div>
+  <!-- bottom centre: tools; the last button hides / shows the panels and stays -->
+  <div class="s-float s-bc s-shrink"><div class="s-card h" id="cTools"></div></div>
+  <!-- bottom end: info lines + version (right in English, left in Arabic) -->
+  <div class="s-float s-be"><div class="s-info" id="s-info"></div></div>
 </div>
 
 <script src="./1/icons.js"></script>
 <script src="./1/studio.js"></script>
 <script>
-const APP_VER='1.1.0';
+const APP_VER='1.2.0';
 const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
 const STR={
   menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
@@ -137,6 +142,8 @@ const STR={
   pickCol:['اضغط على عنوان عمود أو خانة.','Tap a column title or a cell.'],
   id:['الرقم','ID'],name:['الاسم','Name'],sec:['الشعبة','Sec.'],total:['المجموع','Total'],
   students:['طالبًا','students'],cols:['أعمدة','columns'],elements:['عنصرًا','elements'],floors:['طابقان','2 floors'],layersN:['4 طبقات','4 layers'],
+  hideUI:['إخفاء اللوحات','Hide panels'],sessions:['لقاءات','sessions'],cwT:['الفصلي','Coursework'],finT:['النهائي','Final'],status:['الحالة','Status'],pass:['ناجح','Pass'],fail:['راسب','Fail'],
+  hist:['توزيع المجموع','Distribution of totals'],colAvg:['متوسط كل عمود (%)','Average of each column (%)'],summary:['ملخص المساق','Course summary'],nSt:['الطلاب','Students'],avgT:['متوسط المجموع','Average total'],passN:['الناجحون','Passed'],failN:['الراسبون','Failed'],partT:['مجموع المشاركة','Participation total'],
   project:['شقة نموذجية','Sample apartment'],gradebook:['دفتر الدرجات','Gradebook']
 };
 /* ======================= drawing demo ======================= */
@@ -263,10 +270,11 @@ $('#navBody').addEventListener('click',e=>{const v=e.target.closest('[data-view]
   if(c){MV.course=+c.dataset.course;MV.col=null;MV.cell=null;navMarks();drawTable();marksProps();info()}});
 /* ---- top centre ---- */
 function viewDraw(){$('#cView').innerHTML=`<div class="s-seg" style="width:220px">${[['plan','plan-view','plan'],['3d','box','m3d'],['split','columns-2','split'],['sec','section','secV'],['el','elevation','elV']].map(x=>`<button data-v="${x[0]}" class="${DV.mode===x[0]?'on':''}" data-tk="${x[2]}">${ic(x[1])}</button>`).join('')}</div>`;S.apply($('#cView'))}
-$('#cView').addEventListener('change',e=>{const v=e.detail&&e.detail.value;if(!v)return;if(mode!=='draw'){MV.sheet=v;return}DV.mode=v;$('#ph').hidden=v==='plan';$('#ph').textContent=t('in3d');drawPlan()});
+$('#cView').addEventListener('change',e=>{const v=e.detail&&e.detail.value;if(!v)return;DV.mode=v;$('#ph').hidden=v==='plan';$('#ph').textContent=t('in3d');drawPlan()});
 /* ---- tools ---- */
 function toolsDraw(){const T=[['sel','mouse-pointer-2','tSel'],'|',['wall','wall','tWall'],['col','column','tCol'],['door','door-open','tDoor'],['win','window','tWin'],['floor','floor','tFloor'],['stair','stairs','tStair'],'|',['furn','sofa','tFurn'],['dim','ruler-dimension-line','tDim'],['cut','section-line','tCut'],['cam','camera','tCam']];
-  $('#cTools').innerHTML=T.map(x=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('');S.icons($('#cTools'));S.apply($('#cTools'))}
+  $('#cTools').innerHTML=T.map(x=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
+function hideBtn(){const min=$('#app').classList.contains('s-min');return `<span class="s-vsep"></span><button class="s-btn${min?' on':''}" data-s="hideui" data-ic="${min?'minimize':'maximize'}" data-tk="${min?'showUI':'hideUI'}"></button>`}
 $('#cTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;if(mode!=='draw'){if(b.dataset.tool!=='sel')demo();return}
   DV.tool=b.dataset.tool;$$('#cTools [data-tool]').forEach(x=>x.classList.toggle('on',x===b))});
 /* ======================= table demo ======================= */
@@ -280,12 +288,29 @@ const MV={course:0,sheet:'shG',col:null,cell:null};
 const C=()=>COURSES[MV.course];
 const nm=o=>S.lang()==='en'?o.en:o.ar;
 function total(s){let x=0;C().cols.forEach((c,j)=>{if(s.m[j]!=null)x+=s.m[j]/c.max*c.wt});return Math.round(x*10)/10}
-function drawTable(){const c=C();let h=`<table><thead><tr><th class="st1">${esc(t('id'))}</th><th class="st2">${esc(t('name'))}</th><th>${esc(t('sec'))}</th>`+c.cols.map((col,j)=>`<th class="c${MV.col===j?' colsel':''}" data-col="${j}">${esc(nm(col))}<br><small class="num">${col.max}</small></th>`).join('')+`<th>${esc(t('total'))}</th><th class="pad"></th></tr></thead><tbody>`;
-  c.st.forEach((s,i)=>{h+=`<tr><td class="st1 id num">${s.id}</td><td class="st2">${esc(nm(s))}</td><td class="num">${s.sec}</td>`+s.m.map((v,j)=>`<td class="c num${MV.col===j?' colsel':''}${MV.cell&&MV.cell[0]===i&&MV.cell[1]===j?' cur':''}" data-r="${i}" data-c="${j}">${v==null?'':v}</td>`).join('')+`<td class="tot num">${total(s)}</td><td class="pad"></td></tr>`});
+function drawTable(){const sh=MV.sheet;if(sh==='shP')return drawPart();if(sh==='shR')return drawRes();if(sh==='shA')return drawAna();const c=C();let h=`<table><thead><tr><th class="st1">${esc(t('id'))}</th><th class="st2">${esc(t('name'))}</th><th>${esc(t('sec'))}</th>`+c.cols.map((col,j)=>`<th class="c${MV.col===j?' colsel':''}" data-col="${j}">${esc(nm(col))}<br><small class="num">${col.max}</small></th>`).join('')+`<th>${esc(t('total'))}</th></tr></thead><tbody>`;
+  c.st.forEach((s,i)=>{h+=`<tr><td class="st1 id num">${s.id}</td><td class="st2">${esc(nm(s))}</td><td class="num">${s.sec}</td>`+s.m.map((v,j)=>`<td class="c num${MV.col===j?' colsel':''}${MV.cell&&MV.cell[0]===i&&MV.cell[1]===j?' cur':''}" data-r="${i}" data-c="${j}">${v==null?'':v}</td>`).join('')+`<td class="tot num">${total(s)}</td></tr>`});
   $('#tbl').innerHTML=h+'</tbody></table>'}
-$('#tbl').addEventListener('click',e=>{const th=e.target.closest('[data-col]'),td=e.target.closest('td[data-c]');if(th){MV.col=+th.dataset.col;MV.cell=null}else if(td){MV.col=+td.dataset.c;MV.cell=[+td.dataset.r,+td.dataset.c]}else return;
+const DATES=['14/9','18/9','21/9','25/9','28/9','2/10','5/10','9/10'];
+COURSES.forEach(c=>c.st.forEach(s=>{s.p=DATES.map(()=>{const r=rnd();return r<.25?0:r<.8?1:2})}));
+const head2=()=>`<th class="st1">${esc(t('id'))}</th><th class="st2">${esc(t('name'))}</th><th>${esc(t('sec'))}</th>`;
+const row2=s=>`<td class="st1 id num">${s.id}</td><td class="st2">${esc(nm(s))}</td><td class="num">${s.sec}</td>`;
+function drawPart(){const c=C();$('#tbl').innerHTML=`<table class="s-in"><thead><tr>${head2()}${DATES.map(d=>`<th class="num">${d}</th>`).join('')}<th>${esc(t('total'))}</th></tr></thead><tbody>`+
+  c.st.map(s=>`<tr>${row2(s)}${s.p.map(v=>`<td><span class="lv lv${v}">${v}</span></td>`).join('')}<td class="tot num">${s.p.reduce((a,b)=>a+b,0)}</td></tr>`).join('')+'</tbody></table>'}
+function parts(s){let cw=0,fi=0;C().cols.forEach((col,j)=>{if(s.m[j]==null)return;const x=s.m[j]/col.max*col.wt;if(col.g==='fin')fi+=x;else cw+=x});return[Math.round(cw*10)/10,Math.round(fi*10)/10]}
+function drawRes(){const c=C();$('#tbl').innerHTML=`<table class="s-in"><thead><tr>${head2()}<th>${esc(t('cwT'))}</th><th>${esc(t('finT'))}</th><th>${esc(t('total'))}</th><th>${esc(t('status'))}</th></tr></thead><tbody>`+
+  c.st.map(s=>{const[a,b]=parts(s),tt=total(s);return`<tr>${row2(s)}<td class="num">${a}</td><td class="num">${b}</td><td class="tot num">${tt}</td><td class="${tt>=50?'ok':'no'}">${esc(t(tt>=50?'pass':'fail'))}</td></tr>`}).join('')+'</tbody></table>'}
+function drawAna(){const c=C(),T=c.st.map(total),bins=Array(10).fill(0);T.forEach(v=>bins[Math.min(9,Math.floor(v/10))]++);const mx=Math.max(...bins,1),W=600,H=180,bw=W/10;
+  const rtl=document.documentElement.dir==='rtl',X=i=>rtl?W-(i+1)*bw:i*bw;
+  let h=`<div class="chart s-in"><div><h4>${esc(t('hist'))}</h4><svg viewBox="0 -10 ${W} ${H+30}"><line class="ax" x1="0" y1="${H}" x2="${W}" y2="${H}"/>`+bins.map((n,i)=>{const bh=n/mx*(H-10);return`<rect class="bar" x="${X(i)+6}" y="${H-bh}" width="${bw-12}" height="${bh}" rx="3"/><text x="${X(i)+bw/2}" y="${H-bh-6}" text-anchor="middle">${n||''}</text><text x="${X(i)+bw/2}" y="${H+16}" text-anchor="middle">${i*10}</text>`}).join('')+`</svg></div>`;
+  const av=c.cols.map((col,j)=>{const v=c.st.map(s=>s.m[j]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length/col.max*100:0}),cb=W/av.length,XC=i=>rtl?W-(i+1)*cb:i*cb;
+  h+=`<div><h4>${esc(t('colAvg'))}</h4><svg viewBox="0 -10 ${W} ${H+30}"><line class="ax" x1="0" y1="${H}" x2="${W}" y2="${H}"/>`+av.map((v,i)=>{const bh=v/100*(H-10);return`<rect class="bar2" x="${XC(i)+14}" y="${H-bh}" width="${cb-28}" height="${bh}" rx="3"/><text x="${XC(i)+cb/2}" y="${H-bh-6}" text-anchor="middle">${Math.round(v)}</text><text x="${XC(i)+cb/2}" y="${H+16}" text-anchor="middle">${esc(nm(c.cols[i]))}</text>`}).join('')+`</svg></div></div>`;
+  $('#tbl').innerHTML=h}
+$('#tbl').addEventListener('click',e=>{if(MV.sheet!=='shG')return;const th=e.target.closest('[data-col]'),td=e.target.closest('td[data-c]');if(th){MV.col=+th.dataset.col;MV.cell=null}else if(td){MV.col=+td.dataset.c;MV.cell=[+td.dataset.r,+td.dataset.c]}else return;
   const sc=$('#tbl'),x=sc.scrollLeft,y=sc.scrollTop;drawTable();sc.scrollLeft=x;sc.scrollTop=y;marksProps()});
 function marksProps(){const P=$('#propBody'),c=C();
+  if(MV.sheet!=='shG'){const T=c.st.map(total),pass=T.filter(v=>v>=50).length,avgT=T.reduce((a,b)=>a+b,0)/T.length;
+    P.innerHTML=SEC(t('summary'),B('chart-column','mSum','mdemo'),[['nSt',c.st.length],['avgT',avgT.toFixed(1)],['passN',pass],['failN',c.st.length-pass]].map(x=>`<div class="s-val"><span class="l">${esc(t(x[0]))}</span><span class="v">${x[1]}</span></div>`).join(''),1);S.icons(P);S.apply(P);return}
   if(MV.col==null){P.innerHTML=SEC(nm(c),'',`<div class="s-hint">${esc(t('pickCol'))}</div>`,1);return}
   const col=c.cols[MV.col],v=c.st.map(s=>s.m[MV.col]).filter(x=>x!=null),avg=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
   P.innerHTML=SEC(nm(col),B('list-plus','sortA','mdemo')+B('lock','lockC','mdemo')+B('trash-2','del','mdemo','bad'),
@@ -299,14 +324,16 @@ $('#propBody').addEventListener('change',e=>{if(mode==='draw'||MV.col==null)retu
   const seg=e.target.closest('.s-seg[data-mk]');if(seg){col.g=e.detail.value;return}
   const f=e.target.dataset.mf;if(!f)return;if(f==='name'){col[S.lang()==='en'?'en':'ar']=e.target.value.trim()||nm(col)}else{const v=parseFloat(e.target.value);if(isFinite(v)&&v>0)col[f]=v}drawTable();marksProps()});
 function navMarks(){$('#navBody').innerHTML=SEC(t('courses'),B('plus','add','demo'),`<div class="s-list">${COURSES.map((c,i)=>`<button class="s-li${MV.course===i?' on':''}" data-course="${i}">${ic('table-2')}<span class="l">${esc(nm(c))}</span><span class="n">${c.n}</span></button>`).join('')}</div>`);S.icons($('#navBody'));S.apply($('#navBody'))}
-function viewMarks(){$('#cView').innerHTML=`<div class="s-seg">${['shG','shP','shR','shA'].map(k=>`<button data-v="${k}" class="${MV.sheet===k?'on':''}" style="flex:none;padding-inline:14px">${esc(t(k))}</button>`).join('')}</div>`}
-function toolsMarks(){const T=[['sel','mouse-pointer-2','mSel'],'|',['stu','user-plus','mStu'],['col','between-vertical-start','mCol'],['grp','scale','mGrp'],'|',['pad','calculator','mPad'],['find','search','mFind'],['fil','filter','mFil'],'|',['sd','chart-bell-curve','mSd'],['lock','lock-keyhole','mLock']];
-  $('#cTools').innerHTML=T.map((x,j)=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${j?'':' on'}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('');S.icons($('#cTools'));S.apply($('#cTools'))}
+function viewMarks(){$('#tabs').innerHTML=['shG','shP','shR','shA'].map(k=>`<button data-v="${k}" class="${MV.sheet===k?'on':''}">${esc(t(k))}</button>`).join('')}
+$('#tabs').addEventListener('change',e=>{MV.sheet=e.detail.value;drawTable();marksProps()});
+$('#tcard').addEventListener('click',e=>{const b=e.target.closest('[data-act=mdemo]');if(b)demo()});
+function toolsMarks(){const T=[['sel','mouse-pointer-2','mSel'],'|',['stu','user-plus','mStu'],['col','between-vertical-start','mCol'],['grp','scale','mGrp'],'|',['pad','calculator','mPad'],'|',['sd','chart-bell-curve','mSd'],['lock','lock-keyhole','mLock']];
+  $('#cTools').innerHTML=T.map((x,j)=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${j?'':' on'}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
 /* ======================= switching between the two demo screens ======================= */
 let mode='draw';
 function info(){if(mode==='draw')S.info([t('floors')+' · '+t('layersN'),(D.walls.length+D.doors.length+D.wins.length)+' '+t('elements')]);else S.info([C().n+' '+t('students')+' · '+C().cols.length+' '+t('cols')])}
-function foldNav(min){const c=$('#cNav'),b=c.querySelector('[data-s=collapse]');c.classList.toggle('min',min);b.dataset.ic=min?'chevron-down':'chevron-up';b.dataset.tk=min?'expand':'collapse';S.icons(c);S.apply(c)}
-function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tbl').hidden=draw;
+function foldNav(min){S.fold($('#cNav'),min)}
+function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=draw?'':'none';$('#ph').hidden=!draw||DV.mode==='plan';$('#tcard').hidden=draw;$('#fView').hidden=!draw;
   if(!first)foldNav(!draw);
   if(draw){navDraw();viewDraw();toolsDraw();drawPlan();props()}else{navMarks();viewMarks();toolsMarks();drawTable();marksProps()}
   $('#pName').textContent=draw?t('project'):t('gradebook');info();S.apply()}
@@ -318,6 +345,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
   if(mode==='draw'&&(k==='backspace'||k==='delete')&&DV.sel){delSel();e.preventDefault()}
   if(mode==='draw'&&!e.metaKey&&!e.ctrlKey){const m={v:'sel',w:'wall',o:'col',d:'door',n:'win',f:'floor',t:'stair',l:'furn',m:'dim',s:'cut',c:'cam'}[k];if(m){DV.tool=m;toolsDraw()}}});
 S.init({app:'Studio UI',ver:APP_VER,strings:STR,lang:'ar',update:false,onLang:()=>{if($('#navBody'))show(mode,true)}});
+document.addEventListener('studio:ui',()=>{mode==='draw'?toolsDraw():toolsMarks()});
 undoBtns();show('draw',true);
 setTimeout(fitPlan,60);addEventListener('resize',()=>setTimeout(fitPlan,80));
 </script>
