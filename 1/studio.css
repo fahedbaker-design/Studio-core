@@ -49,9 +49,9 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:relative}
-/* a solid strip under the iPad status bar: iPadOS 26 blurs page content that passes under the bar; a fixed strip at the top edge
-   in the workspace colour gives Safari a solid colour to use instead of the blur. Its height is the status bar's safe area. */
-.s-sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--canvas);z-index:95;pointer-events:none}
+/* iPadOS 26 softly blurs a band of the page just under the status bar, and no CSS can switch it off:
+   in the Home Screen app the top inset is the status bar plus 12 px, so the floating panels start below the blur (as in Check). */
+html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 html{background:var(--canvas)}
 *{overscroll-behavior:contain}
 body{font:400 var(--f)/1.35 var(--font);color:var(--ink);background:var(--canvas);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
