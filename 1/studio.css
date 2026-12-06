@@ -62,9 +62,10 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 .num{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
 
 /* ---- app frame: the workspace fills the screen and never moves; everything else floats over it ---- */
-/* position:fixed on purpose: a fixed layer at the top edge makes iPadOS 26 show the status bar as a solid strip in this layer's colour,
-   with no blur over the page (the page starts below the status bar). Studio.setTheme sets the colour and makes Safari read it again. */
-.s-app{position:fixed;inset:0;overflow:hidden;background:var(--canvas)}
+/* The app layer is not fixed (Safari then repaints the status bar from the page colour at once). A thin fixed strip at the top edge
+   (.s-tint, added by Studio.init, re-created on every theme change) makes iPadOS 26 show the status bar as a solid strip with no blur. */
+.s-app{position:absolute;inset:0;overflow:hidden;background:var(--canvas)}
+.s-tint{position:fixed;top:0;left:0;right:0;height:var(--m);z-index:15;pointer-events:none}
 .s-stage{position:absolute;inset:0;overflow:hidden}
 .s-float{position:absolute;z-index:20;transition:opacity .22s ease,translate .28s cubic-bezier(.2,.8,.2,1)}
 .s-ts{top:calc(var(--sat) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
