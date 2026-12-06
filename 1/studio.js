@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.6.2';
+S.coreVer='1.6.3';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -62,11 +62,11 @@ S.setTheme=function(t){const was=UI.theme;UI.theme=t==='dark'?'dark':'light';sav
 
   let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
   const col=UI.theme==='dark'?'#1b1b1d':'#ececeb';m.content=col;  /* = --canvas */
-  /* the status bar colour: written directly on html, body, the app layer and a fresh fixed top strip */
+  /* the status bar colour: written directly on html, body and the fixed app layer. After a change the layer leaves 'fixed' for
+     ~350 ms (two frames were too short in 1.6.0) so Safari reads the new colour, then it is fixed again (no blur). */
   const app=$('.s-app');document.documentElement.style.backgroundColor=col;if(document.body)document.body.style.backgroundColor=col;
-  if(app)app.style.backgroundColor=col;
-  /* one fixed strip for the life of the page (replacing it brings the iPad blur back); only its colour changes */
-  if(document.body){let tn=$('.s-tint');if(!tn){tn=document.createElement('div');tn.className='s-tint';tn.setAttribute('aria-hidden','true');document.body.appendChild(tn)}tn.style.backgroundColor=col}themeBtns();if(onTheme)onTheme(UI.theme)};
+  if(app){app.style.backgroundColor=col;if(inited&&was!==UI.theme){clearTimeout(S._thT);app.style.position='absolute';S._thT=setTimeout(()=>{app.style.position=''},350)}}
+themeBtns();if(onTheme)onTheme(UI.theme)};
 const motionOK=()=>!!document.body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const EASE='cubic-bezier(.2,.8,.2,1)';
 S.toggleUI=function(force){const a=$('.s-app')||document.body;const min=force==null?!a.classList.contains('s-min'):!!force;
