@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.5.4';
+S.coreVer='1.5.5';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -277,6 +277,7 @@ S.notes=function(){const own=()=>notesAll().filter(n=>n.app===APP);
 S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};onLang=o.onLang||null;onTheme=o.onTheme||null;beforeReload=o.beforeReload||null;if(o.stage)stageSel=o.stage;
   const h=document.documentElement;
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)h.classList.add('standalone');
+  if(!$('.s-sbar')){const sb=document.createElement('div');sb.className='s-sbar';sb.setAttribute('aria-hidden','true');document.body.appendChild(sb)}
   if(!localStorage.getItem(UIK)&&o.lang)UI.lang=o.lang;
   /* cards remember whether they were folded; on a portrait screen the cards marked data-fold="portrait" start folded */
   $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;

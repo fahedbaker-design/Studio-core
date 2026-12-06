@@ -49,6 +49,9 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:relative}
+/* a solid strip under the iPad status bar: iPadOS 26 blurs page content that passes under the bar; a fixed strip at the top edge
+   in the workspace colour gives Safari a solid colour to use instead of the blur. Its height is the status bar's safe area. */
+.s-sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--canvas);z-index:95;pointer-events:none}
 html{background:var(--canvas)}
 *{overscroll-behavior:contain}
 body{font:400 var(--f)/1.35 var(--font);color:var(--ink);background:var(--canvas);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
