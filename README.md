@@ -2,22 +2,22 @@
 
 Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organize, Draw, Design, …).
 
-- Demo: https://fahedbaker-design.github.io/studio-core/
+- Demo: https://fahedbaker-design.github.io/Studio-core/
 - Version folder: `1/` (breaking changes go to a new folder, so an app never breaks because the core changed).
 
 ## Use in an app
 
 ```html
-<link rel="stylesheet" href="https://fahedbaker-design.github.io/studio-core/1/studio.css">
-<script src="https://fahedbaker-design.github.io/studio-core/1/icons.js"></script>
-<script src="https://fahedbaker-design.github.io/studio-core/1/studio.js"></script>
+<link rel="stylesheet" href="https://fahedbaker-design.github.io/Studio-core/1/studio.css">
+<script src="https://fahedbaker-design.github.io/Studio-core/1/icons.js"></script>
+<script src="https://fahedbaker-design.github.io/Studio-core/1/studio.js"></script>
 <script>
 const APP_VER='1.0.0';
 Studio.init({app:'Draw', ver:APP_VER, strings:{key:['عربي','English']}, sw:'./sw.js'});
 </script>
 ```
 
-Apps on `fahedbaker-design.github.io` can use the relative path `../studio-core/1/…`. Marks (Firebase) loads the same URLs.
+Apps on `fahedbaker-design.github.io` can use the relative path `../Studio-core/1/…`. Marks (Firebase) loads the same URLs.
 
 ## Layout
 
