@@ -62,10 +62,11 @@ svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;s
 .num{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
 
 /* ---- app frame: the workspace fills the screen and never moves; everything else floats over it ---- */
-/* position:fixed on purpose: a fixed layer at the top edge makes iPadOS 26 show the status bar as a solid strip in this layer's colour,
-   with no blur over the page (the page starts below the status bar). On a theme change Studio.setTheme takes the layer out of 'fixed'
-   for about a third of a second so Safari reads the new colour, then fixes it again. */
-.s-app{position:fixed;inset:0;overflow:hidden;background:var(--canvas)}
+/* not position:fixed: iPadOS 26 tints the status bar from the page background, so it follows the theme at once.
+   iPadOS 26 also softly blurs a band of the page just under the status bar, and no CSS can switch it off: in the Home Screen app
+   the top inset is the status bar plus 12 px, so the floating panels start below the blur (as in Check). User's decision 2026-12-06. */
+html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
+.s-app{position:absolute;inset:0;overflow:hidden;background:var(--canvas)}
 .s-stage{position:absolute;inset:0;overflow:hidden}
 .s-float{position:absolute;z-index:20;transition:opacity .22s ease,translate .28s cubic-bezier(.2,.8,.2,1)}
 .s-ts{top:calc(var(--sat) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
