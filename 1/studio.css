@@ -10,16 +10,21 @@
   --t:36px;            /* top-level buttons: card header row, toolbar, view switch */
   --g:8px;             /* gap between items */
   --p:16px;            /* card / section padding (inline) */
-  --pv:12px;           /* section padding (block) */
+  --pv:12px;           /* kept for older app CSS; core sections now use --p on every side (square start corner, 1.8.0) */
   --m:12px;            /* distance of floating cards from the screen edge */
   --cw:264px;          /* side card width: 16 + (2 columns + 32 side column + 2 gaps) + 16 */
   --rc:12px;           /* card corner */
   --rb:6px;            /* control corner */
   --ic:16px;--ict:18px;/* icon sizes: inside sections / top level */
-  --sw:2;              /* icon stroke (Lucide default) */
+  /* icon stroke in screen pixels (non-scaling), matched to the weight of the text beside it (rule 2b.5, 1.8.0):
+     regular text -> --sw, semibold text -> --swb. The same on 14, 16 and 18 px icons. */
+  --sw:1.25;--swb:1.75;
   /* ---- type: the iPad's own font for the interface (SF Pro + SF Arabic); free fonts are used for anything exported ---- */
   --font:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Noto Sans","Noto Sans Arabic",sans-serif;
-  --f:13px;--fs:12px;--fx:11px;--fl:15px;
+  /* type scale (rule 2b.6, user decision 2026-12-08): four sizes only, 18 is the largest.
+     12 small (labels, info, badges, tips) · 14 body and controls · 16 card titles · 18 screen title.
+     --fx is kept as an alias of 12 so older app CSS stays on the scale. Set texts apart by weight or colour, not by a new size. */
+  --fs:12px;--f:14px;--fl:16px;--fh:18px;--fx:var(--fs);
   /* ---- safe area ---- */
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
@@ -58,6 +63,11 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
+svg.i *{vector-effect:non-scaling-stroke}
+/* icons inside a semibold text element take the heavier stroke */
+.s-btn.w svg.i,.s-seg>button.on svg.i,.s-li.on svg.i,.s-pop>button.on svg.i,.s-tabs>button.on svg.i,.s-badge svg.i,.s-title svg.i{stroke-width:var(--swb)}
+/* text trimmed to the letters (rule 2b.4): spacing is measured from the top of the letters to the baseline, not from the line box */
+.s-trim,.s-hint,.s-note>.t,.s-tip,.s-info,.s-sheet>.b>p{text-box:trim-both cap alphabetic}
 [hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
 
@@ -89,25 +99,27 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-card::-webkit-scrollbar{display:none}
 .s-card.min>:not(.s-top){display:none}
 /* top row of a card: the prominent level */
-.s-top{display:flex;align-items:center;gap:2px;padding:6px 8px;min-height:48px;flex:none}
+.s-top{display:flex;align-items:center;gap:2px;padding:6px;min-height:48px;flex:none}
 .s-top>.s-title{font-size:var(--fl)}
+.s-top>.s-title.big{font-size:var(--fh)}   /* screen title: the only place for 18 */
 .s-top .s-btn{width:var(--t);height:var(--t)}
 .s-top .s-btn svg.i{width:var(--ict);height:var(--ict)}
 .s-top>.sp{flex:1}
 /* sections: title row (with small actions) + content; a hairline between sections */
-.s-sec{display:flex;flex-direction:column;gap:var(--g);padding:var(--pv) var(--p);border-top:1px solid var(--line);flex:none}
+.s-sec{display:flex;flex-direction:column;gap:var(--g);padding:var(--p);border-top:1px solid var(--line);flex:none}
+.s-sec:has(>.s-st:first-child){padding-top:calc(var(--p) - 8px)}   /* title row: 32 px row, -4 margin, letters ~8 below its top */
 .s-top+.s-sec:not(.lined){border-top:0;padding-top:2px}
 .s-st{display:flex;align-items:center;gap:2px;min-height:var(--c);margin-block:-4px}
 .s-st>.n{flex:1;min-width:0;font-weight:600;font-size:var(--fs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-st>.n.big{font-size:var(--f)}
 .s-st .s-btn{background:transparent}
-.s-title{flex:1;min-width:0;font-weight:600;padding-inline:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-title{flex:1;min-width:0;font-weight:600;padding-inline:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* layout inside a section: two equal columns + a narrow side column for one extra icon */
 .s-grid{display:grid;grid-template-columns:1fr 1fr var(--c);gap:var(--g);align-items:center}
 .s-grid>.c2{grid-column:span 2}.s-grid>.c3{grid-column:1/-1}
 .s-row{display:flex;gap:var(--g);align-items:center}
 .s-row>.s-fill{flex:1;min-width:0}
-.s-hint{color:var(--ink2);font-size:var(--fs);line-height:1.5}
+.s-hint{color:var(--ink2);font-size:var(--fs);line-height:1.5;margin-block:4px}
 /* horizontal card: toolbar, view switch */
 .s-card.h{flex-direction:row;align-items:center;width:auto;max-height:none;overflow:visible;padding:6px;gap:4px}
 .s-card.h .s-btn{width:var(--t);height:var(--t);background:transparent}
@@ -207,26 +219,25 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sheet>.f{padding:0 var(--p) var(--p);display:flex;gap:var(--g);justify-content:flex-end;flex-wrap:wrap}
 
 /* ---- tooltip: name | what it does ---- */
-.s-tip{position:fixed;z-index:90;max-width:min(260px,90vw);background:var(--menu);color:var(--menuink);border-radius:8px;padding:6px 10px;font-size:var(--fx);line-height:1.5;pointer-events:none;unicode-bidi:plaintext;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.s-tip b{display:block;font-size:var(--fs);font-weight:600}
+.s-tip{position:fixed;z-index:90;max-width:min(260px,90vw);background:var(--menu);color:var(--menuink);border-radius:8px;padding:10px;font-size:var(--fx);line-height:1.5;pointer-events:none;unicode-bidi:plaintext;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.s-tip b{display:block;font-size:var(--fs);font-weight:600;margin-bottom:6px}
 
 /* ---- toast and update bar (above the toolbar) ---- */
 .s-toast,.s-upd{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + var(--m) + 60px);background:var(--menu);color:var(--menuink);
-  border-radius:10px;padding:4px 4px 4px 12px;display:flex;align-items:center;gap:8px;min-height:40px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;font-size:var(--fs)}
-[dir=rtl] .s-toast,[dir=rtl] .s-upd{padding:4px 12px 4px 4px}
+  border-radius:10px;padding:4px;padding-inline-start:12px;display:flex;align-items:center;gap:8px;min-height:40px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;font-size:var(--fs)}
 .s-toast>span,.s-upd>span{padding-block:6px}
 .s-toast>button,.s-upd>button{height:32px;border:0;border-radius:var(--rb);background:var(--menuh);color:inherit;padding-inline:12px;font-weight:600}
 .s-toast>button.x,.s-upd>button.x{width:32px;padding:0;background:transparent;display:grid;place-items:center}
 
 /* ---- info lines + version, bottom start of the workspace ---- */
-.s-info{display:flex;flex-direction:column;gap:1px;font-size:var(--fx);color:var(--ink3);pointer-events:none;line-height:1.45;font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--canvas) 85%,transparent)}
+.s-info{display:flex;flex-direction:column;gap:1px;font-size:var(--fx);color:var(--ink3);pointer-events:none;line-height:1.45;font-variant-numeric:tabular-nums;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--canvas) 85%,transparent)}
 .s-info>b{font-weight:600;color:var(--ink2)}
 
 /* ---- notes window ---- */
 .s-notes{display:flex;flex-direction:column;gap:4px}
-.s-note{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:var(--rb);background:var(--btn)}
+.s-note{display:flex;gap:8px;align-items:flex-start;padding:10px;border-radius:var(--rb);background:var(--btn)}
 .s-note>.t{flex:1;min-width:0;white-space:pre-wrap;line-height:1.5;unicode-bidi:plaintext}
-.s-note>.m{font-size:var(--fx);color:var(--ink2);white-space:nowrap;padding-top:2px;text-align:end}
+.s-note>.m{font-size:var(--fx);color:var(--ink2);white-space:nowrap;text-align:end;text-box:trim-both cap alphabetic}
 .s-badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--fx);font-weight:600;color:var(--ink2)}
 .s-badge.ok{color:var(--good)}
 
@@ -247,7 +258,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-min .s-shrink .s-card.h>:not([data-s=hideui]):not(.s-stay){display:none}
 /* ---- 1.5: sections that fold (chevron in the section title row) ---- */
 .s-sec.min>:not(.s-st){display:none}
-.s-sec.min{padding-bottom:calc(var(--pv) - 4px)}
+.s-sec.min{padding-bottom:calc(var(--p) - 8px)}
 [data-s=secfold] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .s-sec.min [data-s=secfold] svg.i{transform:rotate(180deg)}
 /* ---- 1.2: motion ---- */
