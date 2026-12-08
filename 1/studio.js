@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.8.0';
+S.coreVer='1.9.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -27,12 +27,12 @@ const CORE_STR={
   showUI:['إظهار اللوحات','Show panels'],
   collapse:['طي','Collapse'],expand:['فتح','Expand'],
   close:['إغلاق','Close'],more:['المزيد','More'],
-  nWhat:['ما الذي تريد تغييره؟','What do you want changed?'],nAdd:['إضافة','Add'],nNone:['لا ملاحظات بعد.','No notes yet.'],
-  nSent:['وصلت','Sent'],nWait:['لم تُرسل بعد','Not sent yet'],nDone:['نُفّذت','Done'],
+  nWhat:['ما الذي تريد تغييره؟','What do you want changed?'],nAdd:['إرسال إلى Claude','Send to Claude'],nNone:['لا ملاحظات بعد.','No notes yet.'],
+  nSent:['وصلت إلى Claude','Reached Claude'],nWait:['بانتظار الإرسال','Waiting to send'],nEdit:['تعديل','Edit'],nSave:['حفظ','Save'],nCancel:['إلغاء','Cancel'],nClear:['مسح المنفّذة','Clear done notes'],nClearQ:['تُحذف الملاحظات المنفّذة من هذا الجهاز ومن ملف Claude.','Done notes are removed from this device and from Claude’s file.'],nClearOk:['مُسحت الملاحظات المنفّذة','Done notes cleared'],nNeedKey:['مفتاح GitHub غير محفوظ في هذا التطبيق، فالملاحظات تبقى على الجهاز. الصقه هنا مرة واحدة لتصل إلى Claude.','No GitHub key in this app, so notes stay on this device. Paste it here once so they reach Claude.'],nHow:['تصل الملاحظات إلى ملف يقرؤه Claude في بداية كل محادثة في مشروع Studio؛ اكتب له «نفّذ الملاحظات».','Notes go to a file Claude reads at the start of every Studio chat; just tell it “do the notes”.'],nDone:['نُفّذ ✓','Done ✓'],
   nCopy:['نسخ الكل','Copy all'],nCopied:['نُسخت الملاحظات','Notes copied'],nNoCopy:['تعذّر النسخ','Could not copy'],
   nKey:['مفتاح GitHub','GitHub key'],nKeyD:['يُلصق مرة واحدة، ويعمل في كل تطبيقات Studio على هذا الموقع. نفس مفتاح Organize.','Paste once; it works in every Studio app on this site. Same key as Organize.'],
   nKeyOk:['المفتاح محفوظ','Key saved'],nNoKey:['بلا مفتاح: الملاحظات تبقى على الجهاز','No key: notes stay on this device'],
-  nSending:['جارٍ الإرسال…','Sending…'],nSendOk:['وصلت الملاحظات إلى GitHub','Notes reached GitHub'],nSendBad:['تعذّر الإرسال، ستُرسل لاحقًا','Could not send; will retry later'],
+  nSending:['جارٍ الإرسال…','Sending…'],nSendOk:['وصلت الملاحظات إلى Claude','Notes reached Claude'],nSendBad:['تعذّر الإرسال، ستُرسل لاحقًا','Could not send; will retry later'],
   nDel:['حذف','Delete'],save:['حفظ','Save'],
   newVer:['نسخة جديدة','New version'],update:['تحديث','Update'],later:['لاحقًا','Later']
 };
@@ -261,35 +261,69 @@ const notesAll=()=>{try{return JSON.parse(localStorage.getItem(NK)||'[]')}catch(
 const notesSet=L=>{try{localStorage.setItem(NK,JSON.stringify(L))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 let sending=false;
-S.sendNotes=async function(quiet){const L=notesAll(),wait=L.filter(n=>!n.sent);if(!wait.length||sending||!navigator.onLine||!S.gh().token)return false;sending=true;
+/* ids removed on this device that must also leave notes.json (deleted, or cleared after being done) */
+const NDK='studio-notes-del';
+const delAll=()=>{try{return JSON.parse(localStorage.getItem(NDK)||'[]')}catch(e){return[]}};
+const delSet=L=>{try{localStorage.setItem(NDK,JSON.stringify(L))}catch(e){}};
+S.sendNotes=async function(quiet){const L=notesAll(),wait=L.filter(n=>!n.sent||n.ed),gone=delAll();if((!wait.length&&!gone.length)||sending||!navigator.onLine||!S.gh().token)return false;sending=true;
   try{for(let k=0;k<3;k++){const f=await S.ghFile('notes.json');let o={notes:[]};try{if(f.text)o=JSON.parse(f.text)}catch(e){}o.notes=o.notes||[];
-      const have=new Set(o.notes.map(n=>n.id));wait.forEach(n=>{if(!have.has(n.id))o.notes.push({id:n.id,app:n.app,ver:n.ver,d:n.d,t:n.t,done:null})});
+      const gid=new Map(gone.map(g=>[g.id,g.done]));o.notes=o.notes.filter(n=>!(gid.has(n.id)&&(!n.done||gid.get(n.id))));
+      const byId=new Map(o.notes.map(n=>[n.id,n]));
+      wait.forEach(n=>{const r=byId.get(n.id);if(!r)o.notes.push({id:n.id,app:n.app,ver:n.ver,d:n.d,t:n.t,done:null});else if(!r.done&&r.t!==n.t){r.t=n.t;r.ed=today()}});
       try{await S.ghPut('notes.json',JSON.stringify(o,null,1),f.sha,'Studio notes from '+APP);break}catch(e){if(e.status!==409&&e.status!==422||k===2)throw e}}
-    const ids=new Set(wait.map(n=>n.id));notesSet(notesAll().map(n=>ids.has(n.id)?Object.assign(n,{sent:1}):n));if(!quiet)S.toast(S.t('nSendOk'));return true}
+    const ids=new Set(wait.map(n=>n.id));notesSet(notesAll().map(n=>ids.has(n.id)?Object.assign(n,{sent:1,ed:0}):n));
+    const gs=new Set(gone.map(g=>g.id));delSet(delAll().filter(g=>!gs.has(g.id)));if(!quiet&&wait.length)S.toast(S.t('nSendOk'));return true}
   catch(e){if(!quiet)S.toast(S.t('nSendBad'));return false}finally{sending=false;const d=$('#s-notes');if(d)d.dispatchEvent(new Event('redraw'))}};
 /* which notes Claude has already built (done = version) */
 async function pullDone(){try{const f=await S.ghFile('notes.json');if(!f.text)return;const o=JSON.parse(f.text),m={};(o.notes||[]).forEach(n=>{if(n.done)m[n.id]=n.done});
   notesSet(notesAll().map(n=>m[n.id]?Object.assign(n,{done:m[n.id],sent:1}):n))}catch(e){}}
-S.notes=function(){const own=()=>notesAll().filter(n=>n.app===APP);
-  const sh=S.sheet({title:S.t('notes'),body:
+/* the notes window floats over the app: no dimming, closes only with ✕, can be dragged and folded, remembers its place */
+const NWK='studio-nwin';
+S.notes=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
+  const own=()=>notesAll().filter(n=>n.app===APP);
+  w=document.createElement('div');w.id='s-nwin';w.className='s-nwin';w.setAttribute('role','dialog');w.setAttribute('aria-label',S.t('notes'));
+  w.innerHTML='<div class="s-top s-nh"><span class="s-title" data-t="notes"></span><button class="s-btn" data-nmin data-ic="chevron-up" data-tk="collapse"></button><button class="s-btn" data-nx data-ic="x" data-tk="close"></button></div>'+
+    '<div class="b"><div id="s-nKeyBox"></div>'+
     '<textarea class="s-text" id="s-nT" dir="auto" data-ph="nWhat"></textarea>'+
-    '<div class="s-row" style="justify-content:space-between"><span class="s-badge" id="s-nK"></span><button class="s-btn w dark" id="s-nAdd">'+S.ic('send')+'<span data-t="nAdd"></span></button></div>'+
-    '<div class="s-notes" id="s-notes"></div>'+
-    '<details id="s-nKey"><summary class="s-hint" style="cursor:pointer;font-weight:600" data-t="nKey"></summary><div class="s-hint" data-t="nKeyD"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></details>',
-    foot:'<button class="s-btn w" id="s-nCopy">'+S.ic('copy')+'<span data-t="nCopy"></span></button>',
-    onOpen:d=>{const list=d.querySelector('#s-notes');
-      const draw=()=>{const L=own().slice().reverse(),g=S.gh();
-        d.querySelector('#s-nK').innerHTML=g.token?'':esc(S.t('nNoKey'));
-        list.innerHTML=L.length?L.map(n=>'<div class="s-note"><span class="t" dir="auto">'+esc(n.t)+'</span><span class="m">'+esc(n.d)+'<br><span class="s-badge'+(n.sent?' ok':'')+'">'+esc(n.done?S.t('nDone')+' '+n.done:n.sent?S.t('nSent'):S.t('nWait'))+'</span></span>'+(n.sent?'':'<button class="s-btn" style="margin:-4px" data-nd="'+esc(n.id)+'" data-tk="nDel">'+S.ic('trash-2')+'</button>')+'</div>').join(''):'<div class="s-hint">'+esc(S.t('nNone'))+'</div>';
-        S.apply(list)};
-      list.addEventListener('redraw',draw);draw();
-      d.querySelector('#s-nAdd').onclick=()=>{const ta=d.querySelector('#s-nT'),v=ta.value.trim();if(!v)return;const L=notesAll();
-        L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),app:APP,ver:VER,d:today(),t:v});notesSet(L);ta.value='';draw();S.sendNotes()};
-      list.addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b)return;notesSet(notesAll().filter(n=>n.id!==b.dataset.nd));draw()});
-      d.querySelector('#s-nSave').onclick=()=>{const v=d.querySelector('#s-nTok').value.trim();if(!v)return;S.setGh(v);d.querySelector('#s-nTok').value='';S.toast(S.t('nKeyOk'));draw();S.sendNotes()};
-      d.querySelector('#s-nCopy').onclick=async()=>{const txt=APP+' '+VER+' — '+S.t('notes')+'\n\n'+own().map(n=>'- '+n.d+': '+n.t).join('\n');try{await navigator.clipboard.writeText(txt);S.toast(S.t('nCopied'))}catch(err){S.toast(S.t('nNoCopy'))}};
-      setTimeout(()=>{const x=d.querySelector('#s-nT');if(x&&matchMedia('(hover:hover)').matches)x.focus()},60);
-      if(S.gh().token&&navigator.onLine)pullDone().then(draw)}})};
+    '<div class="s-row" style="justify-content:flex-end"><button class="s-btn w dark" id="s-nAdd">'+S.ic('send')+'<span data-t="nAdd"></span></button></div>'+
+    '<div class="s-hint" data-t="nHow"></div>'+
+    '<div class="s-notes" id="s-notes"></div><div class="s-row" id="s-nClrRow"></div></div>';
+  document.body.appendChild(w);S.apply(w);fillIcons(w);
+  /* place: remembered, else top centre */
+  const place=(x,y)=>{const r=w.getBoundingClientRect(),W=innerWidth,H=innerHeight;x=Math.max(8,Math.min(W-r.width-8,x));y=Math.max(8,Math.min(H-48,y));w.style.left=x+'px';w.style.top=y+'px';return{x,y}};
+  let pos=null;try{pos=JSON.parse(localStorage.getItem(NWK)||'null')}catch(e){}
+  requestAnimationFrame(()=>{const r=w.getBoundingClientRect();if(pos)place(pos.x,pos.y);else place((innerWidth-r.width)/2,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))+12||24)});
+  if(pos&&pos.min)w.classList.add('min');
+  const savePos=()=>{try{localStorage.setItem(NWK,JSON.stringify({x:parseFloat(w.style.left)||0,y:parseFloat(w.style.top)||0,min:w.classList.contains('min')}))}catch(e){}};
+  const head=w.querySelector('.s-nh');let drag=null;
+  head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={id:e.pointerId,dx:e.clientX-(parseFloat(w.style.left)||0),dy:e.clientY-(parseFloat(w.style.top)||0)};head.setPointerCapture(e.pointerId);w.classList.add('drag')});
+  head.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;place(e.clientX-drag.dx,e.clientY-drag.dy)});
+  const end=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;w.classList.remove('drag');savePos()};head.addEventListener('pointerup',end);head.addEventListener('pointercancel',end);
+  addEventListener('resize',()=>{if(w.isConnected)place(parseFloat(w.style.left)||0,parseFloat(w.style.top)||0)});
+  const list=w.querySelector('#s-notes');let editing=null;
+  const draw=()=>{const L=own().slice().reverse(),g=S.gh();
+    w.querySelector('#s-nKeyBox').innerHTML=g.token?'':'<div class="s-nkey"><div class="s-hint" data-t="nNeedKey"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></div>';
+    list.innerHTML=L.length?L.map(n=>{const st=n.done?'<span class="s-badge ok">'+esc(S.t('nDone')+' '+n.done)+'</span>':'<span class="s-badge'+(n.sent&&!n.ed?' ok':'')+'">'+esc(n.sent&&!n.ed?S.t('nSent'):S.t('nWait'))+'</span>';
+      if(editing===n.id)return '<div class="s-note ed" data-id="'+esc(n.id)+'"><textarea class="s-text" dir="auto">'+esc(n.t)+'</textarea><div class="s-row" style="justify-content:flex-end"><button class="s-btn w" data-ncan data-t="nCancel"></button><button class="s-btn w dark" data-nsave data-t="nSave"></button></div></div>';
+      return '<div class="s-note'+(n.done?' done':'')+'" data-id="'+esc(n.id)+'"><span class="t" dir="auto">'+esc(n.t)+'</span><span class="m">'+esc(n.d)+'<br>'+st+'</span>'+(n.done?'':'<span class="a"><button class="s-btn" data-ned data-ic="pencil" data-tk="nEdit"></button><button class="s-btn" data-nd data-ic="trash-2" data-tk="nDel"></button></span>')+'</div>'}).join(''):'<div class="s-hint">'+esc(S.t('nNone'))+'</div>';
+    const nd=L.filter(n=>n.done).length;w.querySelector('#s-nClrRow').innerHTML=nd?'<button class="s-btn w" id="s-nClr">'+S.ic('trash-2')+'<span>'+esc(S.t('nClear'))+' ('+nd+')</span></button>':'';
+    S.apply(w);fillIcons(w);const ta=list.querySelector('.ed textarea');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}};
+  list.addEventListener('redraw',draw);draw();
+  w.addEventListener('click',e=>{const t=e.target;
+    if(t.closest('[data-nx]')){w.remove();return}
+    if(t.closest('[data-nmin]')){w.classList.toggle('min');savePos();return}
+    if(t.closest('#s-nAdd')){const ta=w.querySelector('#s-nT'),v=ta.value.trim();if(!v)return;const L=notesAll();
+      L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),app:APP,ver:VER,d:today(),t:v});notesSet(L);ta.value='';draw();S.sendNotes();return}
+    if(t.closest('#s-nSave')){const i=w.querySelector('#s-nTok'),v=i&&i.value.trim();if(!v)return;S.setGh(v);S.toast(S.t('nKeyOk'));draw();S.sendNotes();return}
+    const row=t.closest('.s-note'),id=row&&row.dataset.id;
+    if(t.closest('[data-ned]')){editing=id;draw();return}
+    if(t.closest('[data-ncan]')){editing=null;draw();return}
+    if(t.closest('[data-nsave]')){const v=row.querySelector('textarea').value.trim();editing=null;if(v)notesSet(notesAll().map(n=>n.id===id&&!n.done?Object.assign(n,{t:v,ed:n.sent?1:0}):n));draw();S.sendNotes(true);return}
+    if(t.closest('[data-nd]')){const n=notesAll().find(x=>x.id===id);notesSet(notesAll().filter(x=>x.id!==id));if(n&&n.sent)delSet(delAll().concat([{id,done:0}]));draw();S.sendNotes(true);return}
+    if(t.closest('#s-nClr')){S.toast(S.t('nClearQ'),[[S.t('nClear'),()=>{const L=notesAll(),dn=L.filter(n=>n.app===APP&&n.done);notesSet(L.filter(n=>!(n.app===APP&&n.done)));delSet(delAll().concat(dn.map(n=>({id:n.id,done:1}))));draw();S.sendNotes(true);S.toast(S.t('nClearOk'))}]]);return}});
+  setTimeout(()=>{const x=w.querySelector('#s-nT');if(x&&matchMedia('(hover:hover)').matches)x.focus()},60);
+  if(S.gh().token&&navigator.onLine)pullDone().then(draw);
+  return w};
 
 /* ---------- init ---------- */
 S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};onLang=o.onLang||null;onTheme=o.onTheme||null;beforeReload=o.beforeReload||null;if(o.stage)stageSel=o.stage;

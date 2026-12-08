@@ -238,6 +238,21 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-note{display:flex;gap:8px;align-items:flex-start;padding:10px;border-radius:var(--rb);background:var(--btn)}
 .s-note>.t{flex:1;min-width:0;white-space:pre-wrap;line-height:1.5;unicode-bidi:plaintext}
 .s-note>.m{font-size:var(--fx);color:var(--ink2);white-space:nowrap;text-align:end;text-box:trim-both cap alphabetic}
+/* 1.9.0: notes window floats over the app — no veil, closes only with ✕, dragged by its title row, folds to that row */
+.s-nwin{position:fixed;z-index:60;width:min(400px,calc(100vw - 16px));max-height:min(70vh,620px);background:var(--card);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.24);display:flex;flex-direction:column;overflow:hidden;animation:s-sheet-in .2s cubic-bezier(.2,.8,.2,1)}
+.s-nwin>.s-nh{cursor:grab;touch-action:none;border-bottom:1px solid var(--line);flex:none}
+.s-nwin.drag>.s-nh{cursor:grabbing}
+.s-nwin.drag{box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.s-nwin>.b{padding:var(--p);overflow:auto;display:flex;flex-direction:column;gap:var(--g);scrollbar-width:none}
+.s-nwin.min>.b{display:none}.s-nwin.min>.s-nh{border-bottom:0}
+.s-nwin.min [data-nmin] svg{transform:rotate(180deg)}
+.s-nwin #s-nT{min-height:72px}
+.s-nkey{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:var(--rb);background:color-mix(in srgb,var(--warn,#c98a12) 14%,var(--card))}
+.s-note>.a{display:flex;flex-direction:column;gap:2px;margin:-4px}
+.s-note.done>.t{text-decoration:line-through;text-decoration-thickness:1px;color:var(--ink3)}
+.s-note.ed{flex-direction:column;align-items:stretch}
+.s-note.ed textarea{min-height:64px;background:var(--card)}
+
 .s-badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--fx);font-weight:600;color:var(--ink2)}
 .s-badge.ok{color:var(--good)}
 
