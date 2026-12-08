@@ -20,8 +20,8 @@
 {
 "n": 3,
 "sec": "عام · General (كل التطبيقات)",
-"ar": "الإعدادات",
-"en": "Settings",
+"ar": "إعدادات العنصر (التكليف، التمرين، العمود…)",
+"en": "Item settings (assignment, exercise, column…)",
 "src": "Lucide",
 "key": "sliders-horizontal",
 "svg": "<path d=\"M10 5H3\"/> <path d=\"M12 19H3\"/> <path d=\"M14 3v4\"/> <path d=\"M16 17v4\"/> <path d=\"M21 12h-9\"/> <path d=\"M21 19h-5\"/> <path d=\"M21 5h-7\"/> <path d=\"M8 10v4\"/> <path d=\"M8 12H3\"/>"
@@ -519,7 +519,8 @@
 "en": "Fit",
 "src": "Lucide",
 "key": "scan",
-"svg": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>"
+"svg": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>",
+"note": "Not for Fit (looks like Maximize): use scaling"
 },
 {
 "n": 59,
@@ -2473,5 +2474,45 @@
 "src": "Studio",
 "key": "out-point",
 "svg": "<path d=\"M15 4h3v16h-3\"/><path d=\"M3 12h9M9 9l3 3-3 3\"/>"
+},
+{
+"n": 276,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "إعدادات التطبيق",
+"en": "App settings",
+"src": "Lucide",
+"key": "settings",
+"svg": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+"added": "2026-12-08 (core 1.10.0, one icon = one function)"
+},
+{
+"n": 277,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "العنصر السابق (الطالب السابق)",
+"en": "Previous item (previous student)",
+"src": "Lucide",
+"key": "arrow-up",
+"svg": "<path d=\"m5 12 7-7 7 7\"/> <path d=\"M12 19V5\"/>",
+"added": "2026-12-08 (core 1.10.0, one icon = one function)"
+},
+{
+"n": 278,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "العنصر التالي (الطالب التالي)",
+"en": "Next item (next student)",
+"src": "Lucide",
+"key": "arrow-down",
+"svg": "<path d=\"M12 5v14\"/> <path d=\"m19 12-7 7-7-7\"/>",
+"added": "2026-12-08 (core 1.10.0, one icon = one function)"
+},
+{
+"n": 279,
+"sec": "عام · General (كل التطبيقات)",
+"ar": "ملاءمة الصفحة",
+"en": "Fit to window",
+"src": "Lucide",
+"key": "scaling",
+"svg": "<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/> <path d=\"M14 15H9v-5\"/> <path d=\"M16 3h5v5\"/> <path d=\"M21 3 9 15\"/>",
+"added": "2026-12-08 (core 1.10.0, one icon = one function)"
 }
 ]

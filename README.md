@@ -53,3 +53,9 @@ Built in (from Grade 3.4.3–3.4.4 and Marks 1.4): first-tap buttons for finger 
 - `studio-notes`: notes for changes; sent to `organize-inbox/notes.json` as `{"notes":[{id,app,ver,d,t,done}]}`. Claude sets `done` to the version that built the note.
 
 Icons: Lucide (ISC license).
+
+## Icons: one icon = one function (1.10.0, user rule 2026-12-08)
+The same function always uses the same icon in every app; two functions never share one. Added in 1.10.0 (Lucide):
+`settings` (gear) = app settings · `sliders-horizontal` = settings of an item (assignment, exercise, column) ·
+`arrow-up` / `arrow-down` = previous / next item (student) · `chevron-up` = fold only · `chevron-down` = open a drop-down / unfold only ·
+`scaling` = fit page (not `scan`, which looks like `maximize` = full screen) · `trash-2` = delete (not `trash`, not `x`) · `x` = close · `menu` = the Navigator menu.
