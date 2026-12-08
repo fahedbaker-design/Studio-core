@@ -117,7 +117,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 /* layout inside a section: two equal columns + a narrow side column for one extra icon */
 .s-grid{display:grid;grid-template-columns:1fr 1fr var(--c);gap:var(--g);align-items:center}
 .s-grid>.c2{grid-column:span 2}.s-grid>.c3{grid-column:1/-1}
-.s-row{display:flex;gap:var(--g);align-items:center}
+.s-row{display:flex;gap:var(--g);align-items:center;flex-wrap:wrap}   /* 1.8.0: wraps instead of spilling out of the card */
 .s-row>.s-fill{flex:1;min-width:0}
 .s-hint{color:var(--ink2);font-size:var(--fs);line-height:1.5;margin-block:4px}
 /* horizontal card: toolbar, view switch */
