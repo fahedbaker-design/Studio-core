@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.11.1';
+S.coreVer='1.11.2';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -33,7 +33,7 @@ const CORE_STR={
   nKey:['مفتاح GitHub','GitHub key'],nKeyD:['يُلصق مرة واحدة، ويعمل في كل تطبيقات Studio على هذا الموقع. نفس مفتاح Organize.','Paste once; it works in every Studio app on this site. Same key as Organize.'],
   nKeyOk:['المفتاح محفوظ','Key saved'],nNoKey:['بلا مفتاح: الملاحظات تبقى على الجهاز','No key: notes stay on this device'],
   nSending:['جارٍ الإرسال…','Sending…'],nSendOk:['وصلت الملاحظات إلى Claude','Notes reached Claude'],nSendBad:['تعذّر الإرسال، ستُرسل لاحقًا','Could not send; will retry later'],
-  nDel:['حذف','Delete'],save:['حفظ','Save'],
+  nDel:['حذف','Delete'],nDelQ:['حذف هذه الملاحظة؟','Delete this note?'],save:['حفظ','Save'],
   about:['عن التطبيق','About'],settings:['الإعدادات','Settings'],coreV:['Studio Core','Studio Core'],
   color:['اللون','Colour'],width:['سماكة الخط','Line width'],
   newVer:['نسخة جديدة','New version'],update:['تحديث','Update'],later:['لاحقًا','Later']
@@ -347,7 +347,8 @@ S.notes=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
     if(t.closest('[data-ned]')){editing=id;draw();return}
     if(t.closest('[data-ncan]')){editing=null;draw();return}
     if(t.closest('[data-nsave]')){const v=row.querySelector('textarea').value.trim();editing=null;if(v)notesSet(notesAll().map(n=>n.id===id&&!n.done?Object.assign(n,{t:v,ed:n.sent?1:0}):n));draw();S.sendNotes(true);return}
-    if(t.closest('[data-nd]')){const n=notesAll().find(x=>x.id===id);notesSet(notesAll().filter(x=>x.id!==id));if(n&&n.sent)delSet(delAll().concat([{id,done:0}]));draw();S.sendNotes(true);return}
+    /* 1.11.2 (user note 2026-12-09 18:44): deleting a note asks first, in every app */
+    if(t.closest('[data-nd]')){S.toast(S.t('nDelQ'),[[S.t('nDel'),()=>{const n=notesAll().find(x=>x.id===id);notesSet(notesAll().filter(x=>x.id!==id));if(n&&n.sent)delSet(delAll().concat([{id,done:0}]));draw();S.sendNotes(true)}],[S.t('nCancel'),()=>{}]]);return}
     if(t.closest('#s-nClr')){S.toast(S.t('nClearQ'),[[S.t('nClear'),()=>{const L=notesAll(),dn=L.filter(n=>n.app===APP&&n.done);notesSet(L.filter(n=>!(n.app===APP&&n.done)));delSet(delAll().concat(dn.map(n=>({id:n.id,done:1}))));draw();S.sendNotes(true);S.toast(S.t('nClearOk'))}]]);return}});
   setTimeout(()=>{const x=w.querySelector('#s-nT');if(x&&matchMedia('(hover:hover)').matches)x.focus()},60);
   if(S.gh().token&&navigator.onLine)pullDone().then(draw);

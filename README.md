@@ -31,6 +31,8 @@ Always add `?v=<core version>` to the three URLs (GitHub Pages caches files for 
   .s-float.s-be.s-keep          bottom end: hide / show panels (stays visible)
 ```
 
+**1.11.2:** deleting a note in the notes window asks first (toast with Delete / Cancel).
+
 **1.11.0 (user rules 2026-12-09):**
 - No status line at the bottom of the screen. `Studio.info(lines)` keeps the file info; `Studio.settings({body})` opens the settings window with `Studio.about()` at its bottom (app + version, file info, Studio Core version). Pass to `info()` only what the app doesn't already show elsewhere. Old `#s-info` / `#s-ver` boxes are hidden.
 - Cards run down to the bottom: bottom margin `--mb` = the side margin `--m` (1.11.1: the same on every screen, also above the iPad's home bar). The Navigator and Properties (one card alone on its side) reach `--mb`; add `.s-short` to opt out. In apps with a bottom Toolbar they stop one margin above it. `.s-wcard.s-wfull` = workspace card inside the margins, top to bottom.
