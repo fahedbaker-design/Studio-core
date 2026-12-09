@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.10.0';
+S.coreVer='1.11.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -34,6 +34,8 @@ const CORE_STR={
   nKeyOk:['المفتاح محفوظ','Key saved'],nNoKey:['بلا مفتاح: الملاحظات تبقى على الجهاز','No key: notes stay on this device'],
   nSending:['جارٍ الإرسال…','Sending…'],nSendOk:['وصلت الملاحظات إلى Claude','Notes reached Claude'],nSendBad:['تعذّر الإرسال، ستُرسل لاحقًا','Could not send; will retry later'],
   nDel:['حذف','Delete'],save:['حفظ','Save'],
+  about:['عن التطبيق','About'],settings:['الإعدادات','Settings'],coreV:['Studio Core','Studio Core'],
+  color:['اللون','Colour'],width:['سماكة الخط','Line width'],
   newVer:['نسخة جديدة','New version'],update:['تحديث','Update'],later:['لاحقًا','Later']
 };
 let STR={};
@@ -162,6 +164,25 @@ S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createEle
 document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target))S.closePop()},true);
 
 /* select field: <button class="s-sel" data-sel="key"> — the app gives the list through S.select(btn, items, value, onPick) */
+/* 1.11.0 tool options (user rule 2026-12-09): colours, line widths and similar choices of a tool open in a pop-up from the tool's
+   own button; they are never spread on the toolbar. groups: [{k:'color', v:current, items:[{v:'#e84136'}...]},
+   {k:'width', v:current, items:[{v:2, w:2}...]}]. A colour item draws a dot; a width item draws a bar w px thick.
+   Picking marks the choice and calls onPick(k, v); the pop-up stays open (colour and width in one visit) until a tap outside. */
+S.toolPop=function(at,groups,onPick){S.closePop();const p=document.createElement('div');p.className='s-pop opt';p.setAttribute('role','menu');
+  groups.forEach((g,gi)=>{if(gi)p.appendChild(document.createElement('hr'));const r=document.createElement('div');r.className='r';r.setAttribute('aria-label',S.t(g.k));
+    g.items.forEach(it=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitemradio');
+      const on=String(it.v)===String(g.v);b.classList.toggle('on',on);b.setAttribute('aria-checked',on);
+      b.innerHTML=g.k==='color'?'<i class="cw" style="background:'+esc(S.color(it.v))+'"></i>':(it.ic?S.ic(it.ic):'<i class="lw" style="height:'+(+it.w||+it.v||2)+'px"></i>');
+      if(it.t)b.setAttribute('aria-label',it.t);
+      b.onclick=ev=>{ev.stopPropagation();g.v=it.v;$$(':scope>button',r).forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-checked',o)});if(onPick)onPick(g.k,it.v)};
+      r.appendChild(b)});p.appendChild(r)});
+  document.body.appendChild(p);popEl=p;popClose=null;
+  const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight;let x=8,y=8;
+  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=r.left+r.width/2-w/2;y=r.top-h-8;if(y<8)y=r.bottom+8}
+  p.style.left=Math.max(8,Math.min(W-w-8,x))+'px';p.style.top=Math.max(8,Math.min(H-h-8,y))+'px';return p};
+/* the tool button shows its current colour as a small dot */
+S.toolDot=function(btn,color){if(!btn)return;let d=btn.querySelector('.s-cdot');if(!d){d=document.createElement('i');d.className='s-cdot';btn.appendChild(d)}d.style.background=S.color(color)};
+
 S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it.sw,ic:it.ic,on:String(it.v)===String(value),act:()=>onPick(it.v,it)})),{match:true})};
 
 /* ---------- dialog ---------- */
@@ -171,7 +192,10 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   v.innerHTML='<div class="s-sheet" role="dialog" aria-modal="true"><div class="s-top"><span class="s-title">'+esc(o.title||'')+'</span><button class="s-btn" data-x data-tk="close">'+S.ic('x')+'</button></div><div class="b">'+(o.body||'')+'</div>'+(o.foot?'<div class="f">'+o.foot+'</div>':'')+'</div>';
   document.body.appendChild(v);veil=v;S.apply(v);fillIcons(v);
   v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]'))S.closeSheet()});
+  if(o.about){const b=v.querySelector('.s-sheet>.b');b.insertAdjacentHTML('beforeend',S.about())}
   if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
+/* 1.11.0: the settings window of an app. Same as sheet(); the about block (app, version, file info, core) sits at its bottom. */
+S.settings=function(o){o=Object.assign({title:S.t('settings')},o||{});o.about=true;return S.sheet(o)};
 
 /* ---------- toast ---------- */
 let toastT=0;
@@ -179,10 +203,14 @@ S.toast=function(msg,actions,ms){$$('.s-toast').forEach(x=>x.remove());clearTime
   d.innerHTML='<span>'+esc(msg)+'</span>';(actions||[]).forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>{d.remove();a[1]()};d.appendChild(b)});
   document.body.appendChild(d);toastT=setTimeout(()=>d.remove(),ms||(actions&&actions.length?6000:2600))};
 
-/* ---------- info lines + version (bottom start of the workspace) ---------- */
-let APP='',VER='';
-S.info=function(lines){const e=$('#s-info'),v=$('#s-ver');if(!e)return;const L=(lines||[]).map(l=>'<span>'+esc(l)+'</span>').join('');
-  if(v){e.innerHTML=L;e.hidden=!L;v.innerHTML='<b>'+esc(APP+' '+VER)+'</b>'}else e.innerHTML=L+'<b>'+esc(APP+' '+VER)+'</b>'};
+/* ---------- app, version and file info ----------
+   1.11.0 (user rule 2026-12-09): nothing at the bottom of the screen. info(lines) keeps the file info; about() returns the block
+   placed at the bottom of the settings window: app + version, the file info lines, then the Studio Core version.
+   If the app already shows a piece of this elsewhere, it simply doesn't pass it to info(). */
+let APP='',VER='',INFO=[];
+S.info=function(lines){INFO=(lines||[]).filter(Boolean).map(String);$$('#s-info,#s-ver').forEach(x=>{x.hidden=true});
+  const a=$('.s-veil .s-about');if(a)a.outerHTML=S.about()};
+S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><b>'+esc(APP+' '+VER)+'</b>'+INFO.map(l=>'<span>'+esc(l)+'</span>').join('')+'<span>'+esc(S.t('coreV')+' '+S.coreVer)+'</span></div>'};
 
 /* ---------- tooltips: hover 0.4 s (mouse), or long press 0.5 s (finger, Pencil) without running the button ---------- */
 (function(){let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;

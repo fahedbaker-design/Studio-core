@@ -29,8 +29,13 @@ Always add `?v=<core version>` to the three URLs (GitHub Pages caches files for 
   .s-float.s-te  .s-card        top end: actions row + properties of the selection
   .s-float.s-bc  .s-card.h      bottom centre: tools
   .s-float.s-be.s-keep          bottom end: hide / show panels (stays visible)
-  .s-float.s-bs  #s-info        bottom start: info lines + version
 ```
+
+**1.11.0 (user rules 2026-12-09):**
+- No status line at the bottom of the screen. `Studio.info(lines)` keeps the file info; `Studio.settings({body})` opens the settings window with `Studio.about()` at its bottom (app + version, file info, Studio Core version). Pass to `info()` only what the app doesn't already show elsewhere. Old `#s-info` / `#s-ver` boxes are hidden.
+- Cards run down to the bottom: bottom margin `--mb` = the side margin `--m` (a little more only where the home bar needs it). The Navigator and Properties (one card alone on its side) reach `--mb`; add `.s-short` to opt out. In apps with a bottom Toolbar they stop one margin above it. `.s-wcard.s-wfull` = workspace card inside the margins, top to bottom.
+- The layout above is a starting point, not a template: each app places its cards as its work needs (Check: Navigator + one big card; Animate: one full-width card at the bottom for the timeline with floating tools above it). Keep top bars few; they take workspace.
+- Tool options (colour, line width …) open from the tool's own button: `Studio.toolPop(btn, groups, onPick)`; `Studio.toolDot(btn, colour)` shows the current colour on the button.
 
 Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, view switch): 36 px buttons, 18 px icons. Inside sections (`.s-sec`): 32 px fields, buttons, segmented groups, sliders and list rows, 16 px icons. Card padding 16, gap between items 8, side card 264 px, layout grid `.s-grid` = two equal columns + a 32 px side column. Every button keeps a 40 px touch area invisibly. Font: the device's system font (SF Pro + SF Arabic on iPad) for the interface only; exported content uses free fonts. Icons: `icons/studio-icons.json` (Lucide + Tabler + Studio custom).
 
@@ -42,7 +47,7 @@ Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it doe
 
 ## API
 
-`Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path)` · `ghPut(path,text,sha)` · `registerSW(url)`
+`Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `about()` · `settings({body,foot,onOpen})` · `toolPop(at,groups,onPick)` · `toolDot(btn,colour)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path)` · `ghPut(path,text,sha)` · `registerSW(url)`
 
 Built in (from Grade 3.4.3–3.4.4 and Marks 1.4): first-tap buttons for finger and Pencil, still page, safe area, tooltips on hover or long press, update bar on return to the app, notes window.
 

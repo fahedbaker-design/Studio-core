@@ -12,6 +12,8 @@
   --p:16px;            /* card / section padding (inline) */
   --pv:12px;           /* kept for older app CSS; core sections now use --p on every side (square start corner, 1.8.0) */
   --m:12px;            /* distance of floating cards from the screen edge */
+  /* 1.11.0: bottom margin of the cards = the side margin; a little more only where the iPad's home bar needs it (user rule 2026-12-09) */
+  --mb:max(var(--m),calc(var(--sab) - 4px));
   --cw:264px;          /* side card width: 16 + (2 columns + 32 side column + 2 gaps) + 16 */
   --rc:12px;           /* card corner */
   --rb:6px;            /* control corner */
@@ -82,9 +84,12 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-ts{top:calc(var(--sat) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
 .s-te{top:calc(var(--sat) + var(--m));inset-inline-end:calc(var(--m) + var(--sar))}
 .s-tc{top:calc(var(--sat) + var(--m));left:50%;transform:translateX(-50%)}
-.s-bc{bottom:calc(var(--sab) + var(--m));left:50%;transform:translateX(-50%)}
-.s-be{bottom:calc(var(--sab) + var(--m));inset-inline-end:calc(var(--m) + var(--sar))}
-.s-bs{bottom:calc(var(--sab) + var(--m));inset-inline-start:calc(var(--m) + var(--sal))}
+.s-bc{bottom:var(--mb);left:50%;transform:translateX(-50%)}
+.s-be{bottom:var(--mb);inset-inline-end:calc(var(--m) + var(--sar))}
+.s-bs{bottom:var(--mb);inset-inline-start:calc(var(--m) + var(--sal))}
+/* 1.11.0 (user rule 2026-12-09): no status line at the bottom of the screen. App name, version and file info live at the
+   bottom of the settings window (Studio.about / Studio.settings). Old #s-info / #s-ver boxes are hidden if an app still has them. */
+.s-bs:has(>#s-info),.s-be:has(>#s-ver),#s-info,#s-ver{display:none!important}
 /* hide the panels (button or Cmd+\): only items marked .s-keep stay. Nothing in the workspace moves. */
 .s-min .s-float:not(.s-keep){opacity:0;pointer-events:none}
 /* panels slide a little toward their edge as they fade */
@@ -95,7 +100,14 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* ---- card: fixed width, height follows its content ---- */
 .s-card{background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column;width:var(--cw);
-  max-height:calc(100dvh - var(--sat) - var(--sab) - 2 * var(--m) - 60px);overflow:auto;scrollbar-width:none}
+  max-height:calc(100dvh - var(--sat) - var(--m) - var(--mb));overflow:auto;scrollbar-width:none}
+/* 1.11.0: the Navigator and Properties run down to the bottom margin (one card alone on its side, not folded).
+   An app that needs a shorter card adds .s-short; a stack of several cards keeps heights that follow the content. */
+.s-ts>.s-card:only-child:not(.min):not(.s-short),.s-te>.s-card:only-child:not(.min):not(.s-short){height:calc(100dvh - var(--sat) - var(--m) - var(--mb))}
+/* drawing apps: the bottom Toolbar has its own row, so the side cards stop one margin above it instead of running under it */
+.s-app:has(>.s-bc) .s-ts>.s-card:only-child:not(.min):not(.s-short),.s-app:has(>.s-bc) .s-te>.s-card:only-child:not(.min):not(.s-short){height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - 48px - var(--m))}
+.s-app:has(>.s-bc) .s-card{max-height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - 48px - var(--m))}
+.s-app:has(>.s-bc) .s-card.h{max-height:none}
 .s-card::-webkit-scrollbar{display:none}
 .s-card.min>:not(.s-top){display:none}
 /* top row of a card: the prominent level */
@@ -223,13 +235,17 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-tip b{display:block;font-size:var(--fs);font-weight:600;margin-bottom:6px}
 
 /* ---- toast and update bar (above the toolbar) ---- */
-.s-toast,.s-upd{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + var(--m) + 60px);background:var(--menu);color:var(--menuink);
+.s-toast,.s-upd{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(var(--mb) + 60px);background:var(--menu);color:var(--menuink);
   border-radius:10px;padding:4px;padding-inline-start:12px;display:flex;align-items:center;gap:8px;min-height:40px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;font-size:var(--fs)}
 .s-toast>span,.s-upd>span{padding-block:6px}
 .s-toast>button,.s-upd>button{height:32px;border:0;border-radius:var(--rb);background:var(--menuh);color:inherit;padding-inline:12px;font-weight:600}
 .s-toast>button.x,.s-upd>button.x{width:32px;padding:0;background:transparent;display:grid;place-items:center}
 
-/* ---- info lines + version, bottom start of the workspace ---- */
+/* ---- 1.11.0: about block at the bottom of the settings window: app + version, file info, core version ---- */
+.s-about{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:var(--p);border-top:1px solid var(--line);font-size:var(--fs);color:var(--ink3);font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
+.s-about>b{font-weight:600;color:var(--ink2)}
+.s-about>span{text-box:trim-both cap alphabetic}
+/* ---- old info box (kept for older app CSS; hidden on screen since 1.11.0) ---- */
 .s-info{display:flex;flex-direction:column;gap:1px;font-size:var(--fx);color:var(--ink3);pointer-events:none;line-height:1.45;font-variant-numeric:tabular-nums;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--canvas) 85%,transparent)}
 .s-info>b{font-weight:600;color:var(--ink2)}
 
@@ -257,6 +273,19 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-badge.ok{color:var(--good)}
 
 
+/* ---- 1.11.0: tool options pop-up (colour, line width ...) opened from the tool's own button, never spread on the toolbar ---- */
+.s-pop.opt{min-width:0;gap:6px;padding:8px}
+.s-pop.opt>.r{display:flex;gap:4px;align-items:center}
+.s-pop.opt>.r>button{width:var(--c);height:var(--c);border:0;border-radius:var(--rb);background:transparent;display:grid;place-items:center;padding:0;color:inherit;position:relative}
+.s-pop.opt>.r>button::after{content:'';position:absolute;inset:-4px}
+.s-pop.opt>.r>button:hover{background:var(--menuh)}
+.s-pop.opt>.r>button.on{background:var(--menuh);box-shadow:inset 0 0 0 1.5px var(--menuink)}
+.s-pop.opt .cw{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
+.s-pop.opt .lw{width:18px;border-radius:4px;background:currentColor}
+.s-pop.opt>hr{margin:0 2px}
+/* the tool button shows its current colour as a dot (no extra button on the toolbar) */
+.s-btn>.s-cdot{position:absolute;bottom:4px;inset-inline-end:4px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px var(--card)}
+
 /* ---- 1.2: tabs (UI3 style: words, the chosen one on a soft pill) ---- */
 .s-tabs{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .s-tabs::-webkit-scrollbar{display:none}
@@ -265,6 +294,8 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 @media (hover:hover){.s-tabs>button:hover{color:var(--ink)}}
 .s-tabs>button.on{background:var(--btn);color:var(--ink);font-weight:600}
 /* ---- 1.2: workspace card (a floating sheet that is part of the workspace: it never moves or hides) ---- */
+/* 1.11.0: .s-wfull = the whole screen inside the margins, down to the bottom margin (same as the sides) */
+.s-wcard.s-wfull{top:calc(var(--sat) + var(--m));bottom:var(--mb);inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar))}
 .s-wcard{position:absolute;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
 .s-wcard>.s-top{border-bottom:1px solid var(--line)}
 .s-wbody{flex:1;min-height:0;overflow:auto;position:relative}

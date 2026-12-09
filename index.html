@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Studio UI</title>
-<link rel="stylesheet" href="./1/studio.css?v=1.10.0">
+<link rel="stylesheet" href="./1/studio.css?v=1.11.0">
 <style>
 /* ---- demo only ---- */
 .wrapc{display:flex;flex-direction:column}
@@ -27,8 +27,8 @@
 #plan .grid{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
 #ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:var(--fl);font-weight:600;pointer-events:none}
 /* table workspace: a floating sheet with tabs; part of the workspace, so it never moves or hides */
-#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--sab) + var(--m) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
-.s-min #tcard{top:calc(var(--sat) + var(--m));bottom:calc(var(--sab) + var(--m))}
+#tcard{top:calc(var(--sat) + var(--m) + 48px + var(--m));bottom:calc(var(--mb) + 48px + var(--m));inset-inline-start:calc(var(--m) + var(--sal));inset-inline-end:calc(var(--m) + var(--sar));transition:top .3s cubic-bezier(.2,.8,.2,1),bottom .3s cubic-bezier(.2,.8,.2,1)}
+.s-min #tcard{top:calc(var(--sat) + var(--m));bottom:var(--mb)}
 #tcard>.s-top{gap:4px}
 #tbl table{margin-bottom:72px}
 #tbl table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
@@ -92,15 +92,13 @@
 
   <!-- bottom centre: view switch + tools; in the drawing the last button hides / shows the panels and stays with the view switch -->
   <div class="s-float s-bc s-shrink" id="fTools"><div class="s-card h" id="cTools"></div></div>
-  <!-- bottom start: information about the open file; bottom end: app and version -->
-  <div class="s-float s-bs"><div class="s-info" id="s-info"></div></div>
-  <div class="s-float s-be"><div class="s-info" id="s-ver"></div></div>
+  <!-- 1.11.0: no status line at the bottom; app, version and file info are at the bottom of Settings (menu ≡) -->
 </div>
 
-<script src="./1/icons.js?v=1.10.0"></script>
-<script src="./1/studio.js?v=1.10.0"></script>
+<script src="./1/icons.js?v=1.11.0"></script>
+<script src="./1/studio.js?v=1.11.0"></script>
 <script>
-const APP_VER='1.10.0';
+const APP_VER='1.11.0';
 const S=Studio,$=S.$,$$=S.$$,esc=S.esc,ic=S.ic,t=S.t;
 const STR={
   menu:['القائمة','Menu'],menuD:['استيراد، تصدير، إعدادات، اختصارات','Import, export, settings, shortcuts'],
@@ -130,6 +128,8 @@ const STR={
   scale:['المقياس','Scale'],
   hintPlan:['اضغط على جدار أو باب أو شباك. ضغطة مطولة على العنصر تفتح قائمته.','Tap a wall, door or window. A long press opens its menu.'],
   notInDemo:['هذا الجزء لا يعمل في النموذج','Not active in this demo'],in3d:['هذا المنظر يُبنى في تطبيق النموذج','This view is built in the model app'],
+  setDemo:['إعدادات التطبيق هنا. في أسفل النافذة: اسم التطبيق ورقم الإصدار ومعلومات الملف.','App settings go here. At the bottom of the window: app name, version and file info.'],
+  tPen:['القلم','Pen'],tPenD:['ضغطة ثانية تفتح اللون والسماكة','Tap again for colour and width'],
   imp:['استيراد','Import'],exp:['تصدير','Export'],set:['الإعدادات','Settings'],keys:['اختصارات لوحة المفاتيح','Keyboard shortcuts'],
   courses:['المساقات','Courses'],
   shG:['الدرجات','Grades'],shP:['المشاركة','Participation'],shR:['النتائج','Results'],shA:['التحليل','Analysis'],
@@ -157,7 +157,7 @@ const D={walls:[W([0,0],[1200,0],20,'stone','plaster'),W([1200,0],[1200,900],20,
   doors:[{w:5,p:250,W:90,H:210,hinge:0,swing:0,ang:90},{w:6,p:140,W:80,H:210,hinge:1,swing:0,ang:90},{w:4,p:380,W:90,H:210,hinge:0,swing:1,ang:90},{w:2,p:1050,W:100,H:220,hinge:0,swing:1,ang:90}],
   wins:[{w:0,p:250,W:150,H:140,S:90},{w:0,p:850,W:180,H:140,S:90},{w:3,p:200,W:120,H:140,S:90},{w:1,p:600,W:160,H:140,S:90},{w:2,p:400,W:200,H:140,S:90}],
   rooms:[{x:250,y:250,ar:'معيشة',en:'Living',a:24.8},{x:850,y:125,ar:'مطبخ',en:'Kitchen',a:9.8},{x:850,y:380,ar:'نوم 1',en:'Bedroom 1',a:9.6},{x:400,y:700,ar:'نوم 2',en:'Bedroom 2',a:15.8},{x:1000,y:700,ar:'حمام',en:'Bath',a:7.8}]};
-const DV={sel:null,tool:'sel',grid:true,snap:true,dims:true,hide:{},view:'vG',mode:'plan',vb:null};
+const DV={sel:null,tool:'sel',pc:'#e84136',pw:3,grid:true,snap:true,dims:true,hide:{},view:'vG',mode:'plan',vb:null};
 const len=w=>Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);
 const dir=w=>{const L=len(w)||1;return[(w.b[0]-w.a[0])/L,(w.b[1]-w.a[1])/L]};
 const at=(w,p)=>{const d=dir(w);return[w.a[0]+d[0]*p,w.a[1]+d[1]*p]};
@@ -274,10 +274,11 @@ $('#navBody').addEventListener('click',e=>{const v=e.target.closest('[data-view]
 function viewSeg(){return `<div class="s-seg s-stay" id="vSeg" style="width:200px;flex:none">${[['plan','plan-view','plan'],['3d','box','m3d'],['split','columns-2','split'],['sec','section','secV'],['el','elevation','elV']].map(x=>`<button data-v="${x[0]}" class="${DV.mode===x[0]?'on':''}" data-tk="${x[2]}">${ic(x[1])}</button>`).join('')}</div><span class="s-vsep"></span>`}
 $('#cTools').addEventListener('change',e=>{if(!e.target.closest('#vSeg'))return;const v=e.detail&&e.detail.value;if(!v)return;DV.mode=v;$('#ph').hidden=v==='plan';$('#ph').textContent=t('in3d');drawPlan()});
 /* ---- tools ---- */
-function toolsDraw(){const T=[['sel','mouse-pointer-2','tSel'],'|',['wall','wall','tWall'],['col','column','tCol'],['door','door-open','tDoor'],['win','window','tWin'],['floor','floor','tFloor'],['stair','stairs','tStair'],'|',['furn','sofa','tFurn'],['dim','ruler-dimension-line','tDim'],['cut','section-line','tCut'],['cam','camera','tCam']];
-  $('#cTools').innerHTML=viewSeg()+T.map(x=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'))}
+function toolsDraw(){const T=[['sel','mouse-pointer-2','tSel'],'|',['wall','wall','tWall'],['col','column','tCol'],['door','door-open','tDoor'],['win','window','tWin'],['floor','floor','tFloor'],['stair','stairs','tStair'],'|',['furn','sofa','tFurn'],['dim','ruler-dimension-line','tDim'],['cut','section-line','tCut'],['cam','camera','tCam'],'|',['pen','pen-line','tPen']];
+  $('#cTools').innerHTML=viewSeg()+T.map(x=>x==='|'?'<span class="s-vsep"></span>':`<button class="s-btn${DV.tool===x[0]?' on':''}" data-tool="${x[0]}" data-ic="${x[1]}" data-tk="${x[2]}"></button>`).join('')+hideBtn();S.icons($('#cTools'));S.apply($('#cTools'));S.toolDot($('#cTools [data-tool=pen]'),DV.pc)}
 function hideBtn(){const min=$('#app').classList.contains('s-min');return `<span class="s-vsep s-stay"></span><button class="s-btn${min?' on':''}" data-s="hideui" data-ic="${min?'minimize':'maximize'}" data-tk="${min?'showUI':'hideUI'}"></button>`}
 $('#cTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;if(mode!=='draw'){if(b.dataset.tool!=='sel')demo();return}
+  if(b.dataset.tool==='pen'&&DV.tool==='pen'){S.toolPop(b,[{k:'color',v:DV.pc,items:['#1d1d1f','#e84136','#4191f6','#2e9d57'].map(v=>({v}))},{k:'width',v:DV.pw,items:[1.5,3,5].map(v=>({v,w:v}))}],(k,v)=>{if(k==='color'){DV.pc=v;S.toolDot(b,v)}else DV.pw=v});return}
   DV.tool=b.dataset.tool;$$('#cTools [data-tool]').forEach(x=>x.classList.toggle('on',x===b))});
 /* ======================= table demo ======================= */
 const FN=['أحمد','محمد','يوسف','عمر','خالد','سارة','مريم','ليان','نور','آية','حمزة','إبراهيم','جنى','رهف','علي','دانة','زيد','هبة','كريم','لينا'],LN=['النجار','الحداد','العطار','الخطيب','الصباغ','الشامي','البنا','السقا','الفرا','الحلو'];
@@ -343,7 +344,7 @@ function show(m,first){mode=m;const draw=m==='draw';$('#plan').style.display=dra
   if(!first)S.enter(draw?[$('#plan'),$('#cTools')]:[$('#tcard'),$('#cTools')])}
 $('#demoSeg').addEventListener('change',e=>show(e.detail.value));
 $('#bUndo').onclick=()=>mode==='draw'?undo(false):demo();$('#bRedo').onclick=()=>mode==='draw'?undo(true):demo();
-$('#bMenu').onclick=e=>S.pop(e.currentTarget,[{ic:'download',t:t('imp'),act:demo},{ic:'upload',t:t('exp'),act:demo},'-',{ic:'sliders-horizontal',t:t('set'),act:demo},{ic:'keyboard',t:t('keys'),kbd:'?',act:demo}]);
+$('#bMenu').onclick=e=>S.pop(e.currentTarget,[{ic:'download',t:t('imp'),act:demo},{ic:'upload',t:t('exp'),act:demo},'-',{ic:'settings',t:t('set'),act:()=>S.settings({body:'<p class="s-hint">'+esc(t('setDemo'))+'</p>'})},{ic:'keyboard',t:t('keys'),kbd:'?',act:demo}]);
 const propsOpen=()=>$('#app').classList.toggle('props-open',mode!=='draw'&&!$('#cProps').classList.contains('min'));
 document.addEventListener('studio:fold',propsOpen);
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();
