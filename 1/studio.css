@@ -12,8 +12,8 @@
   --p:16px;            /* card / section padding (inline) */
   --pv:12px;           /* kept for older app CSS; core sections now use --p on every side (square start corner, 1.8.0) */
   --m:12px;            /* distance of floating cards from the screen edge */
-  /* 1.11.0: bottom margin of the cards = the side margin; a little more only where the iPad's home bar needs it (user rule 2026-12-09) */
-  --mb:max(var(--m),calc(var(--sab) - 4px));
+  /* 1.11.1: bottom margin of the cards = the side margin, also above the iPad's home bar (user note from Marks, 2026-12-09 17:49) */
+  --mb:var(--m);
   --cw:264px;          /* side card width: 16 + (2 columns + 32 side column + 2 gaps) + 16 */
   --rc:12px;           /* card corner */
   --rb:6px;            /* control corner */

@@ -33,7 +33,7 @@ Always add `?v=<core version>` to the three URLs (GitHub Pages caches files for 
 
 **1.11.0 (user rules 2026-12-09):**
 - No status line at the bottom of the screen. `Studio.info(lines)` keeps the file info; `Studio.settings({body})` opens the settings window with `Studio.about()` at its bottom (app + version, file info, Studio Core version). Pass to `info()` only what the app doesn't already show elsewhere. Old `#s-info` / `#s-ver` boxes are hidden.
-- Cards run down to the bottom: bottom margin `--mb` = the side margin `--m` (a little more only where the home bar needs it). The Navigator and Properties (one card alone on its side) reach `--mb`; add `.s-short` to opt out. In apps with a bottom Toolbar they stop one margin above it. `.s-wcard.s-wfull` = workspace card inside the margins, top to bottom.
+- Cards run down to the bottom: bottom margin `--mb` = the side margin `--m` (1.11.1: the same on every screen, also above the iPad's home bar). The Navigator and Properties (one card alone on its side) reach `--mb`; add `.s-short` to opt out. In apps with a bottom Toolbar they stop one margin above it. `.s-wcard.s-wfull` = workspace card inside the margins, top to bottom.
 - The layout above is a starting point, not a template: each app places its cards as its work needs (Check: Navigator + one big card; Animate: one full-width card at the bottom for the timeline with floating tools above it). Keep top bars few; they take workspace.
 - Tool options (colour, line width …) open from the tool's own button: `Studio.toolPop(btn, groups, onPick)`; `Studio.toolDot(btn, colour)` shows the current colour on the button.
 
