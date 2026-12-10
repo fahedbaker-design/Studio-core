@@ -6,7 +6,7 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 - Version folder: `1/` (breaking changes go to a new folder, so an app never breaks because the core changed).
 
 ## Words and options (user rules 2026-12-10, all apps)
-1. **One word per button or option.** Every button, tab, segment and choice is labelled with a single word (e.g. «مهمة», not «مهمة أو جلسة»). If one word can't say it, the control is probably doing two things: split or rethink it. Explanations go in an info bubble, not in the label.
+1. **Short labels: one word where it is clear.** Buttons, tabs, segments and choices use one word («مهمة», not «مهمة أو جلسة»). Use two words only when one word would not be understood («يوم كامل», «مهمة جديدة», «موعد آخر» — not «موعد» alone). A flag that describes the item is worded as a description of it, not as an action («غير مؤكد», not «تأكيد»). If a label needs more, the control is probably doing two things: split or rethink it; explanations go in an info bubble.
 2. **Merge, don't multiply.** Don't give each variant of a thing its own type, button, field or section. One entity with a few properties beats several near-identical types (e.g. Organize: one «مهمة» whose nature comes from its subtasks, time and a couple of flags — not task / assessment / academic date). Before adding a type, a toggle, a field or a second button, check whether an existing one already carries the meaning, or whether the meaning can be read from the data itself. No duplicated concepts, no copied buttons, no extra fields.
 
 ## Use in an app
