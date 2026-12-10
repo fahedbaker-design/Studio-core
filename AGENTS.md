@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.13.0 | 4.2.1 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.13.0 | 2.2.3 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.13.0 | 2.3.1 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -28,6 +28,13 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Top bar as in Marks 2.4: one «+» (`Studio.addMenu`: مهمة · ملاحظة · تصنيف) and ≡ at the end (الإعدادات · ملاحظات التعديل · الاختصارات); the settings and change-notes buttons left the bar. Organize already had one card, no Navigator and no full-screen button. Core `?v=1.14.0`.
 - Fix: a note added with «+» on the «ملاحظات» page shows while still empty.
 - Not merged: Organize PR 2 (3.2.0), a drawn season/hour picture behind the «اليوم» head. User stopped it (2026-12-10: the drawings don't fit); the plan is AI-made images from the user (4 seasons × dawn/day/sunset/night, 3:1), cached offline and chosen by season and hour.
+
+### 2026-12-10: Marks 2.4.0 on core 1.14.0 (Claude, Marks thread; Marks PR 1, deployed)
+- **Navigator = `Studio.tree`**: institution › term › course › section. No header row and no close button (the panel button toggles it). Press and hold a row: «تسمية · حذف». Drag a course into a term, a term into an institution, either out to the top. Courses with no term stand at the top as pages.
+- **One «+»** (`Studio.addMenu`) at the left end of the top row, beside ≡ (≡ replaced the full-screen button): مؤسسة · فصل · مساق · شعبة, added into the last tapped place.
+- **Number pad**: no top-row button; `Studio.anchorBtn` beside the chosen mark cell opens it with `Studio.beside`. Digits only, 184 px (40 px keys), keys in the user's order (× ⌫ ↑ ↓ down the right; next column · 0 · . at the bottom); typed digits show in the cell.
+- Sheet columns no longer stretch to the card width. Institutions and terms left app Settings (the tree is their one home).
+- **`organize-inbox/marks-index.json`** now `{at, insts:[{id,name}], terms:[{id,name,inst}], courses:[{id,name,code,term,secs,stu:[{sid,name,sec}],cols}]}` (roster approved by the user; repo private). Format in Marks/AGENTS.md. Grade and Check read the tree and sections from it.
 
 ### 2026-12-10: core 1.14.0, three patterns from the Framer comparison (Claude, Studio-core thread)
 User approved ideas 2, 3 and 4 only (not the docked-panel layout, not a ⌘K bar). Added to `1/` (not breaking), README rules 6–8 and API:
