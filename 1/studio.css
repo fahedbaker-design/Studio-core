@@ -387,3 +387,28 @@ button.s-cd{cursor:pointer}
 /* 1.16.0: vertical divider between groups of a top bar (rule 14), the same in a toolbar card and in a card's top row */
 .s-top>.s-vsep{width:1px;align-self:stretch;margin:8px 4px;background:var(--line2);flex:none}
 @media (hover:hover){.s-name:hover{background:var(--btn)}}   /* 1.16.1: no background on the name (user 2026-12-10), only on hover */
+/* ---- 1.17.0 (user 2026-12-10, marked-up Marks screenshots, all apps) ---- */
+/* the switch: one on/off setting, at the end of its title row */
+.s-switch{width:36px;height:22px;flex:none;border:0;border-radius:11px;background:var(--line2);position:relative;padding:0;cursor:pointer;transition:background .18s}
+.s-switch::before{content:'';position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .18s cubic-bezier(.2,.8,.2,1)}
+.s-switch::after{content:'';position:absolute;inset:-9px -4px}
+.s-switch.on{background:var(--on)}
+.s-switch.on::before{inset-inline-start:16px}
+.s-switch:disabled{opacity:.35}
+.s-st>.s-switch{margin-inline-start:4px}
+/* the ⓘ button and its bubble */
+.s-inf{width:24px;height:24px;flex:none;border:0;background:transparent;padding:0;display:inline-grid;place-items:center;color:var(--ink3);position:relative;vertical-align:middle}
+.s-inf::after{content:'';position:absolute;inset:-6px}
+.s-inf svg.i{width:14px;height:14px}
+.s-infob{pointer-events:auto;max-width:min(280px,90vw)}
+/* a settings row: label (+ ⓘ) and value at the start, actions at the far end */
+.s-set{display:flex;align-items:center;gap:8px;min-height:var(--c);flex-wrap:wrap}
+.s-set>.l{min-width:0}
+.s-set>.v{color:var(--ink2);font-size:var(--fs)}
+.s-set>.sp{flex:1}
+.s-set>svg.i{color:var(--ink2)}
+.s-keyrow{margin-top:4px}
+/* a window: one line under its header only, and section lines run the full width of the window */
+.s-sheet>.b>.s-sec{margin-inline:calc(-1 * var(--p))}
+.s-sheet>.b>.s-sec:first-child{border-top:0;margin-top:calc(-1 * var(--p))}
+.s-sheet>.b>.s-about{margin-inline:calc(-1 * var(--p));padding-inline:var(--p)}

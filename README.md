@@ -22,6 +22,13 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 13. **No notes box in the apps (1.16.0, user 2026-12-10).** Changes are asked for in the project with Claude, so no app has a «ملاحظات التعديل» / comments box or button. The core hides `data-s="notes"` and `Studio.notes()` does nothing; notes still on a device are sent once to `notes.json`, which stays as the change log. App content such as Organize's day notes is not affected.
 14. **Top bars group their icons by meaning, with a divider between groups (1.16.0, user 2026-12-10, from Organize).** Order: navigation (panel, previous / next, views) · what is shown (search, filters) · editing (undo, redo) · «+» and ≡. A vertical divider `<i class="s-vsep"></i>` stands between groups; «+» and ≡ stay together with no divider between them. A group of one item still gets its divider; no divider at either end of the bar.
 15. **One icon stroke everywhere (1.16.1, user 2026-12-10).** Every icon has the same stroke (`--sw`), also on a chosen tab, a chosen row or beside bold text; no icon is drawn heavier. The top-bar name `.s-name` has no background (only on hover with a mouse).
+16. **Settings windows (1.17.0, user 2026-12-10, marked-up Marks screenshots; all apps where it fits).**
+    - One on/off setting is a **switch** at the end of its title row, next to its ⓘ (`Studio.sw`), never a two-choice «متوقف | مفعّل». An optional section (rule 6) uses the same switch instead of «+ / −».
+    - A settings row puts the label and its ⓘ at the start, its value right after it (e.g. «مربوط»), and its buttons at the far end (`Studio.setRow`, `.s-set`), as «تسجيل الخروج».
+    - The GitHub key row: «مفتاح GitHub · مربوط» then one button at the end («تغيير» / «ربط»).
+    - ⓘ is the core's `Studio.inf(text)` in every app.
+    - A window has one line under its header; the first section has no second line. Section lines run the full width of the window.
+    - The about block repeats nothing shown above it (e.g. no account e-mail when «الحساب» shows it).
 
 ## Use in an app
 
@@ -66,6 +73,7 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|hideui|collapse|ghkey"` (built-in actions; `notes` is retired in 1.16.0).
 
 ## API
+- **1.17.0:** `Studio.sw(on, attrs)` / `Studio.setSw(el, on)` — the switch (`change` with `detail.value`); `[data-s=secopt]` is drawn as the switch. `Studio.inf(text)` — ⓘ with its bubble. `Studio.setRow({label, info, value, end})` — a settings row. `Studio.keyRow()` now has its button at the end.
 - **1.16.0:** `Studio.notes()` is retired (does nothing; rule 13). `notes.json` stays as the change log; Claude writes it from the project.
 - **1.16.0:** `Studio.settings({...})` ends with the «مفتاح GitHub» row (`key:false` leaves it out); `Studio.keyRow()` gives the row; `Studio.ghKey({back, hint, onSave})` opens the key window; `data-s="ghkey"` on any button opens it. The key is saved with `Studio.setGh` (`studio-gh`).
 - **1.15.0:** `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)` take an optional repo of the same owner (e.g. `marks-bus`, private, for assistant marks); default `organize-inbox`.
