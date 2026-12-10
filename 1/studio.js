@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.13.0';
+S.coreVer='1.14.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -25,6 +25,8 @@ const CORE_STR={
   notes:['ملاحظات التعديل','Notes for changes'],notesD:['اكتب ما تريد تغييره، فيصل إلى Claude عبر GitHub','Write what you want changed; it reaches Claude through GitHub'],
   hideUI:['إخفاء اللوحات','Hide panels'],hideUID:['مساحة العمل كاملة · ⌘\\','Full workspace · ⌘\\'],
   showUI:['إظهار اللوحات','Show panels'],
+  add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
+  secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
   collapse:['طي','Collapse'],expand:['فتح','Expand'],
   close:['إغلاق','Close'],more:['المزيد','More'],
   nWhat:['ما الذي تريد تغييره؟','What do you want changed?'],nAdd:['إرسال إلى Claude','Send to Claude'],nNone:['لا ملاحظات بعد.','No notes yet.'],
@@ -109,9 +111,12 @@ document.addEventListener('click',e=>{
   if(c){const card=c.closest('.s-card');S.fold(card,!card.classList.contains('min'),true);return}
   const sf=e.target.closest&&e.target.closest('[data-s=secfold]');
   if(sf){const sec=sf.closest('.s-sec');S.foldSec(sec,!sec.classList.contains('min'));return}
+  const so=e.target.closest&&e.target.closest('[data-s=secopt]');
+  if(so){const sec=so.closest('.s-sec');S.secOpt(sec,sec.classList.contains('opt'),true);return}
   const sb=e.target.closest&&e.target.closest('.s-seg>button,.s-tabs>button');
   if(sb&&!sb.disabled){const seg=sb.parentElement;if(sb.classList.contains('on')&&!seg.dataset.toggle)return;$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b===sb));
-    seg.dataset.value=sb.dataset.v||'';seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
+    seg.dataset.value=sb.dataset.v||'';if(seg.matches('.s-top>.s-tabs'))showPane(seg,sb.dataset.v,true);
+    seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
   const s=e.target.closest&&e.target.closest('[data-s]');if(!s)return;
   const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes()});
 /* fold / unfold a card with a short height animation; the chevron turns (CSS) */
@@ -128,6 +133,26 @@ S.foldSec=function(sec,min){const card=sec.closest('.s-card,.s-wcard')||sec.pare
   S.morph(card,()=>{sec.classList.toggle('min',min);$$('[data-s=secfold]',sec).forEach(b=>{b.dataset.tk=min?'expand':'collapse'});S.apply(sec)},{fade:false});
   if(!min&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
   const k=sec.dataset.sec;if(k){SECS[k]=min?1:0;try{localStorage.setItem(SECK,JSON.stringify(SECS))}catch(_){}}};
+/* 1.14.0: optional section. on=true opens it (the app fills in a value), false closes it to its title row.
+   A press on «+» / «−» fires 'studio:secopt' on the section with detail {on}; the app adds or removes the value there.
+   The state follows the data (the app sets it when it draws), so it is not remembered. */
+S.secOpt=function(sec,on,fire){const card=sec.closest('.s-card,.s-wcard,.s-sheet')||sec.parentElement;
+  S.morph(card,()=>{sec.classList.toggle('opt',!on);$$('[data-s=secopt]',sec).forEach(b=>{b.dataset.ic=on?'minus':'plus';b.dataset.tk=on?'secDel':'secAdd'});fillIcons(sec);S.apply(sec)},{fade:false});
+  if(on&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
+  if(fire)sec.dispatchEvent(new CustomEvent('studio:secopt',{bubbles:true,detail:{on:!!on}}))};
+/* 1.14.0: tabs inside one card: the chosen tab shows its [data-pane]; remembered per card id */
+const showPane=(tabs,v,remember)=>{const card=tabs.closest('.s-card,.s-wcard');if(!card)return;
+  $$('[data-pane]',card).forEach(p=>{p.hidden=p.dataset.pane!==String(v)});
+  if(remember&&card.id)try{localStorage.setItem('studio-tab-'+card.id,v)}catch(_){}};
+S.tab=function(card,v){const tabs=$('.s-top>.s-tabs',card);if(!tabs)return;
+  if(v==null){let m=null;try{m=card.id&&localStorage.getItem('studio-tab-'+card.id)}catch(_){}
+    const b=(m&&$$(':scope>button',tabs).find(x=>x.dataset.v===m))||$(':scope>button.on',tabs)||$(':scope>button',tabs);v=b?b.dataset.v:''}
+  S.seg(tabs,v);showPane(tabs,v,true);return v};
+/* 1.14.0: one «إضافة» button per app: everything that can be added, in one menu. items: as Studio.pop, or a function returning them */
+S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.tk=btn.dataset.tk||'add';fillIcons(btn.parentElement);S.apply(btn.parentElement);
+  let shut=0;   /* a tap on the open button closes the menu (pointerdown) and must not open it again (click) */
+  btn.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-shut<500)return;btn.classList.add('on');
+    S.pop(btn,typeof items==='function'?items():items,{onClose:()=>{btn.classList.remove('on');shut=Date.now()}})});return btn};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */
@@ -374,6 +399,8 @@ S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};o
   $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;
     const min=v!=null?v==='1':(c.dataset.fold==='portrait'&&port);c.classList.toggle('min',min);$$('[data-s=collapse]',c).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'})});
   $$('[data-s=hideui]').forEach(b=>{b.dataset.ic='maximize';b.dataset.tk='hideUI'});
+  $$('[data-s=secopt]').forEach(b=>{const on=!b.closest('.s-sec').classList.contains('opt');b.dataset.ic=on?'minus':'plus';b.dataset.tk=on?'secDel':'secAdd'});
+  $$('.s-top>.s-tabs').forEach(t=>{const c=t.closest('.s-card,.s-wcard');if(c&&$('[data-pane]',c))S.tab(c)});
   fillIcons();S.setTheme(UI.theme);S.setLang(UI.lang);inited=true;
   if(o.sw)S.registerSW(o.sw);
   if(o.update!==false&&location.protocol.indexOf('http')===0)watchUpdates();

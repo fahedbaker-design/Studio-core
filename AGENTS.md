@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.13.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.13.0 | 4.2.1 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.13.0 | 2.2.3 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.13.0 | 2.3.1 |
@@ -23,6 +23,13 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: core 1.14.0, three patterns from the Framer comparison (Claude, Studio-core thread)
+User approved ideas 2, 3 and 4 only (not the docked-panel layout, not a ⌘K bar). Added to `1/` (not breaking), README rules 6–8 and API:
+- **Optional section** `.s-sec.opt` + `data-s="secopt"` button, `Studio.secOpt()`, event `studio:secopt`.
+- **Tabs in one card**: `.s-top>.s-tabs` + `[data-pane]`, `Studio.tab()`, remembered per card id.
+- **One add button**: `Studio.addMenu(btn, items)`.
+- Apps are still on `?v=1.13.0`; nothing in them changes until they use these. To adopt: Marks (add institution / term / course → one «إضافة» menu) for idea 4; Organize already has one «+» (`#newt`), but it adds a task or a day note depending on the view, and «تصنيف جديد» sits in Settings: a menu would make the choice visible. Idea 3: no app has two cards on the same side today; apply it when one does (Design). Idea 2: Organize's task alerts and Design's properties are the first candidates.
 
 ### 2026-12-10: tidy-up across the repos (Claude, chat session)
 Nothing in app behaviour changed; build on top of these directly.

@@ -12,6 +12,9 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 3. **Settings is one place you come back to (1.12.0).** A window opened from Settings returns to Settings when it is closed (`x`, Cancel or a tap outside): open it with `Studio.sheet({..., back:true})`. No button that repeats another one (e.g. no «update now» inside a window when the top row already has sync).
 4. **One press-and-hold menu for every item of a kind.** The same actions in the same order on every item (Organize 3.0: «نسخ · إلغاء · حذف» on every block).
 5. **One shape per UI element, from the core (1.13.0, user rule 2026-12-10).** A checkbox, a colour circle, a button, a field or a window looks and measures the same in every place and every app. Before putting an element in a new place, take it from the core; if the core lacks it, add it to the core, never a local copy in the app. One circle diameter for every colour mark (`--cd` 18 px); the small notice dot on a button corner is the only smaller circle.
+6. **Optional sections open with «+» (1.14.0, user decision 2026-12-10).** A section that may have no value (a border, a shadow, an alert) shows only its title row with «+» until it has one; «−» takes the value away and folds it back. Don't show empty sections.
+7. **Two cards on the same side become one card with tabs (1.14.0).** Tabs go in the card's top row; folding folds the whole card.
+8. **One «إضافة» button (1.14.0).** Everything an app can add (an item, a course, a term, a page …) sits in one menu under one «+» button, each choice one word. No scattered add buttons, no second «new» button that repeats it.
 
 ## Use in an app
 
@@ -56,6 +59,10 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|notes|hideui|collapse"` (built-in actions).
 
 ## API
+- **1.14.0:**
+  - Optional section: `<div class="s-sec opt"><div class="s-st"><span class="n">ظل</span><button class="s-btn" data-s="secopt"></button></div>…</div>`. The core sets the icon («+» closed, «−» open). A press fires `studio:secopt` on the section with `detail.on`; the app adds or removes the value there. `Studio.secOpt(sec,on)` sets the state when the app draws (it follows the data, so it is not remembered).
+  - Tabs in one card: `.s-tabs` inside the card's `.s-top`, buttons with `data-v`, content in `[data-pane="<v>"]` inside the same card. The core shows the chosen pane and remembers it per card `id`; `Studio.tab(card,v)` switches by code. The tabs still fire `change`.
+  - `Studio.addMenu(btn, items)` — the one add button: `plus` icon, «إضافة» tooltip, opens `Studio.pop` with `items` (an array or a function that returns one, so it can follow the current view); a second tap closes it.
 - **1.13.0:** `Studio.chk(on)` / `Studio.setChk(el,on)` — the one checkbox (`.s-chk`, filled when on). `Studio.cdot(colour)` — the one colour circle (`.s-cd`, `--cd` 18 px; `.s-sel>.sw`, `.s-pop .sw` and the colour picker use the same size). `Studio.sheet({..., modal:true})` — the window closes only with `x`, Cancel or Save, never with a tap outside or Esc. `--fd` 40 px: display numbers only (Organize «اليوم» day and clock; user sketch 2026-12-10), never labels.
 - **1.12.0:** `Studio.sheet({..., back:true})` — closing the window (`x`, Cancel, tap outside) reopens the last `Studio.settings()` window; `Studio.backToSettings()` does it by hand. Organize 3.0.0 uses it for its Settings sub-windows.
 
