@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.15.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.15.0 | 4.7.1 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.7.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.2 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -24,6 +24,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Marks 2.5.0 + marks-bus (Claude, Marks thread; Marks PR 4, deployed)
+- New private repo `marks-bus` (user choice: Marks repo is public and deploys on push, so it can't carry marks or an assistant key). Format in marks-bus/README.md.
+- Course settings «متاح للمساعدين» (owner only, `bus` on the course). Marks writes `marks-bus/index.json` with open courses only (+ their terms/institutions, `locked`), reads `marks-bus/in.json`; batches for closed/locked courses get `done.rejected`. `organize-inbox/marks-in.json` unchanged for the owner.
+- Core `?v=1.15.0`; GitHub key field has `data-key`. Setup: owner key needs marks-bus too; assistants share one key on marks-bus only.
 
 ### 2026-12-10: Grade 4.7.1 (Claude, Grade thread; Grade PR 6, merged)
 - Core `?v=1.15.0`. The GitHub key in «إرسال إلى Marks» is a `.s-field` password input with `data-key` (eye + copy, rule 11). Next for Grade: assistants via `marks-bus` (waits for Marks).
