@@ -417,11 +417,12 @@ S.gh=function(){let g={};try{g=JSON.parse(localStorage.getItem(GHK)||'{}')}catch
 S.setGh=function(token){const g=S.gh();g.token=String(token||'').trim();try{localStorage.setItem(GHK,JSON.stringify(g))}catch(e){}};
 const b64=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
-S.ghFile=async function(path){const g=S.gh();if(!g.token)throw new Error('nokey');
-  const r=await fetch(GH+'/repos/'+g.owner+'/'+g.repo+'/contents/'+path,{headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
+/* 1.15.0: optional repo (same owner, same key), e.g. 'marks-bus'; default gh().repo (organize-inbox) */
+S.ghFile=async function(path,repo){const g=S.gh();if(!g.token)throw new Error('nokey');
+  const r=await fetch(GH+'/repos/'+g.owner+'/'+(repo||g.repo)+'/contents/'+path,{headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
   if(r.status===404)return{sha:null,text:null};if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();return{sha:j.sha,text:unb64(j.content)}};
-S.ghPut=async function(path,text,sha,msg){const g=S.gh();if(!g.token)throw new Error('nokey');
-  const r=await fetch(GH+'/repos/'+g.owner+'/'+g.repo+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+S.ghPut=async function(path,text,sha,msg,repo){const g=S.gh();if(!g.token)throw new Error('nokey');
+  const r=await fetch(GH+'/repos/'+g.owner+'/'+(repo||g.repo)+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
     body:JSON.stringify({message:msg||('Studio '+path),content:b64(text),sha:sha||undefined})});if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()};
 
 /* ---------- notes for changes: kept on the device, and sent to notes.json in the inbox repo so Claude reads them ---------- */

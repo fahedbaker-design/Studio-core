@@ -11,6 +11,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.7.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.2 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
+| marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
 
@@ -25,6 +26,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 ## Handoff log (newest first)
 
 ### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
+- `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
 - README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
 
 ### 2026-12-10: Check 2.7.0 (Claude, Check thread; Check PR 5, merged)

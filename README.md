@@ -62,6 +62,7 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|notes|hideui|collapse"` (built-in actions).
 
 ## API
+- **1.15.0:** `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)` take an optional repo of the same owner (e.g. `marks-bus`, private, for assistant marks); default `organize-inbox`.
 - **1.15.0:** `Studio.secret(input)` — eye (show / hide) in every password field, plus copy when the input has `data-key` (rule 11); `Studio.apply` adds them to every `.s-field>input[type=password]`.
 - **1.14.0:**
   - Optional section: `<div class="s-sec opt"><div class="s-st"><span class="n">ظل</span><button class="s-btn" data-s="secopt"></button></div>…</div>`. The core sets the icon («+» closed, «−» open). A press fires `studio:secopt` on the section with `detail.on`; the app adds or removes the value there. `Studio.secOpt(sec,on)` sets the state when the app draws (it follows the data, so it is not remembered).
@@ -73,7 +74,7 @@ Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it doe
 - **1.13.0:** `Studio.chk(on)` / `Studio.setChk(el,on)` — the one checkbox (`.s-chk`, filled when on). `Studio.cdot(colour)` — the one colour circle (`.s-cd`, `--cd` 18 px; `.s-sel>.sw`, `.s-pop .sw` and the colour picker use the same size). `Studio.sheet({..., modal:true})` — the window closes only with `x`, Cancel or Save, never with a tap outside or Esc. `--fd` 40 px: display numbers only (Organize «اليوم» day and clock; user sketch 2026-12-10), never labels.
 - **1.12.0:** `Studio.sheet({..., back:true})` — closing the window (`x`, Cancel, tap outside) reopens the last `Studio.settings()` window; `Studio.backToSettings()` does it by hand. Organize 3.0.0 uses it for its Settings sub-windows.
 
-`Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `about()` · `settings({body,foot,onOpen})` · `toolPop(at,groups,onPick)` · `toolDot(btn,colour)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path)` · `ghPut(path,text,sha)` · `registerSW(url)`
+`Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `about()` · `settings({body,foot,onOpen})` · `toolPop(at,groups,onPick)` · `toolDot(btn,colour)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path,repo)` · `ghPut(path,text,sha,msg,repo)` · `registerSW(url)`
 
 Built in (from Grade 3.4.3–3.4.4 and Marks 1.4): first-tap buttons for finger and Pencil, still page, safe area, tooltips on hover or long press, update bar on return to the app, notes window.
 
