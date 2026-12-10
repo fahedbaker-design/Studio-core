@@ -7,9 +7,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.1 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.3.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.0 | 2.3.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -26,6 +26,12 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ### 2026-12-10: core 1.14.1, top bar of the tree apps (Claude, Studio-core thread)
 - `.s-name`: the name field in the top bar, as wide as the Navigator (`--cw`). Order: panel button (its own button) · `.s-name` · the rest. README rule 9. Check applies it first, then Marks, Grade, Organize.
+
+### 2026-12-10: Marks 2.4.1 (Claude, Marks thread; Marks PR 2, deployed)
+- Fixed duplicate institutions (bug since 2.3.0: a course term with an institution name but no id got a new id on every `instData()` call). Now one institution per name; duplicates merge into the first, and courses take their term's institution id. `marks-index.json` is clean after the next open.
+
+### 2026-12-10: Grade 4.4.0 (Claude, Grade thread; Grade PR 2, merged)
+- Exercises are rows of the courses tree (`clipboard-check`, n = graded/all), under their section or straight under the course; the exercise picker is gone. Exercise and course settings open from the row's press-and-hold menu. Tapping a course chooses it without opening an exercise.
 
 ### 2026-12-10: Check 2.3.0 on core 1.14.0 (Claude, Check thread; Check PR 1, merged)
 - One card: the Navigator is its start column (`#navPane`), shown/hidden by the panel button (course name) at the start of the top row; «+» (`Studio.addMenu`: تكليف · تسليمات) after it; ≡ ends the row; no full-screen button.
