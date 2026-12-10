@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.3.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.0 | 2.3.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.13.0 | 3.0.2 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
 
@@ -29,6 +29,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Courses are the `Studio.tree` institution › term › course from `marks-index.json` (cached in `localStorage['check-marks-index']`). An assignment belongs to a Marks course by `b.cid`, else its Marks column link, else the same code/name; the rest stand at the top level. Institutions/terms are read-only in Check (no menu, no drag).
 - Sections under a course filter the students by the roster `courses[].stu` (sid, then normalised name); no roster, no section rows.
 - Import dialog and assignment settings pick the course from the same list.
+
+### 2026-12-10: Organize 3.1.0 (Claude, Organize thread)
+- Top bar as in Marks 2.4: one «+» (`Studio.addMenu`: مهمة · ملاحظة · تصنيف) and ≡ at the end (الإعدادات · ملاحظات التعديل · الاختصارات); the settings and change-notes buttons left the bar. Organize already had one card, no Navigator and no full-screen button. Core `?v=1.14.0`.
+- Fix: a note added with «+» on the «ملاحظات» page shows while still empty.
+- Not merged: Organize PR 2 (3.2.0), a drawn season/hour picture behind the «اليوم» head. User stopped it (2026-12-10: the drawings don't fit); the plan is AI-made images from the user (4 seasons × dawn/day/sunset/night, 3:1), cached offline and chosen by season and hour.
 
 ### 2026-12-10: Grade 4.3.0 on core 1.14.0 (Claude, Grade thread; Grade PR 1, merged)
 - Navigator: `Studio.tree` from `marks-index.json` (insts › terms › courses › secs), no title row; a Grade course matches a Marks course by `c.mk`, a linked exercise column, then code or name. Courses/terms outside the tree at the top level. Institutions and terms are edited and dragged in Marks only.
