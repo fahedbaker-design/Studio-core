@@ -368,3 +368,9 @@ button.s-cd{cursor:pointer}
 /* 1.14.0: a small button beside a chosen element (Studio.anchorBtn) and a bubble placed beside it (Studio.beside) */
 .s-abtn{position:fixed;z-index:39;background:var(--card);box-shadow:var(--sh)}
 .s-bubble{position:fixed;z-index:40;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
+/* 1.14.1: top bar of the tree apps (user 2026-12-10 16:04): [panel button] [name field, as wide as the Navigator] [the rest].
+   The panel button is its own button, never part of the name. */
+.s-name{width:var(--cw);flex:none;height:var(--t);min-width:0;background:var(--btn);border-radius:var(--rb);display:flex;align-items:center;gap:6px;padding-inline:12px;
+  font-weight:600;font-size:var(--fl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;color:var(--ink);text-align:start}
+.s-name>.l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.s-name>svg.i{width:14px;height:14px;color:var(--ink2)}
