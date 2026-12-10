@@ -29,6 +29,7 @@ User approved ideas 2, 3 and 4 only (not the docked-panel layout, not a ⌘K bar
 - **Optional section** `.s-sec.opt` + `data-s="secopt"` button, `Studio.secOpt()`, event `studio:secopt`.
 - **Tabs in one card**: `.s-top>.s-tabs` + `[data-pane]`, `Studio.tab()`, remembered per card id.
 - **One add button**: `Studio.addMenu(btn, items)`.
+- **Tree** institution › term › course: `Studio.tree()`, icons `university` and `folder` added (Lucide). README rule 9. Next, in each app's thread: Marks writes institution and term into `organize-inbox/marks-index.json` (today it has only a flat `courses` list) and draws its Navigator with `Studio.tree`; Grade and Check then read that tree (courses not yet linked to Marks go under «بلا فصل»).
 - Apps are still on `?v=1.13.0`; nothing in them changes until they use these. To adopt: Marks (add institution / term / course → one «إضافة» menu) for idea 4; Organize already has one «+» (`#newt`), but it adds a task or a day note depending on the view, and «تصنيف جديد» sits in Settings: a menu would make the choice visible. Idea 3: no app has two cards on the same side today; apply it when one does (Design). Idea 2: Organize's task alerts and Design's properties are the first candidates.
 
 ### 2026-12-10: tidy-up across the repos (Claude, chat session)

@@ -27,6 +27,7 @@ const CORE_STR={
   showUI:['إظهار اللوحات','Show panels'],
   add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
   secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
+  itemSet:['الإعدادات','Settings'],itemSetD:['إعدادات هذا العنصر','Settings of this item'],
   collapse:['طي','Collapse'],expand:['فتح','Expand'],
   close:['إغلاق','Close'],more:['المزيد','More'],
   nWhat:['ما الذي تريد تغييره؟','What do you want changed?'],nAdd:['إرسال إلى Claude','Send to Claude'],nNone:['لا ملاحظات بعد.','No notes yet.'],
@@ -153,6 +154,30 @@ S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.
   let shut=0;   /* a tap on the open button closes the menu (pointerdown) and must not open it again (click) */
   btn.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-shut<500)return;btn.classList.add('on');
     S.pop(btn,typeof items==='function'?items():items,{onClose:()=>{btn.classList.remove('on');shut=Date.now()}})});return btn};
+/* 1.14.0: tree — institution > term > course (user decision 2026-12-10, Grade · Check · Marks).
+   nodes: [{id, t, ic, logo, n, kids:[…]}]. A row with kids folds on a tap (remembered under opt.key) and has a settings
+   button (opt.onSet); a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
+   opt.sel = id of the chosen row. Default icons by level: university · folder · file (opt.icons to change). */
+const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
+S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['university','folder','file'],byId={};
+  const row=(nd,lv)=>{byId[nd.id]=nd;const kids=nd.kids&&nd.kids.length,isP=!!nd.kids,closed=isP&&!!shut[nd.id];
+    const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||IC[Math.min(lv,IC.length-1)]);
+    return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
+      '<span class="tw">'+(kids?S.ic('chevron-down'):'')+'</span>'+ic+'<span class="l">'+esc(nd.t)+'</span>'+(nd.n!=null&&nd.n!==''?'<span class="n">'+esc(nd.n)+'</span>':'')+
+      (isP&&opt.onSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
+      (kids?'<div class="s-kids" role="group">'+nd.kids.map(k=>row(k,lv+1)).join('')+'</div>':'')};
+  el.classList.add('s-tree','s-list');el.setAttribute('role','tree');el.innerHTML=(nodes||[]).map(n=>row(n,0)).join('');S.apply(el);
+  el._tree={opt,byId,shut,key};
+  if(!el._treeOn){el._treeOn=1;
+    const act=e=>{const T=el._tree,r=e.target.closest('[data-tid]');if(!r||!el.contains(r))return;const nd=T.byId[r.dataset.tid];if(!nd)return;
+      if(e.target.closest('[data-tset]')){e.stopPropagation();if(T.opt.onSet)T.opt.onSet(nd,r);return}
+      if(nd.kids&&nd.kids.length){const c=!r.classList.contains('shut');S.morph(el.closest('.s-card,.s-wcard')||el,()=>{r.classList.toggle('shut',c);r.setAttribute('aria-expanded',!c)},{fade:false});
+        if(c)T.shut[nd.id]=1;else delete T.shut[nd.id];try{localStorage.setItem(TREEK,JSON.stringify(TREES))}catch(_){}return}
+      if(nd.kids)return;
+      $$('.s-li.on',el).forEach(x=>x.classList.remove('on'));r.classList.add('on');T.opt.sel=nd.id;if(T.opt.onPick)T.opt.onPick(nd,r)};
+    el.addEventListener('click',act);
+    el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-tid]')){e.preventDefault();act(e)}})}
+  return el};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */

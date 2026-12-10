@@ -342,3 +342,15 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-chk.on{background:var(--on);border-color:var(--on);color:var(--onink)}
 .s-cd{width:var(--cd);height:var(--cd);border-radius:50%;flex:none;display:inline-block;background:var(--c);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25);border:0;padding:0}
 button.s-cd{cursor:pointer}
+
+/* ---- 1.14.0: tree (user decision 2026-12-10): institution > term > course in Grade, Check and Marks.
+   Rows are the same .s-li as every list; each level is indented by --ti. A parent row folds on a tap; its chevron turns. ---- */
+.s-tree{--ti:16px}
+.s-tree .s-li{padding-inline-start:calc(8px + var(--lv,0) * var(--ti));gap:6px;cursor:default}
+.s-tree .s-li>.tw{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--ink3)}
+.s-tree .s-li>.tw svg.i{width:14px;height:14px;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.s-tree .s-li.shut>.tw svg.i{transform:rotate(-90deg)}
+[dir=rtl] .s-tree .s-li.shut>.tw svg.i{transform:rotate(90deg)}
+.s-tree .s-li>.logo{width:var(--ic);height:var(--ic);border-radius:3px;object-fit:contain;flex:none}
+.s-tree .s-kids{display:flex;flex-direction:column;gap:2px}
+.s-tree .s-li.shut+.s-kids{display:none}
