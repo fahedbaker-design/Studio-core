@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.0 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.13.0 | 4.2.1 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.3.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.13.0 | 2.2.3 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.13.0 | 3.0.2 |
@@ -23,6 +23,12 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Grade 4.3.0 on core 1.14.0 (Claude, Grade thread; Grade PR 1, merged)
+- Navigator: `Studio.tree` from `marks-index.json` (insts › terms › courses › secs), no title row; a Grade course matches a Marks course by `c.mk`, a linked exercise column, then code or name. Courses/terms outside the tree at the top level. Institutions and terms are edited and dragged in Marks only.
+- Sections: `ex.sec` (asked at ZIP import, field in exercise settings, kept in backup); picking a section filters its exercises.
+- One «+» (`Studio.addMenu`: مساق · تمرين) at the top of the Navigator card. Course settings (name, presets) from the course row's press-and-hold menu; presets left exercise settings.
+- Toolbar: straight line (L) back, extended line tool removed (old ones still draw). Grid buttons toggle on/off themselves; eraser options are icons with tooltips. Square grid drawn on the grey background (`#gbg`) across the workspace, centred on the plate, centre lines darker, horizontal one numbered every 5. Kept the hide-panels button (user).
 
 ### 2026-12-10: Marks 2.4.0 on core 1.14.0 (Claude, Marks thread; Marks PR 1, deployed)
 - **Navigator = `Studio.tree`**: institution › term › course › section. No header row and no close button (the panel button toggles it). Press and hold a row: «تسمية · حذف». Drag a course into a term, a term into an institution, either out to the top. Courses with no term stand at the top as pages.
