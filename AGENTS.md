@@ -1,0 +1,36 @@
+# Notes for agents working on the Studio apps
+
+Read this first, then the README of the repo you are in. The design and wording rules live in `README.md` here (Studio Core) and apply to every app.
+
+## The repos
+
+| Repo | What it is | Published at | Core `?v=` | App version |
+|---|---|---|---|---|
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.13.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.13.0 | 4.2.1 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.13.0 | 2.2.3 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.13.0 | 2.3.1 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.13.0 | 3.0.2 |
+| organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
+| Moodle | **Retired.** Its two files live on in Grade | — | — | — |
+
+## How things fit
+
+- Core URLs: `…/Studio-core/1/<file>?v=<core version>`. GitHub Pages always serves the newest file in `1/`; the `?v=` only decides which copy the browser and each app's service worker keep. So: when the core changes, bump `?v=` in the app's `index.html` **and** `sw.js`, and bump the app version (the `sw.js` cache name follows it).
+- Breaking core changes go to a new folder (`2/`), never into `1/`.
+- Each app is self-contained and installable offline. That is why pdf.js and its wasm files are copied into both Grade and Check: keep it that way unless the user asks (a shared copy would tie two apps' offline caches together).
+- User change notes arrive in `organize-inbox/notes.json`; set `done` to the version that built the note.
+- Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
+
+## Handoff log (newest first)
+
+### 2026-12-10: tidy-up across the repos (Claude, chat session)
+Nothing in app behaviour changed; build on top of these directly.
+- **All apps on core 1.13.0.** Grade 4.2.0→4.2.1, Check 2.2.2→2.2.3, Marks 2.3.0→2.3.1: only the `?v=` of the three core files (in `index.html` and `sw.js`) and the app version / cache name changed. They already received 1.13.0 code on fresh loads (see above); this just makes the offline copies match.
+- **Check:** `CORE = '1.13.0'` in `src/build.py`; `APP_VER` in `src/p_head.js`. `build.py` with no argument used to write into `src/`; it now writes to the repo root.
+- **Grade:** README version line was stale (3.1.0) → 4.2.1.
+- **Marks:** README family line corrected (was «Grade, Draw, Build, Marks»).
+- **Studio-core:** README app list → Grade, Marks, Check, Organize, Design (formerly Draw). This file added.
+- **Moodle:** marked retired in its README; `moodle-preview.*` were identical to Grade's. Edit the copies in Grade only. The repo can be archived on GitHub.
+- Each app repo got a short `AGENTS.md` pointing here.
+- Still open for the user to decide (not done): stale comments inside Grade and Marks that say «core 1.11»; Marks' `marks-lib` cache keeps old core copies until cleared.

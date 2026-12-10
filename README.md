@@ -1,6 +1,6 @@
 # Studio Core
 
-Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organize, Draw, Design, …).
+Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organize, Design — formerly Draw).
 
 - Demo: https://fahedbaker-design.github.io/Studio-core/
 - Version folder: `1/` (breaking changes go to a new folder, so an app never breaks because the core changed).
