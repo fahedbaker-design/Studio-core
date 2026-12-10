@@ -363,3 +363,5 @@ button.s-cd{cursor:pointer}
 .s-ghost{position:fixed;z-index:95;pointer-events:none;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.2);border-radius:var(--rb);opacity:.8;transform:translateY(-14px) scale(.96)}
 .s-tree.dragging{padding-bottom:var(--c)}   /* the space below the rows = no folder */
 .s-tree .s-li>.tw::after{content:'';position:absolute;inset:-8px}   /* the chevron of a course with sections is its own 32 px target */
+/* a card with no top row (the tree's Navigator, user 2026-12-10): its first section has no line above it */
+.s-card>.s-sec:first-child:not(.lined){border-top:0}
