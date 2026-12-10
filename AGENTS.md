@@ -29,6 +29,7 @@ User approved ideas 2, 3 and 4 only (not the docked-panel layout, not a ⌘K bar
 - **Optional section** `.s-sec.opt` + `data-s="secopt"` button, `Studio.secOpt()`, event `studio:secopt`.
 - **Tabs in one card**: `.s-top>.s-tabs` + `[data-pane]`, `Studio.tab()`, remembered per card id.
 - **One add button**: `Studio.addMenu(btn, items)`.
+- **README rule 10 (user 2026-12-10 15:24, from Grade):** toolbars and tool bubbles are icons with `data-tk` tooltips; an on/off tool turns off by pressing its button again, no «none» choice in its bubble.
 - **Anchor button and bubble (user 2026-12-10 15:10, from Marks):** `Studio.anchorBtn()` + `Studio.beside()`, `.s-abtn`, `.s-bubble`; generalised from Marks' `kpBtnPlace` / `kpNear`. Marks should switch to them.
 - **Tree** institution › term › course: `Studio.tree()`, icons `graduation-cap` and `folder` added (Lucide). README rule 9. Next, in each app's thread: Marks writes institution and term into `organize-inbox/marks-index.json` (today it has only a flat `courses` list) and draws its Navigator with `Studio.tree`; Grade and Check then read that tree (courses not yet linked to Marks go under «بلا فصل»).
 - **Tree, user decision 2026-12-10 14:44:** an institution or a term has no settings except its name. No settings button on the rows: press and hold (or right-click) opens one menu «تسمية · حذف» (`onRename`, `menu`); renaming is in place (`Studio.treeRename`). `onSet` stays optional for older code; Marks should drop it.
