@@ -25,7 +25,7 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 16. **Settings windows (1.17.0, user 2026-12-10, marked-up Marks screenshots; all apps where it fits).**
     - One on/off setting is a **switch** at the end of its title row, next to its ⓘ (`Studio.sw`), never a two-choice «متوقف | مفعّل». An optional section (rule 6) uses the same switch instead of «+ / −». In Settings, a section that turns a feature on or off has this switch **instead of the fold arrow** (user 19:38): on = the feature is on and the section opens; off = the feature is off and the section folds to its title row. Markup: `<div class="s-sec opt"><div class="s-st"><span class="n">…</span>${Studio.inf(…)}<button data-s="secopt"></button></div>…</div>`, no `data-s="secfold"`; the app turns the feature on / off in `studio:secopt` (`detail.on`) and draws the state with `Studio.secOpt(sec, on)`.
     - A settings row puts the label and its ⓘ at the start, its value right after it (e.g. «مربوط»), and its buttons at the far end (`Studio.setRow`, `.s-set`), as «تسجيل الخروج».
-    - The GitHub key row: «مفتاح GitHub · مربوط» then one button at the end («تغيير» / «ربط»).
+    - The GitHub key row (1.17.1): the GitHub logo, «مفتاح GitHub», and one button at the end: «ربط» when there is no key; a green «مربوط» with a tick when linked (a tap on it still opens the key window, to change or remove the key).
     - ⓘ is the core's `Studio.inf(text)` in every app.
     - A window has one line under its header; the first section has no second line. Section lines run the full width of the window.
     - The about block repeats nothing shown above it (e.g. no account e-mail when «الحساب» shows it).
