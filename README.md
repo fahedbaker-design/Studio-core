@@ -9,6 +9,9 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 1. **Short labels: one word where it is clear.** Buttons, tabs, segments and choices use one word («مهمة», not «مهمة أو جلسة»). Use two words only when one word would not be understood («يوم كامل», «مهمة جديدة», «موعد آخر» — not «موعد» alone). A flag that describes the item is worded as a description of it, not as an action («غير مؤكد», not «تأكيد»). If a label needs more, the control is probably doing two things: split or rethink it; explanations go in an info bubble.
 2. **Merge, don't multiply.** Don't give each variant of a thing its own type, button, field or section. One entity with a few properties beats several near-identical types (e.g. Organize: one «مهمة» whose nature comes from its subtasks, time and a couple of flags — not task / assessment / academic date). Before adding a type, a toggle, a field or a second button, check whether an existing one already carries the meaning, or whether the meaning can be read from the data itself. No duplicated concepts, no copied buttons, no extra fields.
 
+3. **Settings is one place you come back to (1.12.0).** A window opened from Settings returns to Settings when it is closed (`x`, Cancel or a tap outside): open it with `Studio.sheet({..., back:true})`. No button that repeats another one (e.g. no «update now» inside a window when the top row already has sync).
+4. **One press-and-hold menu for every item of a kind.** The same actions in the same order on every item (Organize 3.0: «نسخ · إلغاء · حذف» on every block).
+
 ## Use in an app
 
 ```html
