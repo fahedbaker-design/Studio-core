@@ -6,11 +6,12 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.1 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.4.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.2 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.2.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.16.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.16.0 | 4.9.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.16.0 | 2.8.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.1 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.16.0 | 3.3.0 |
+| marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
 
@@ -24,9 +25,63 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ## Handoff log (newest first)
 
+### 2026-12-10: Organize 3.3.0 on core 1.16.0 (Claude, Organize thread; Organize PR 4, merged)
+- «اليوم» redesigned by the user (mockup https://claude.ai/artifact/VqnWreYn1qfnQTv6Dtkq1u, board «تجربة: الصورة كاملة»): the picture fills the view; day number (start) and clock (end) in the sky; greeting + load and the wisdom above one glass card with three equal parts: month (hours per day in neutral greys, dot = day has a note, tap chooses the day) · chosen day (late items, schedule, «ملاحظة» opens that day's note) · upcoming milestones (strips in the category colour, red when behind plan). The note box left «اليوم».
+- «شهر» tab removed (month lives in «اليوم»). Top bar grouped with `.s-vsep` (rule 14); «تحديث من Claude» moved into ≡. 3.2.2 (no change-notes entry in ≡) is included. Organize keeps its own GitHub key row (`Studio.settings({key:false})`).
+- Open for the core: the clock/day number use `clamp(56px,8vw,96px)` locally, bigger than `--fd` 40; a display-XL size should move into the core if the user keeps it. Next in Organize: «ملاحظات» as a folder tree with dated notes and foldable headings (mockup board «الملاحظات»).
+
 ### 2026-12-10: Organize 3.2.0 (Claude, Organize thread; Organize PR 2, merged)
 - The «اليوم» head is a picture at its own 3:2, fully shown; date, clock, greeting, hijri date and wisdom sit in its sky. Six images from the user in `scene/` (dawn · morning · noon · afternoon · sunset · night, WebP ~125 KB total, in the `sw.js` cache), chosen by the hour; sunrise and sunset follow the date (near Gaza). Fade on change. Greeting «صباح الخير» from 3 to 12. Only one (green) set so far; per-season sets can follow with the same six names.
 - Superseded: the drawn SVG scene (user: the drawings did not fit).
+### 2026-12-10: Grade 4.9.0 (Claude, Grade thread; Grade PR 8, merged)
+- Core `?v=1.16.0`. GitHub key only in Settings (rule 12): the send dialog lost its key field; without a key a toast opens `Studio.ghKey`. «ملاحظات التعديل» removed from ≡ (rule 13). Sample course removed (`addDemo`, `?sample`); old sample data (`ex.demo`) is deleted on load. Top bars (rule 14): Navigator «Grade · + ≡»; Properties has a divider between undo/redo and the review flag.
+
+### 2026-12-10: core 1.16.0, one place for the GitHub key (Claude, Studio-core thread)
+- README rule 14 (user 17:40, from Organize): top-bar icons in groups (navigation · shown · editing · + ≡) with `.s-vsep` between groups, none between + and ≡; `.s-vsep` now also works in a card's `.s-top`. All apps apply it.
+- README rule 13 (user 17:32): no notes / comments box in any app. Core hides `[data-s=notes]` and the notes window; `Studio.notes()` does nothing; leftover device notes are still sent once. Apps: remove their notes button and any notes strings. `organize-inbox/notes.json` stays as the change log (Claude adds entries from the project).
+- README rule 12: `Studio.settings` ends with «مفتاح GitHub» (status مربوط / غير مربوط) → `Studio.ghKey` window (one field, eye + copy, حفظ · إلغاء, back to Settings). Grade (remove it from «إرسال إلى Marks») and Check (remove it from the Navigator) move to `?v=1.16.0` and drop their own key fields. Organize keeps its own row for now (its key lives in `organize-db`; core `gh()` reads it as a fallback); pass `key:false` to `Studio.settings` there, or switch it to `Studio.ghKey` with `onSave` writing `DB.set.gh`.
+
+### 2026-12-10: Marks 2.5.1 (Claude, Marks thread; Marks PR 5, deployed)
+- User rule: no notes/comments box. Removed the «مساق تجريبي» button (and its sample-data code) and «ملاحظات التعديل» from the ≡ menu. Empty state: «أنشئ مساقك الأول.» The column session note stays (grade data).
+
+### 2026-12-10: Grade 4.8.0 (Claude, Grade thread; Grade PR 7, merged)
+- Assistants via `marks-bus`: the owner's key reads `organize-inbox` (marks-index.json, marks-in.json) as before; a key that finds nothing there falls back to `marks-bus` (index.json, in.json) and remembers it (`localStorage grade-bus`). `ex.mkSent.id` keeps the batch id; a batch Marks refused (`done.rejected` closed | locked) shows on the exercise and in a toast.
+
+### 2026-12-10: Marks 2.5.0 + marks-bus (Claude, Marks thread; Marks PR 4, deployed)
+- New private repo `marks-bus` (user choice: Marks repo is public and deploys on push, so it can't carry marks or an assistant key). Format in marks-bus/README.md.
+- Course settings «متاح للمساعدين» (owner only, `bus` on the course). Marks writes `marks-bus/index.json` with open courses only (+ their terms/institutions, `locked`), reads `marks-bus/in.json`; batches for closed/locked courses get `done.rejected`. `organize-inbox/marks-in.json` unchanged for the owner.
+- Core `?v=1.15.0`; GitHub key field has `data-key`. Setup: owner key needs marks-bus too; assistants share one key on marks-bus only.
+
+### 2026-12-10: Grade 4.7.1 (Claude, Grade thread; Grade PR 6, merged)
+- Core `?v=1.15.0`. The GitHub key in «إرسال إلى Marks» is a `.s-field` password input with `data-key` (eye + copy, rule 11). Next for Grade: assistants via `marks-bus` (waits for Marks).
+
+### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
+- `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
+- README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
+
+### 2026-12-10: Check 2.8.0 (Claude, Check thread; Check PR 8, merged)
+- Core 1.16.0. GitHub key only in ≡ → الإعدادات (keyRow/ghKey, rule 12); Navigator shows a hint, send dialog has no key field. No sample and no notes (rule 13); an old sample course is dropped at start. Top bar (rule 14): panel · course … ↑ ↓ | + ≡.
+
+### 2026-12-10: Check 2.7.1 (Claude, Check thread; Check PR 7, merged)
+- An app on the iPad home screen keeps its own storage, so Check had no GitHub key and showed no institutions/terms. With no key (or a failing one: 401/403/404) the Navigator now asks for it above the tree («ربط»). Core 1.15.0: both key fields are password inputs with `data-key` (eye + copy).
+
+### 2026-12-10: Check 2.7.0 (Claude, Check thread; Check PR 5, merged)
+- Press-and-hold menus as Grade: course «الإعدادات · — · حذف», assignment «الإعدادات · نقل · — · حذف». Marks course settings are read-only; a Check-only course has its name. Deleting a Marks course removes only its Check assignments.
+
+### 2026-12-10: Grade 4.7.0 (Claude, Grade thread; Grade PR 5, merged)
+- Press-and-hold menus: course «الإعدادات · — · حذف», exercise «الإعدادات · نقل · — · حذف». Deleting a course removes it with its exercises, students, images and presets from the device after a confirmation that counts them; a Marks course stays in Marks and in the tree.
+
+### 2026-12-10: Check 2.6.0 (Claude, Check thread; Check PR 4, merged)
+- Move an assignment to another course: drag it onto the course in the tree (`onMove`/`canDrop`; every course row has `kids` and `pick`), or press and hold it: «الإعدادات · نقل» (as Grade). Its section is detected again; a manual section is cleared.
+
+### 2026-12-10: Grade 4.6.0 (Claude, Grade thread; Grade PR 4, merged)
+- Move an exercise to another course: drag it onto the course in the tree (every course node is `pick:true` with `kids`, so it takes drops; `canDrop` = exercise onto another course; a Marks-only course gets a local course on drop), or «نقل» in the exercise's press-and-hold menu (`Studio.select` of courses). The section is read again from the new course's roster.
+
+### 2026-12-10: Check 2.5.0 (Claude, Check thread; Check PR 3, merged)
+- Sections are a filter, not a tree level (user decision): tree course › assignment. `b.sec` is set from the students via the roster (one section → it, else '' = all) unless set by hand in the assignment settings (`b.secMan`). Filter: core `.s-seg` «الكل · sections» at the top of Students, only when the assignment covers 2+ sections (same as Grade).
+
+### 2026-12-10: Grade 4.5.0 (Claude, Grade thread; Grade PR 3, merged)
+- Sections are a filter, not a tree level (user decision): tree = institution › term › course › exercises. On import `ex.sec` is read from the Marks roster (`courses[].stu`, sid then normalised name): one section → it, several → '' (all); `ex.secMan` keeps a hand choice from the exercise settings select. A `.s-seg` («الكل» + sections) above the students filters them when they span several sections. Same as Check.
 
 ### 2026-12-10: Marks 2.4.2 (Claude, Marks thread; Marks PR 3, deployed)
 - A deleted institution no longer comes back: a term this device knows keeps its own institution, and courses are corrected and saved with it. Only an unknown term can bring in an institution from a course's copy.

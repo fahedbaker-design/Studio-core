@@ -374,3 +374,15 @@ button.s-cd{cursor:pointer}
   font-weight:600;font-size:var(--fl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;color:var(--ink);text-align:start}
 .s-name>.l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .s-name>svg.i{width:14px;height:14px;color:var(--ink2)}
+/* 1.15.0: eye and copy buttons inside a secret field (Studio.secret); they sit at its end like the unit */
+.s-field:has(>.s-secb){padding-inline-end:2px}
+.s-field>.s-secb+.s-secb{margin-inline-start:-6px}
+.s-field>.s-secb{width:28px;height:28px;color:var(--ink2)}
+.s-field>.s-secb svg.i{width:14px;height:14px}
+/* 1.16.0: «مفتاح GitHub» row at the bottom of the settings window */
+.s-keyrow{margin-top:8px}
+.s-keyrow .s-li>.n{padding-inline-end:8px}
+/* 1.16.0: the notes box is gone from every app (user 2026-12-10); any old notes button is hidden */
+[data-s=notes],#s-nwin{display:none!important}
+/* 1.16.0: vertical divider between groups of a top bar (rule 14), the same in a toolbar card and in a card's top row */
+.s-top>.s-vsep{width:1px;align-self:stretch;margin:8px 4px;background:var(--line2);flex:none}
