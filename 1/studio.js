@@ -27,6 +27,7 @@ const CORE_STR={
   showUI:['إظهار اللوحات','Show panels'],
   add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
   secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
+  rename:['تسمية','Rename'],
   itemSet:['الإعدادات','Settings'],itemSetD:['إعدادات هذا العنصر','Settings of this item'],
   collapse:['طي','Collapse'],expand:['فتح','Expand'],
   close:['إغلاق','Close'],more:['المزيد','More'],
@@ -155,8 +156,9 @@ S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.
   btn.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-shut<500)return;btn.classList.add('on');
     S.pop(btn,typeof items==='function'?items():items,{onClose:()=>{btn.classList.remove('on');shut=Date.now()}})});return btn};
 /* 1.14.0: tree — institution > term > course (user decision 2026-12-10, Grade · Check · Marks).
-   nodes: [{id, t, ic, logo, n, noSet, kids:[…]}]; noSet hides the settings button (a group the app makes, e.g. «بلا فصل»). A row with kids folds on a tap (remembered under opt.key) and has a settings
-   button (opt.onSet); a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
+   nodes: [{id, t, ic, logo, n, noSet, kids:[…]}]; noSet hides the settings button (a group the app makes, e.g. «بلا فصل»). A row with kids folds on a tap (remembered under opt.key); press and hold opens its menu
+   (opt.onRename → «تسمية», plus opt.menu(node) items; user 2026-12-10: renaming is the only setting of an institution or term);
+   opt.onSet (optional, older) adds a settings button on the row; a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
    opt.sel = id of the chosen row. Default icons by level: university · folder · file (opt.icons to change). */
 const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
 S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['university','folder','file'],byId={};
@@ -175,9 +177,27 @@ S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[k
         if(c)T.shut[nd.id]=1;else delete T.shut[nd.id];try{localStorage.setItem(TREEK,JSON.stringify(TREES))}catch(_){}return}
       if(nd.kids)return;
       $$('.s-li.on',el).forEach(x=>x.classList.remove('on'));r.classList.add('on');T.opt.sel=nd.id;if(T.opt.onPick)T.opt.onPick(nd,r)};
+    /* press and hold (or right-click) on a row: its one menu — «تسمية» (opt.onRename) then the app's items (opt.menu(node) → Studio.pop items) */
+    let lp=null,eat=false;
+    const menu=(r,at)=>{const T=el._tree,nd=T.byId[r.dataset.tid];if(!nd||nd.noSet)return false;
+      const it=[];if(T.opt.onRename)it.push({t:S.t('rename'),act:()=>S.treeRename(r,v=>T.opt.onRename(nd,v))});
+      const more=T.opt.menu?T.opt.menu(nd,r)||[]:[];if(it.length&&more.length&&more[0]!=='-')it.push('-');it.push(...more);
+      if(!it.length)return false;S.pop(at,it);return true};
+    el.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-tid]');eat=false;if(!r||e.button>0||e.target.closest('input'))return;
+      lp={r,id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(()=>{const L=lp;lp=null;if(L&&menu(L.r,{x:L.x,y:L.y}))eat=true},500)}});
+    el.addEventListener('pointermove',e=>{if(lp&&lp.id===e.pointerId&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}});
+    const end=()=>{if(lp){clearTimeout(lp.t);lp=null}};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+    el.addEventListener('click',e=>{if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
+    el.addEventListener('contextmenu',e=>{const r=e.target.closest('[data-tid]');if(r&&menu(r,{x:e.clientX,y:e.clientY}))e.preventDefault()});
     el.addEventListener('click',act);
     el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-tid]')){e.preventDefault();act(e)}})}
   return el};
+/* rename a tree row in place: Enter or leaving the field saves, Esc cancels; cb(newName) only when it changed */
+S.treeRename=function(r,cb){const l=r.querySelector(':scope>.l');if(!l)return;const old=l.textContent,inp=document.createElement('input');
+  inp.className='s-tin';inp.value=old;l.replaceWith(inp);inp.focus();inp.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();l.textContent=ok&&v?v:old;inp.replaceWith(l);if(ok&&v&&v!==old)cb(v)};
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)});
+  inp.addEventListener('blur',()=>fin(true));inp.addEventListener('click',e=>e.stopPropagation())};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */

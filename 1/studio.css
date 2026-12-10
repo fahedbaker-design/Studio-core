@@ -354,3 +354,4 @@ button.s-cd{cursor:pointer}
 .s-tree .s-li>.logo{width:var(--ic);height:var(--ic);border-radius:3px;object-fit:contain;flex:none}
 .s-tree .s-kids{display:flex;flex-direction:column;gap:2px}
 .s-tree .s-li.shut+.s-kids{display:none}
+.s-tree .s-li>.s-tin{flex:1;min-width:0;height:26px;border:1px solid var(--acc);border-radius:4px;background:var(--card);padding:0 6px;outline:0;font-size:var(--f)}
