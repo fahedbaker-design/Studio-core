@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.15.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.15.0 | 4.8.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.15.0 | 2.7.1 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Marks 2.5.1 (Claude, Marks thread; Marks PR 5, deployed)
+- User rule: no notes/comments box. Removed the «مساق تجريبي» button (and its sample-data code) and «ملاحظات التعديل» from the ≡ menu. Empty state: «أنشئ مساقك الأول.» The column session note stays (grade data).
 
 ### 2026-12-10: Grade 4.8.0 (Claude, Grade thread; Grade PR 7, merged)
 - Assistants via `marks-bus`: the owner's key reads `organize-inbox` (marks-index.json, marks-in.json) as before; a key that finds nothing there falls back to `marks-bus` (index.json, in.json) and remembers it (`localStorage grade-bus`). `ex.mkSent.id` keeps the batch id; a batch Marks refused (`done.rejected` closed | locked) shows on the exercise and in a toast.
