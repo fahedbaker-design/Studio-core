@@ -29,6 +29,7 @@ User approved ideas 2, 3 and 4 only (not the docked-panel layout, not a ⌘K bar
 - **Optional section** `.s-sec.opt` + `data-s="secopt"` button, `Studio.secOpt()`, event `studio:secopt`.
 - **Tabs in one card**: `.s-top>.s-tabs` + `[data-pane]`, `Studio.tab()`, remembered per card id.
 - **One add button**: `Studio.addMenu(btn, items)`.
+- **Anchor button and bubble (user 2026-12-10 15:10, from Marks):** `Studio.anchorBtn()` + `Studio.beside()`, `.s-abtn`, `.s-bubble`; generalised from Marks' `kpBtnPlace` / `kpNear`. Marks should switch to them.
 - **Tree** institution › term › course: `Studio.tree()`, icons `graduation-cap` and `folder` added (Lucide). README rule 9. Next, in each app's thread: Marks writes institution and term into `organize-inbox/marks-index.json` (today it has only a flat `courses` list) and draws its Navigator with `Studio.tree`; Grade and Check then read that tree (courses not yet linked to Marks go under «بلا فصل»).
 - **Tree, user decision 2026-12-10 14:44:** an institution or a term has no settings except its name. No settings button on the rows: press and hold (or right-click) opens one menu «تسمية · حذف» (`onRename`, `menu`); renaming is in place (`Studio.treeRename`). `onSet` stays optional for older code; Marks should drop it.
 - **Tree drag (user 2026-12-10 14:46):** courses not in a term show as pages at the top level (no «بلا فصل» group needed) and are dragged into a term: `onMove(node,target)` + `canDrop`. Tested with mouse and touch (hold, then move).

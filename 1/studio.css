@@ -365,3 +365,6 @@ button.s-cd{cursor:pointer}
 .s-tree .s-li>.tw::after{content:'';position:absolute;inset:-8px}   /* the chevron of a course with sections is its own 32 px target */
 /* a card with no top row (the tree's Navigator, user 2026-12-10): its first section has no line above it */
 .s-card>.s-sec:first-child:not(.lined){border-top:0}
+/* 1.14.0: a small button beside a chosen element (Studio.anchorBtn) and a bubble placed beside it (Studio.beside) */
+.s-abtn{position:fixed;z-index:39;background:var(--card);box-shadow:var(--sh)}
+.s-bubble{position:fixed;z-index:40;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}

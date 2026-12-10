@@ -221,6 +221,26 @@ S.treeRename=function(r,cb){const l=r.querySelector(':scope>.l');if(!l)return;co
   const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();l.textContent=ok&&v?v:old;inp.replaceWith(l);if(ok&&v&&v!==old)cb(v)};
   inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)});
   inp.addEventListener('blur',()=>fin(true));inp.addEventListener('click',e=>e.stopPropagation())};
+/* 1.14.0: a small button beside an element, outside it, at the end of the reading direction (user 2026-12-10, Marks: a keyboard button
+   beside the chosen cell, like Keynote with the pencil). const b=Studio.anchorBtn({ic:'keyboard', tk:'…', onClick}); b.at(cell, clipEl); b.at(null) hides it.
+   It follows the element on scroll and resize, and hides when the element leaves clipEl (e.g. the table's scroll box). */
+const rtlDoc=()=>document.documentElement.dir==='rtl';
+S.anchorBtn=function(o){o=o||{};const b=document.createElement('button');b.type='button';b.className='s-btn s-abtn';b.hidden=true;b.dataset.ic=o.ic||'ellipsis';if(o.tk)b.dataset.tk=o.tk;
+  document.body.appendChild(b);fillIcons(b.parentElement);S.apply(b.parentElement);let el=null,clip=null;
+  b.addEventListener('pointerdown',e=>e.preventDefault());   /* keep the focus (and the chosen cell) where it is */
+  b.addEventListener('click',e=>{e.stopPropagation();if(o.onClick)o.onClick(el,b)});
+  const place=()=>{if(!el||!el.isConnected){b.hidden=true;return}const r=el.getBoundingClientRect();
+    if(clip){const c=clip.getBoundingClientRect();if(r.bottom<c.top||r.top>c.bottom||r.right<c.left||r.left>c.right){b.hidden=true;return}}
+    b.hidden=false;const bw=b.offsetWidth,bh=b.offsetHeight,x=rtlDoc()?r.left-bw-4:r.right+4;
+    b.style.left=Math.max(4,Math.min(innerWidth-bw-4,x))+'px';b.style.top=(r.top+(r.height-bh)/2)+'px'};
+  addEventListener('scroll',()=>{if(el)place()},true);addEventListener('resize',()=>{if(el)place()});
+  b.at=(e,c)=>{el=e||null;if(c!==undefined)clip=c;place();return b};b.place=place;return b};
+/* 1.14.0: put a floating box (a bubble: .s-bubble, or any position:fixed card) beside an element, to its end side so the rows below stay in
+   view; flips to the other side when there is no room and stays on screen. opt.dy moves it up or down from the element's top (default -40). */
+S.beside=function(box,el,opt){opt=opt||{};if(!box||!el)return;const r=el.getBoundingClientRect(),W=box.offsetWidth,H=box.offsetHeight,g=opt.gap==null?8:opt.gap;
+  let x=rtlDoc()?r.left-W-g:r.right+g,y=r.top+(opt.dy==null?-40:opt.dy);
+  if(x<8||x+W>innerWidth-8)x=rtlDoc()?r.right+g:r.left-W-g;x=Math.max(8,Math.min(innerWidth-W-8,x));y=Math.max(8,Math.min(innerHeight-H-8,y));
+  Object.assign(box.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'})};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */
