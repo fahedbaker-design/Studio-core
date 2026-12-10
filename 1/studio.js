@@ -155,7 +155,7 @@ S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.
   btn.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-shut<500)return;btn.classList.add('on');
     S.pop(btn,typeof items==='function'?items():items,{onClose:()=>{btn.classList.remove('on');shut=Date.now()}})});return btn};
 /* 1.14.0: tree — institution > term > course (user decision 2026-12-10, Grade · Check · Marks).
-   nodes: [{id, t, ic, logo, n, kids:[…]}]. A row with kids folds on a tap (remembered under opt.key) and has a settings
+   nodes: [{id, t, ic, logo, n, noSet, kids:[…]}]; noSet hides the settings button (a group the app makes, e.g. «بلا فصل»). A row with kids folds on a tap (remembered under opt.key) and has a settings
    button (opt.onSet); a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
    opt.sel = id of the chosen row. Default icons by level: university · folder · file (opt.icons to change). */
 const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
@@ -164,7 +164,7 @@ S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[k
     const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||IC[Math.min(lv,IC.length-1)]);
     return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
       '<span class="tw">'+(kids?S.ic('chevron-down'):'')+'</span>'+ic+'<span class="l">'+esc(nd.t)+'</span>'+(nd.n!=null&&nd.n!==''?'<span class="n">'+esc(nd.n)+'</span>':'')+
-      (isP&&opt.onSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
+      (isP&&opt.onSet&&!nd.noSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
       (kids?'<div class="s-kids" role="group">'+nd.kids.map(k=>row(k,lv+1)).join('')+'</div>':'')};
   el.classList.add('s-tree','s-list');el.setAttribute('role','tree');el.innerHTML=(nodes||[]).map(n=>row(n,0)).join('');S.apply(el);
   el._tree={opt,byId,shut,key};
