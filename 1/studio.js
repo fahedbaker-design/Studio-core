@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.15.0';
+S.coreVer='1.16.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -28,6 +28,8 @@ const CORE_STR={
   add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
   secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
   rename:['تسمية','Rename'],
+  ghKey:['مفتاح GitHub','GitHub key'],ghKeyK:['المفتاح','Key'],ghLinked:['مربوط','Linked'],ghNotLinked:['غير مربوط','Not linked'],ghRemoved:['حُذف المفتاح','Key removed'],
+  ghKeyHint:['مفتاح واحد لكل تطبيقات Studio: الملاحظات، وصندوق Claude، وما تتبادله التطبيقات.','One key for every Studio app: notes, the Claude inbox, and what the apps share.'],
   secShow:['إظهار','Show'],secShowD:['يُظهر ما في الحقل','Shows what is in the field'],secHide:['إخفاء','Hide'],secHideD:['يُخفي ما في الحقل بدوائر','Hides what is in the field'],
   secCopy:['نسخ','Copy'],secCopyD:['ينسخ ما في الحقل','Copies what is in the field'],secCopied:['نُسخ','Copied'],
   itemSet:['الإعدادات','Settings'],itemSetD:['إعدادات هذا العنصر','Settings of this item'],
@@ -123,7 +125,7 @@ document.addEventListener('click',e=>{
     seg.dataset.value=sb.dataset.v||'';if(seg.matches('.s-top>.s-tabs'))showPane(seg,sb.dataset.v,true);
     seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
   const s=e.target.closest&&e.target.closest('[data-s]');if(!s)return;
-  const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes()});
+  const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes();else if(a==='ghkey')S.ghKey({back:!!s.closest('.s-sheet')})});
 /* fold / unfold a card with a short height animation; the chevron turns (CSS) */
 S.fold=function(card,min,remember){const h0=card.offsetHeight;card.classList.toggle('min',!!min);const h1=card.offsetHeight;
   $$('[data-s=collapse]',card).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'});fillIcons(card);S.apply(card);
@@ -324,10 +326,19 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   if(o.modal)v.dataset.modal='1';
   /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
-  if(o.about){const b=v.querySelector('.s-sheet>.b');b.insertAdjacentHTML('beforeend',S.about())}
+  if(o.about){const b=v.querySelector('.s-sheet>.b');if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());fillIcons(b);S.apply(b)}
   if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
 /* 1.11.0: the settings window of an app. Same as sheet(); the about block (app, version, file info, core) sits at its bottom. */
 let lastSet=null;
+/* 1.16.0: the GitHub key, the same in every app (user rule 2026-12-10, as in Organize): ≡ → الإعدادات → «مفتاح GitHub» at the bottom of
+   the settings window (added by Studio.settings; key:false to leave it out) → a small window with the one key field (eye + copy, rule 11).
+   Studio.keyRow() = that row; Studio.ghKey({back, hint, onSave}) = that window. The key is kept in studio-gh for every app on the site. */
+S.keyRow=()=>'<div class="s-list s-keyrow"><button class="s-li" data-s="ghkey">'+S.ic('lock-keyhole')+'<span class="l">'+esc(S.t('ghKey'))+'</span><span class="n">'+esc(S.t(S.gh().token?'ghLinked':'ghNotLinked'))+'</span></button></div>';
+S.ghKey=function(o){o=o||{};const g=S.gh();
+  return S.sheet({back:o.back,title:S.t('ghKey'),body:'<div class="s-hint">'+esc(o.hint||S.t('ghKeyHint'))+'</div><label class="s-field"><span class="k">'+esc(S.t('ghKeyK'))+'</span><input id="s-gT" type="password" data-key autocapitalize="off" autocomplete="off" dir="ltr" placeholder="github_pat_…" value="'+esc(g.token||'')+'"></label>',
+    foot:'<span class="sp"></span><button class="s-btn w dark" id="s-gOk">'+esc(S.t('save'))+'</button><button class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>',
+    onOpen:d=>{d.querySelector('#s-gOk').onclick=()=>{const v=d.querySelector('#s-gT').value.trim();S.setGh(v);if(o.onSave)o.onSave(v);S.toast(S.t(v?'nKeyOk':'ghRemoved'));
+      S.closeSheet();if(o.back)S.backToSettings();S.sendNotes&&S.sendNotes(true)}}})};
 S.settings=function(o){o=Object.assign({title:S.t('settings')},o||{});o.about=true;lastSet=o;return S.sheet(o)};
 /* 1.12.0 (user rule 2026-12-10, all apps): sheet({back:true}) — closing it with x, Cancel or a tap outside reopens the last Settings window */
 S.backToSettings=function(){if(lastSet)S.settings(lastSet)};
@@ -449,7 +460,10 @@ async function pullDone(){try{const f=await S.ghFile('notes.json');if(!f.text)re
   notesSet(notesAll().map(n=>m[n.id]?Object.assign(n,{done:m[n.id],sent:1}):n))}catch(e){}}
 /* the notes window floats over the app: no dimming, closes only with ✕, can be dragged and folded, remembers its place */
 const NWK='studio-nwin';
-S.notes=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
+/* 1.16.0 (user 2026-12-10 17:32): no notes box in the apps any more; changes are asked for in the project with Claude.
+   S.notes() does nothing; notes already on a device are still sent once (sendNotes) so none is lost. The old window stays below for reference. */
+S.notes=function(){return null};
+S.notesOld=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
   const own=()=>notesAll().filter(n=>n.app===APP);
   w=document.createElement('div');w.id='s-nwin';w.className='s-nwin';w.setAttribute('role','dialog');w.setAttribute('aria-label',S.t('notes'));
   w.innerHTML='<div class="s-top s-nh"><span class="s-title" data-t="notes"></span><button class="s-btn" data-nmin data-ic="chevron-up" data-tk="collapse"></button><button class="s-btn" data-nx data-ic="x" data-tk="close"></button></div>'+

@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.15.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.16.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.15.0 | 4.8.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.15.0 | 2.7.1 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.1 |
@@ -24,6 +24,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: core 1.16.0, one place for the GitHub key (Claude, Studio-core thread)
+- README rule 14 (user 17:40, from Organize): top-bar icons in groups (navigation · shown · editing · + ≡) with `.s-vsep` between groups, none between + and ≡; `.s-vsep` now also works in a card's `.s-top`. All apps apply it.
+- README rule 13 (user 17:32): no notes / comments box in any app. Core hides `[data-s=notes]` and the notes window; `Studio.notes()` does nothing; leftover device notes are still sent once. Apps: remove their notes button and any notes strings. `organize-inbox/notes.json` stays as the change log (Claude adds entries from the project).
+- README rule 12: `Studio.settings` ends with «مفتاح GitHub» (status مربوط / غير مربوط) → `Studio.ghKey` window (one field, eye + copy, حفظ · إلغاء, back to Settings). Grade (remove it from «إرسال إلى Marks») and Check (remove it from the Navigator) move to `?v=1.16.0` and drop their own key fields. Organize keeps its own row for now (its key lives in `organize-db`; core `gh()` reads it as a fallback); pass `key:false` to `Studio.settings` there, or switch it to `Studio.ghKey` with `onSave` writing `DB.set.gh`.
 
 ### 2026-12-10: Marks 2.5.1 (Claude, Marks thread; Marks PR 5, deployed)
 - User rule: no notes/comments box. Removed the «مساق تجريبي» button (and its sample-data code) and «ملاحظات التعديل» from the ≡ menu. Empty state: «أنشئ مساقك الأول.» The column session note stays (grade data).
