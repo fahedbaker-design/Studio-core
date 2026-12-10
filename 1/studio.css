@@ -379,3 +379,6 @@ button.s-cd{cursor:pointer}
 .s-field>.s-secb+.s-secb{margin-inline-start:-6px}
 .s-field>.s-secb{width:28px;height:28px;color:var(--ink2)}
 .s-field>.s-secb svg.i{width:14px;height:14px}
+/* 1.16.0: «مفتاح GitHub» row at the bottom of the settings window */
+.s-keyrow{margin-top:8px}
+.s-keyrow .s-li>.n{padding-inline-end:8px}
