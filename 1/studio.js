@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.14.1';
+S.coreVer='1.15.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -28,6 +28,8 @@ const CORE_STR={
   add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
   secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
   rename:['تسمية','Rename'],
+  secShow:['إظهار','Show'],secShowD:['يُظهر ما في الحقل','Shows what is in the field'],secHide:['إخفاء','Hide'],secHideD:['يُخفي ما في الحقل بدوائر','Hides what is in the field'],
+  secCopy:['نسخ','Copy'],secCopyD:['ينسخ ما في الحقل','Copies what is in the field'],secCopied:['نُسخ','Copied'],
   itemSet:['الإعدادات','Settings'],itemSetD:['إعدادات هذا العنصر','Settings of this item'],
   collapse:['طي','Collapse'],expand:['فتح','Expand'],
   close:['إغلاق','Close'],more:['المزيد','More'],
@@ -49,6 +51,7 @@ S.tr=(ar,en)=>UI.lang==='en'?en:ar;
 S.tip=k=>{const d=STR[k+'D']||CORE_STR[k+'D'];return S.t(k)+'|'+(d?S.t(k+'D'):'')};
 /* fill [data-t] text, [data-tk] tooltips (name|what it does) and aria-labels */
 S.apply=function(root){root=root||document;
+  if(root.querySelectorAll)$$('.s-field>input[type=password]:not([data-plain])',root).forEach(i=>S.secret(i));
   $$('[data-t]',root).forEach(e=>{e.textContent=S.t(e.dataset.t)});
   $$('[data-tk]',root).forEach(e=>{e.dataset.tip=S.tip(e.dataset.tk);e.setAttribute('aria-label',S.t(e.dataset.tk))});
   $$('[data-ph]',root).forEach(e=>{e.placeholder=S.t(e.dataset.ph)})};
@@ -241,6 +244,20 @@ S.beside=function(box,el,opt){opt=opt||{};if(!box||!el)return;const r=el.getBoun
   let x=rtlDoc()?r.left-W-g:r.right+g,y=r.top+(opt.dy==null?-40:opt.dy);
   if(x<8||x+W>innerWidth-8)x=rtlDoc()?r.right+g:r.left-W-g;x=Math.max(8,Math.min(innerWidth-W-8,x));y=Math.max(8,Math.min(innerHeight-H-8,y));
   Object.assign(box.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'})};
+/* 1.15.0: secret fields (user rule 2026-12-10: only the user sees this device). Every password field gets an eye button
+   (show / hide, to check what was typed); a key or token (a long string; data-key on the input) also gets a copy button. Applied by Studio.apply to every .s-field>input[type=password];
+   data-plain on the input opts out. */
+S.secret=function(inp){if(!inp||inp.dataset.secret)return inp;inp.dataset.secret='1';const f=inp.closest('.s-field')||inp.parentElement;
+  const mk=(ic,tk)=>{const b=document.createElement('button');b.type='button';b.className='s-btn s-secb';b.dataset.ic=ic;b.dataset.tk=tk;
+    b.addEventListener('pointerdown',e=>e.preventDefault());f.appendChild(b);return b};
+  const eye=mk('eye','secShow'),cp=inp.hasAttribute('data-key')?mk('copy','secCopy'):null;
+  const tips=()=>$$('[data-tk]',f).forEach(e=>{e.dataset.tip=S.tip(e.dataset.tk);e.setAttribute('aria-label',S.t(e.dataset.tk))});
+  eye.addEventListener('click',e=>{e.stopPropagation();const show=inp.type==='password';inp.type=show?'text':'password';
+    eye.dataset.ic=show?'eye-off':'eye';eye.dataset.tk=show?'secHide':'secShow';fillIcons(f);tips()});
+  if(cp)cp.addEventListener('click',async e=>{e.stopPropagation();const v=inp.value;if(!v)return;
+    let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(_){try{const t=inp.type;inp.type='text';inp.select();ok=document.execCommand('copy');inp.type=t;inp.setSelectionRange(0,0)}catch(__){}}
+    if(ok){cp.dataset.ic='check';fillIcons(f);S.toast(S.t('secCopied'));setTimeout(()=>{cp.dataset.ic='copy';fillIcons(f)},1500)}});
+  fillIcons(f);tips();return inp};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */
@@ -400,11 +417,12 @@ S.gh=function(){let g={};try{g=JSON.parse(localStorage.getItem(GHK)||'{}')}catch
 S.setGh=function(token){const g=S.gh();g.token=String(token||'').trim();try{localStorage.setItem(GHK,JSON.stringify(g))}catch(e){}};
 const b64=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
-S.ghFile=async function(path){const g=S.gh();if(!g.token)throw new Error('nokey');
-  const r=await fetch(GH+'/repos/'+g.owner+'/'+g.repo+'/contents/'+path,{headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
+/* 1.15.0: optional repo (same owner, same key), e.g. 'marks-bus'; default gh().repo (organize-inbox) */
+S.ghFile=async function(path,repo){const g=S.gh();if(!g.token)throw new Error('nokey');
+  const r=await fetch(GH+'/repos/'+g.owner+'/'+(repo||g.repo)+'/contents/'+path,{headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
   if(r.status===404)return{sha:null,text:null};if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();return{sha:j.sha,text:unb64(j.content)}};
-S.ghPut=async function(path,text,sha,msg){const g=S.gh();if(!g.token)throw new Error('nokey');
-  const r=await fetch(GH+'/repos/'+g.owner+'/'+g.repo+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+S.ghPut=async function(path,text,sha,msg,repo){const g=S.gh();if(!g.token)throw new Error('nokey');
+  const r=await fetch(GH+'/repos/'+g.owner+'/'+(repo||g.repo)+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
     body:JSON.stringify({message:msg||('Studio '+path),content:b64(text),sha:sha||undefined})});if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()};
 
 /* ---------- notes for changes: kept on the device, and sent to notes.json in the inbox repo so Claude reads them ---------- */
@@ -454,7 +472,7 @@ S.notes=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
   addEventListener('resize',()=>{if(w.isConnected)place(parseFloat(w.style.left)||0,parseFloat(w.style.top)||0)});
   const list=w.querySelector('#s-notes');let editing=null;
   const draw=()=>{const L=own().slice().reverse(),g=S.gh();
-    w.querySelector('#s-nKeyBox').innerHTML=g.token?'':'<div class="s-nkey"><div class="s-hint" data-t="nNeedKey"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></div>';
+    w.querySelector('#s-nKeyBox').innerHTML=g.token?'':'<div class="s-nkey"><div class="s-hint" data-t="nNeedKey"></div><div class="s-row"><label class="s-field"><input id="s-nTok" type="password" data-key autocomplete="off" placeholder="github_pat_…"></label><button class="s-btn w" id="s-nSave" data-t="save"></button></div></div>';
     list.innerHTML=L.length?L.map(n=>{const st=n.done?'<span class="s-badge ok">'+esc(S.t('nDone')+' '+n.done)+'</span>':'<span class="s-badge'+(n.sent&&!n.ed?' ok':'')+'">'+esc(n.sent&&!n.ed?S.t('nSent'):S.t('nWait'))+'</span>';
       if(editing===n.id)return '<div class="s-note ed" data-id="'+esc(n.id)+'"><textarea class="s-text" dir="auto">'+esc(n.t)+'</textarea><div class="s-row" style="justify-content:flex-end"><button class="s-btn w" data-ncan data-t="nCancel"></button><button class="s-btn w dark" data-nsave data-t="nSave"></button></div></div>';
       return '<div class="s-note'+(n.done?' done':'')+'" data-id="'+esc(n.id)+'"><span class="t" dir="auto">'+esc(n.t)+'</span><span class="m">'+esc(n.d)+'<br>'+st+'</span>'+(n.done?'':'<span class="a"><button class="s-btn" data-ned data-ic="pencil" data-tk="nEdit"></button><button class="s-btn" data-nd data-ic="trash-2" data-tk="nDel"></button></span>')+'</div>'}).join(''):'<div class="s-hint">'+esc(S.t('nNone'))+'</div>';

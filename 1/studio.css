@@ -374,3 +374,8 @@ button.s-cd{cursor:pointer}
   font-weight:600;font-size:var(--fl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;color:var(--ink);text-align:start}
 .s-name>.l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .s-name>svg.i{width:14px;height:14px;color:var(--ink2)}
+/* 1.15.0: eye and copy buttons inside a secret field (Studio.secret); they sit at its end like the unit */
+.s-field:has(>.s-secb){padding-inline-end:2px}
+.s-field>.s-secb+.s-secb{margin-inline-start:-6px}
+.s-field>.s-secb{width:28px;height:28px;color:var(--ink2)}
+.s-field>.s-secb svg.i{width:14px;height:14px}
