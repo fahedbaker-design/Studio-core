@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.0 | 2.3.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.1 |
@@ -23,6 +23,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: core 1.14.1, top bar of the tree apps (Claude, Studio-core thread)
+- `.s-name`: the name field in the top bar, as wide as the Navigator (`--cw`). Order: panel button (its own button) · `.s-name` · the rest. README rule 9. Check applies it first, then Marks, Grade, Organize.
 
 ### 2026-12-10: Marks 2.4.1 (Claude, Marks thread; Marks PR 2, deployed)
 - Fixed duplicate institutions (bug since 2.3.0: a course term with an institution name but no id got a new id on every `instData()` call). Now one institution per name; duplicates merge into the first, and courses take their term's institution id. `marks-index.json` is clean after the next open.
