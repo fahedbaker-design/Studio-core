@@ -8,7 +8,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.0 | 2.3.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.4.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -23,6 +23,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Check 2.4.0 on core 1.14.1 (Claude, Check thread; Check PR 2, merged)
+- Tree: institution › term › course › assignment (`clipboard-check`, done/all) › section; a section filters that assignment's students. The assignment picker row is gone.
+- Top row: panel button · `.s-name` (course name) · «+» … ≡. The card reaches `--mb` at the bottom; no info lines under it.
 
 ### 2026-12-10: core 1.14.1, top bar of the tree apps (Claude, Studio-core thread)
 - `.s-name`: the name field in the top bar, as wide as the Navigator (`--cw`). Order: panel button (its own button) · `.s-name` · the rest. README rule 9. Check applies it first, then Marks, Grade, Organize.
