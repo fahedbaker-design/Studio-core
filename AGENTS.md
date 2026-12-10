@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.17.0 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.16.0 | 4.9.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.10.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.16.0 | 2.8.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Grade 4.10.0 on core 1.17.0 (Claude, Grade thread; Grade PR 9)
+- `?v=1.17.0`. Settings «الرسم بالإصبع» is `Studio.setRow` + ⓘ + `Studio.sw`; the «next student» and export «grades below image» checkboxes are switches; ⓘ is `Studio.inf` (local `.inf` / `.bub` / handler removed).
 
 ### 2026-12-10: core 1.17.0, settings windows (Claude, Studio-core thread)
 - README rule 16 from the user's marked-up Marks screenshots: `Studio.sw` switch (replaces «متوقف | مفعّل» and the «+ / −» of optional sections), `Studio.inf` ⓘ bubble (apps drop their own `.inf` / `INF`), `Studio.setRow` settings row (label + ⓘ + value at the start, buttons at the end), key row with its button at the end, one line under a window's header and full-width section lines. Apps: move to `?v=1.17.0`, replace two-choice on/off segments with `Studio.sw`, use `Studio.inf` / `Studio.setRow`, and drop the account e-mail from `Studio.info` where «الحساب» shows it (Marks).
