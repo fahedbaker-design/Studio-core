@@ -160,9 +160,9 @@ S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.
    (opt.onRename → «تسمية», plus opt.menu(node) items; user 2026-12-10: renaming is the only setting of an institution or term);
    opt.onSet (optional, older) adds a settings button on the row; a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
    opt.sel = id of the chosen row. A node with pick:true and kids (a course with sections) is chosen on a tap of its row
-   and folds on a tap of its chevron. Icons: university · folder · file (course) · users-round (section, a child of a course); opt.icons to change. */
+   and folds on a tap of its chevron. Icons: landmark · folder · file (course) · users-round (section, a child of a course); opt.icons to change. */
 const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
-S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['university','folder','file','users-round'],byId={};
+S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['landmark','folder','file','users-round'],byId={};
   const row=(nd,lv,up)=>{byId[nd.id]=nd;Object.defineProperty(nd,'_up',{value:up||null,configurable:true,enumerable:false});const kids=nd.kids&&nd.kids.length,isP=!!nd.kids,closed=isP&&!!shut[nd.id];
     const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||(nd.pick?IC[2]:isP?IC[Math.min(lv,1)]:up&&up.pick?IC[3]:IC[2]));
     return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
