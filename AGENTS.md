@@ -8,7 +8,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.13.0 | 4.2.1 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.13.0 | 2.2.3 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.0 | 2.3.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.13.0 | 3.0.2 |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -23,6 +23,12 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Check 2.3.0 on core 1.14.0 (Claude, Check thread; Check PR 1, merged)
+- One card: the Navigator is its start column (`#navPane`), shown/hidden by the panel button (course name) at the start of the top row; «+» (`Studio.addMenu`: تكليف · تسليمات) after it; ≡ ends the row; no full-screen button.
+- Courses are the `Studio.tree` institution › term › course from `marks-index.json` (cached in `localStorage['check-marks-index']`). An assignment belongs to a Marks course by `b.cid`, else its Marks column link, else the same code/name; the rest stand at the top level. Institutions/terms are read-only in Check (no menu, no drag).
+- Sections under a course filter the students by the roster `courses[].stu` (sid, then normalised name); no roster, no section rows.
+- Import dialog and assignment settings pick the course from the same list.
 
 ### 2026-12-10: Marks 2.4.0 on core 1.14.0 (Claude, Marks thread; Marks PR 1, deployed)
 - **Navigator = `Studio.tree`**: institution › term › course › section. No header row and no close button (the panel button toggles it). Press and hold a row: «تسمية · حذف». Drag a course into a term, a term into an institution, either out to the top. Courses with no term stand at the top as pages.
