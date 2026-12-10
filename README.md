@@ -19,6 +19,7 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 10. **Toolbars and tool bubbles use icons, not words (user 2026-12-10, from Grade).** Every toolbar button and every choice in a tool's bubble (`Studio.toolPop`) is an icon with the core tooltip (`data-tk`: name | what it does, on hover or long press). A tool that can be on or off turns off with a second press on its own button: no «بلا …» / «none» / «off» choice inside its bubble. Words stay for menus (`Studio.pop`), dialogs and lists.
 11. **Secrets can be seen and copied (1.15.0, user rule 2026-12-10).** Only the user uses these devices, so every password field has an eye button (show / hide) at its end, to check what was typed. A key or token (a long string such as the GitHub key; `data-key` on the input) also has a copy button. Passwords get no copy button (user 2026-12-10 17:09). The core adds them to every `.s-field>input[type=password]` (`Studio.secret(input)` by hand; `data-plain` opts out).
 12. **One place for the GitHub key (1.16.0, user rule 2026-12-10, as in Organize).** ≡ → الإعدادات → «مفتاح GitHub» at the bottom of the settings window (with «مربوط / غير مربوط») → a small window with the one key field (eye + copy) and «حفظ · إلغاء»; closing it returns to Settings. `Studio.settings` adds the row by itself; no app puts the key anywhere else (not in the Navigator, not in a send dialog). One key for every app.
+13. **No notes box in the apps (1.16.0, user 2026-12-10).** Changes are asked for in the project with Claude, so no app has a «ملاحظات التعديل» / comments box or button. The core hides `data-s="notes"` and `Studio.notes()` does nothing; notes still on a device are sent once to `notes.json`, which stays as the change log. App content such as Organize's day notes is not affected.
 
 ## Use in an app
 
@@ -60,9 +61,10 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 
 `.s-top` (card header row; stays visible when the card is folded), `.s-sec` + `.s-st` (section and its title row with small actions), `.s-grid` (`.c2`, `.c3` spans), `.s-btn` (quiet by default; `.f` filled, `.on` chosen, `.dark`, `.bad`, `.w` with a word), `.s-field` (`.k` label, `input`, `.u` unit), `.s-sel` (opens `Studio.select`), `.s-seg` (choice; fires `change` with `detail.value`; `.act` = group of actions), `.s-slider`, `.s-list` + `.s-li`, `.s-val`, `.s-hint`, `.s-vsep` (toolbar divider).
 
-Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|notes|hideui|collapse"` (built-in actions).
+Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|hideui|collapse|ghkey"` (built-in actions; `notes` is retired in 1.16.0).
 
 ## API
+- **1.16.0:** `Studio.notes()` is retired (does nothing; rule 13). `notes.json` stays as the change log; Claude writes it from the project.
 - **1.16.0:** `Studio.settings({...})` ends with the «مفتاح GitHub» row (`key:false` leaves it out); `Studio.keyRow()` gives the row; `Studio.ghKey({back, hint, onSave})` opens the key window; `data-s="ghkey"` on any button opens it. The key is saved with `Studio.setGh` (`studio-gh`).
 - **1.15.0:** `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)` take an optional repo of the same owner (e.g. `marks-bus`, private, for assistant marks); default `organize-inbox`.
 - **1.15.0:** `Studio.secret(input)` — eye (show / hide) in every password field, plus copy when the input has `data-key` (rule 11); `Studio.apply` adds them to every `.s-field>input[type=password]`.
@@ -78,7 +80,7 @@ Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it doe
 
 `Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `about()` · `settings({body,foot,onOpen})` · `toolPop(at,groups,onPick)` · `toolDot(btn,colour)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path,repo)` · `ghPut(path,text,sha,msg,repo)` · `registerSW(url)`
 
-Built in (from Grade 3.4.3–3.4.4 and Marks 1.4): first-tap buttons for finger and Pencil, still page, safe area, tooltips on hover or long press, update bar on return to the app, notes window.
+Built in (from Grade 3.4.3–3.4.4 and Marks 1.4): first-tap buttons for finger and Pencil, still page, safe area, tooltips on hover or long press, update bar on return to the app (the notes window was retired in 1.16.0).
 
 ## Shared storage (same site)
 

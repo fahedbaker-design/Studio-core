@@ -26,6 +26,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 ## Handoff log (newest first)
 
 ### 2026-12-10: core 1.16.0, one place for the GitHub key (Claude, Studio-core thread)
+- README rule 13 (user 17:32): no notes / comments box in any app. Core hides `[data-s=notes]` and the notes window; `Studio.notes()` does nothing; leftover device notes are still sent once. Apps: remove their notes button and any notes strings. `organize-inbox/notes.json` stays as the change log (Claude adds entries from the project).
 - README rule 12: `Studio.settings` ends with «مفتاح GitHub» (status مربوط / غير مربوط) → `Studio.ghKey` window (one field, eye + copy, حفظ · إلغاء, back to Settings). Grade (remove it from «إرسال إلى Marks») and Check (remove it from the Navigator) move to `?v=1.16.0` and drop their own key fields. Organize keeps its own row for now (its key lives in `organize-db`; core `gh()` reads it as a fallback); pass `key:false` to `Studio.settings` there, or switch it to `Studio.ghKey` with `onSave` writing `DB.set.gh`.
 
 ### 2026-12-10: Grade 4.8.0 (Claude, Grade thread; Grade PR 7, merged)

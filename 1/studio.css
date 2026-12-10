@@ -382,3 +382,5 @@ button.s-cd{cursor:pointer}
 /* 1.16.0: «مفتاح GitHub» row at the bottom of the settings window */
 .s-keyrow{margin-top:8px}
 .s-keyrow .s-li>.n{padding-inline-end:8px}
+/* 1.16.0: the notes box is gone from every app (user 2026-12-10); any old notes button is hidden */
+[data-s=notes],#s-nwin{display:none!important}

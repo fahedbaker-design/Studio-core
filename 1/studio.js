@@ -460,7 +460,10 @@ async function pullDone(){try{const f=await S.ghFile('notes.json');if(!f.text)re
   notesSet(notesAll().map(n=>m[n.id]?Object.assign(n,{done:m[n.id],sent:1}):n))}catch(e){}}
 /* the notes window floats over the app: no dimming, closes only with ✕, can be dragged and folded, remembers its place */
 const NWK='studio-nwin';
-S.notes=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
+/* 1.16.0 (user 2026-12-10 17:32): no notes box in the apps any more; changes are asked for in the project with Claude.
+   S.notes() does nothing; notes already on a device are still sent once (sendNotes) so none is lost. The old window stays below for reference. */
+S.notes=function(){return null};
+S.notesOld=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return w}
   const own=()=>notesAll().filter(n=>n.app===APP);
   w=document.createElement('div');w.id='s-nwin';w.className='s-nwin';w.setAttribute('role','dialog');w.setAttribute('aria-label',S.t('notes'));
   w.innerHTML='<div class="s-top s-nh"><span class="s-title" data-t="notes"></span><button class="s-btn" data-nmin data-ic="chevron-up" data-tk="collapse"></button><button class="s-btn" data-nx data-ic="x" data-tk="close"></button></div>'+
