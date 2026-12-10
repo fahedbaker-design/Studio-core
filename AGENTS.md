@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.16.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.16.0 | 4.9.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.16.0 | 2.8.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.1 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -24,6 +24,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Marks 2.6.0 on core 1.16.0 (Claude, Marks thread; Marks PR 6, deployed)
+- Rule 14: top bar view · show (search, columns) | edit (undo, redo, lock) | + ≡ with two `.s-vsep`.
+- Rule 12: the inline key field left Settings; the core «مفتاح GitHub» row opens `Studio.ghKey({back, hint, onSave})` with Marks' hint (Marks catches the row's click to pass them; core's `data-s=ghkey` takes no hint/onSave, a core option for that would be cleaner). After saving, Marks re-checks marks-bus and Organize.
 
 ### 2026-12-10: Grade 4.9.0 (Claude, Grade thread; Grade PR 8, merged)
 - Core `?v=1.16.0`. GitHub key only in Settings (rule 12): the send dialog lost its key field; without a key a toast opens `Studio.ghKey`. «ملاحظات التعديل» removed from ≡ (rule 13). Sample course removed (`addDemo`, `?sample`); old sample data (`ex.demo`) is deleted on load. Top bars (rule 14): Navigator «Grade · + ≡»; Properties has a divider between undo/redo and the review flag.
