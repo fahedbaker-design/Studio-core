@@ -11,6 +11,7 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
 
 3. **Settings is one place you come back to (1.12.0).** A window opened from Settings returns to Settings when it is closed (`x`, Cancel or a tap outside): open it with `Studio.sheet({..., back:true})`. No button that repeats another one (e.g. no «update now» inside a window when the top row already has sync).
 4. **One press-and-hold menu for every item of a kind.** The same actions in the same order on every item (Organize 3.0: «نسخ · إلغاء · حذف» on every block).
+5. **One shape per UI element, from the core (1.13.0, user rule 2026-12-10).** A checkbox, a colour circle, a button, a field or a window looks and measures the same in every place and every app. Before putting an element in a new place, take it from the core; if the core lacks it, add it to the core, never a local copy in the app. One circle diameter for every colour mark (`--cd` 18 px); the small notice dot on a button corner is the only smaller circle.
 
 ## Use in an app
 
@@ -55,6 +56,7 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|notes|hideui|collapse"` (built-in actions).
 
 ## API
+- **1.13.0:** `Studio.chk(on)` / `Studio.setChk(el,on)` — the one checkbox (`.s-chk`, filled when on). `Studio.cdot(colour)` — the one colour circle (`.s-cd`, `--cd` 18 px; `.s-sel>.sw`, `.s-pop .sw` and the colour picker use the same size). `Studio.sheet({..., modal:true})` — the window closes only with `x`, Cancel or Save, never with a tap outside or Esc.
 - **1.12.0:** `Studio.sheet({..., back:true})` — closing the window (`x`, Cancel, tap outside) reopens the last `Studio.settings()` window; `Studio.backToSettings()` does it by hand. Organize 3.0.0 uses it for its Settings sub-windows.
 
 `Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `about()` · `settings({body,foot,onOpen})` · `toolPop(at,groups,onPick)` · `toolDot(btn,colour)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path)` · `ghPut(path,text,sha)` · `registerSW(url)`

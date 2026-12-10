@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.12.0';
+S.coreVer='1.13.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -191,7 +191,9 @@ S.closeSheet=function(){if(veil){veil.remove();veil=null}};
 S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.className='s-veil';
   v.innerHTML='<div class="s-sheet" role="dialog" aria-modal="true"><div class="s-top"><span class="s-title">'+esc(o.title||'')+'</span><button class="s-btn" data-x data-tk="close">'+S.ic('x')+'</button></div><div class="b">'+(o.body||'')+'</div>'+(o.foot?'<div class="f">'+o.foot+'</div>':'')+'</div>';
   document.body.appendChild(v);veil=v;S.apply(v);fillIcons(v);
-  v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
+  if(o.modal)v.dataset.modal='1';
+  /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
+  v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
   if(o.about){const b=v.querySelector('.s-sheet>.b');b.insertAdjacentHTML('beforeend',S.about())}
   if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
 /* 1.11.0: the settings window of an app. Same as sheet(); the about block (app, version, file info, core) sits at its bottom. */
@@ -199,6 +201,12 @@ let lastSet=null;
 S.settings=function(o){o=Object.assign({title:S.t('settings')},o||{});o.about=true;lastSet=o;return S.sheet(o)};
 /* 1.12.0 (user rule 2026-12-10, all apps): sheet({back:true}) — closing it with x, Cancel or a tap outside reopens the last Settings window */
 S.backToSettings=function(){if(lastSet)S.settings(lastSet)};
+/* 1.13.0 (user rule 2026-12-10, all apps): one checkbox and one colour dot for every app.
+   S.chk(on) → '<span class="s-chk on">✓</span>' (wrap it in a button or label; toggle with S.setChk(el,on)).
+   S.cdot(color) → '<span class="s-cd" style="--c:…"></span>' (18 px circle, the same as the colour picker). */
+S.chk=function(on){return '<span class="s-chk'+(on?' on':'')+'">'+S.ic('check')+'</span>'};
+S.setChk=function(el,on){const c=el.classList.contains('s-chk')?el:el.querySelector('.s-chk');if(c)c.classList.toggle('on',!!on)};
+S.cdot=function(c){return '<span class="s-cd" style="--c:'+esc(c||'var(--ink3)')+'"></span>'};
 
 /* ---------- toast ---------- */
 let toastT=0;
@@ -254,7 +262,7 @@ let stageSel='.s-stage';
 
 /* ---------- keys ---------- */
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(popEl){S.closePop();e.preventDefault();return}if(veil){S.closeSheet();e.preventDefault();return}}
+  if(e.key==='Escape'){if(popEl){S.closePop();e.preventDefault();return}if(veil){if(!veil.dataset.modal)S.closeSheet();e.preventDefault();return}}
   if((e.metaKey||e.ctrlKey)&&e.key==='\\'){S.toggleUI();e.preventDefault()}});
 
 /* ---------- updates (Grade 3.4.4): a fresh launch gets the newest files; on return to the app, check once ---------- */

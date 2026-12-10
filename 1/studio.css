@@ -169,7 +169,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sel::after{content:'';position:absolute;inset:-4px 0}
 .s-sel>.k{font-size:var(--fs);color:var(--ink3);flex:none}
 .s-sel>.v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-sel>.sw{width:14px;height:14px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
+.s-sel>.sw{width:var(--cd);height:var(--cd);border-radius:50%;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
 .s-sel>svg.i{width:14px;height:14px;color:var(--ink2)}
 
 /* ---- segmented control / button group: related buttons share one background ---- */
@@ -221,7 +221,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-pop>button>.kbd{color:#a1a1a6;font-size:var(--fs);direction:ltr}
 .s-pop>hr{border:0;height:1px;background:rgba(255,255,255,.1);margin:3px 6px}
 .s-pop.h>hr{width:1px;height:auto;margin:6px 3px}
-.s-pop .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.s-pop .sw{width:var(--cd);height:var(--cd);border-radius:50%;flex:none}
 
 /* ---- dialog ---- */
 .s-veil{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.28);display:grid;place-items:center;padding:calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px)}
@@ -280,7 +280,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-pop.opt>.r>button::after{content:'';position:absolute;inset:-4px}
 .s-pop.opt>.r>button:hover{background:var(--menuh)}
 .s-pop.opt>.r>button.on{background:var(--menuh);box-shadow:inset 0 0 0 1.5px var(--menuink)}
-.s-pop.opt .cw{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
+.s-pop.opt .cw{width:var(--cd);height:var(--cd);border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
 .s-pop.opt .lw{width:18px;border-radius:4px;background:currentColor}
 .s-pop.opt>hr{margin:0 2px}
 /* the tool button shows its current colour as a dot (no extra button on the toolbar) */
@@ -323,3 +323,11 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* custom colour input opened by Studio.pickColor: invisible, sits at the button so the iPad picker opens next to it */
 .s-colin{position:fixed;width:1px;height:1px;opacity:0;border:0;padding:0;z-index:-1}
+
+/* 1.13.0 — one checkbox, one colour dot (user rule 2026-12-10: every UI element has one shape and size, from the core) */
+:root{--cd:18px}
+.s-chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink3);flex:none;display:inline-grid;place-items:center;background:transparent;color:transparent;box-sizing:border-box}
+.s-chk svg.i{width:12px;height:12px;stroke-width:3}
+.s-chk.on{background:var(--on);border-color:var(--on);color:var(--onink)}
+.s-cd{width:var(--cd);height:var(--cd);border-radius:50%;flex:none;display:inline-block;background:var(--c);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25);border:0;padding:0}
+button.s-cd{cursor:pointer}
