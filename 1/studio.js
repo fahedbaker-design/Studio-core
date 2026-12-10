@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.13.0';
+S.coreVer='1.14.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -25,6 +25,10 @@ const CORE_STR={
   notes:['ملاحظات التعديل','Notes for changes'],notesD:['اكتب ما تريد تغييره، فيصل إلى Claude عبر GitHub','Write what you want changed; it reaches Claude through GitHub'],
   hideUI:['إخفاء اللوحات','Hide panels'],hideUID:['مساحة العمل كاملة · ⌘\\','Full workspace · ⌘\\'],
   showUI:['إظهار اللوحات','Show panels'],
+  add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
+  secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
+  rename:['تسمية','Rename'],
+  itemSet:['الإعدادات','Settings'],itemSetD:['إعدادات هذا العنصر','Settings of this item'],
   collapse:['طي','Collapse'],expand:['فتح','Expand'],
   close:['إغلاق','Close'],more:['المزيد','More'],
   nWhat:['ما الذي تريد تغييره؟','What do you want changed?'],nAdd:['إرسال إلى Claude','Send to Claude'],nNone:['لا ملاحظات بعد.','No notes yet.'],
@@ -109,9 +113,12 @@ document.addEventListener('click',e=>{
   if(c){const card=c.closest('.s-card');S.fold(card,!card.classList.contains('min'),true);return}
   const sf=e.target.closest&&e.target.closest('[data-s=secfold]');
   if(sf){const sec=sf.closest('.s-sec');S.foldSec(sec,!sec.classList.contains('min'));return}
+  const so=e.target.closest&&e.target.closest('[data-s=secopt]');
+  if(so){const sec=so.closest('.s-sec');S.secOpt(sec,sec.classList.contains('opt'),true);return}
   const sb=e.target.closest&&e.target.closest('.s-seg>button,.s-tabs>button');
   if(sb&&!sb.disabled){const seg=sb.parentElement;if(sb.classList.contains('on')&&!seg.dataset.toggle)return;$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b===sb));
-    seg.dataset.value=sb.dataset.v||'';seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
+    seg.dataset.value=sb.dataset.v||'';if(seg.matches('.s-top>.s-tabs'))showPane(seg,sb.dataset.v,true);
+    seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
   const s=e.target.closest&&e.target.closest('[data-s]');if(!s)return;
   const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes()});
 /* fold / unfold a card with a short height animation; the chevron turns (CSS) */
@@ -128,6 +135,112 @@ S.foldSec=function(sec,min){const card=sec.closest('.s-card,.s-wcard')||sec.pare
   S.morph(card,()=>{sec.classList.toggle('min',min);$$('[data-s=secfold]',sec).forEach(b=>{b.dataset.tk=min?'expand':'collapse'});S.apply(sec)},{fade:false});
   if(!min&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
   const k=sec.dataset.sec;if(k){SECS[k]=min?1:0;try{localStorage.setItem(SECK,JSON.stringify(SECS))}catch(_){}}};
+/* 1.14.0: optional section. on=true opens it (the app fills in a value), false closes it to its title row.
+   A press on «+» / «−» fires 'studio:secopt' on the section with detail {on}; the app adds or removes the value there.
+   The state follows the data (the app sets it when it draws), so it is not remembered. */
+S.secOpt=function(sec,on,fire){const card=sec.closest('.s-card,.s-wcard,.s-sheet')||sec.parentElement;
+  S.morph(card,()=>{sec.classList.toggle('opt',!on);$$('[data-s=secopt]',sec).forEach(b=>{b.dataset.ic=on?'minus':'plus';b.dataset.tk=on?'secDel':'secAdd'});fillIcons(sec);S.apply(sec)},{fade:false});
+  if(on&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
+  if(fire)sec.dispatchEvent(new CustomEvent('studio:secopt',{bubbles:true,detail:{on:!!on}}))};
+/* 1.14.0: tabs inside one card: the chosen tab shows its [data-pane]; remembered per card id */
+const showPane=(tabs,v,remember)=>{const card=tabs.closest('.s-card,.s-wcard');if(!card)return;
+  $$('[data-pane]',card).forEach(p=>{p.hidden=p.dataset.pane!==String(v)});
+  if(remember&&card.id)try{localStorage.setItem('studio-tab-'+card.id,v)}catch(_){}};
+S.tab=function(card,v){const tabs=$('.s-top>.s-tabs',card);if(!tabs)return;
+  if(v==null){let m=null;try{m=card.id&&localStorage.getItem('studio-tab-'+card.id)}catch(_){}
+    const b=(m&&$$(':scope>button',tabs).find(x=>x.dataset.v===m))||$(':scope>button.on',tabs)||$(':scope>button',tabs);v=b?b.dataset.v:''}
+  S.seg(tabs,v);showPane(tabs,v,true);return v};
+/* 1.14.0: one «إضافة» button per app: everything that can be added, in one menu. items: as Studio.pop, or a function returning them */
+S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.tk=btn.dataset.tk||'add';fillIcons(btn.parentElement);S.apply(btn.parentElement);
+  let shut=0;   /* a tap on the open button closes the menu (pointerdown) and must not open it again (click) */
+  btn.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-shut<500)return;btn.classList.add('on');
+    S.pop(btn,typeof items==='function'?items():items,{onClose:()=>{btn.classList.remove('on');shut=Date.now()}})});return btn};
+/* 1.14.0: tree — institution > term > course (user decision 2026-12-10, Grade · Check · Marks).
+   nodes: [{id, t, ic, logo, n, noSet, kids:[…]}]; noSet hides the settings button (a group the app makes, e.g. «بلا فصل»). A row with kids folds on a tap (remembered under opt.key); press and hold opens its menu
+   (opt.onRename → «تسمية», plus opt.menu(node) items; user 2026-12-10: renaming is the only setting of an institution or term);
+   opt.onSet (optional, older) adds a settings button on the row; a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
+   opt.sel = id of the chosen row. A node with pick:true and kids (a course with sections) is chosen on a tap of its row
+   and folds on a tap of its chevron. Icons: graduation-cap · folder · file (course) · users-round (section, a child of a course); opt.icons to change. */
+const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
+S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['graduation-cap','folder','file','users-round'],byId={};
+  const row=(nd,lv,up)=>{byId[nd.id]=nd;Object.defineProperty(nd,'_up',{value:up||null,configurable:true,enumerable:false});const kids=nd.kids&&nd.kids.length,isP=!!nd.kids,closed=isP&&!!shut[nd.id];
+    const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||(nd.pick?IC[2]:isP?IC[Math.min(lv,1)]:up&&up.pick?IC[3]:IC[2]));
+    return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
+      '<span class="tw">'+(kids?S.ic('chevron-down'):'')+'</span>'+ic+'<span class="l">'+esc(nd.t)+'</span>'+(nd.n!=null&&nd.n!==''?'<span class="n">'+esc(nd.n)+'</span>':'')+
+      (isP&&opt.onSet&&!nd.noSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
+      (kids?'<div class="s-kids" role="group">'+nd.kids.map(k=>row(k,lv+1,nd)).join('')+'</div>':'')};
+  el.classList.add('s-tree','s-list');el.setAttribute('role','tree');el.innerHTML=(nodes||[]).map(n=>row(n,0)).join('');S.apply(el);
+  el._tree={opt,byId,shut,key};
+  if(!el._treeOn){el._treeOn=1;
+    const act=e=>{const T=el._tree,r=e.target.closest('[data-tid]');if(!r||!el.contains(r))return;const nd=T.byId[r.dataset.tid];if(!nd)return;
+      if(e.target.closest('[data-tset]')){e.stopPropagation();if(T.opt.onSet)T.opt.onSet(nd,r);return}
+      if(nd.kids&&nd.kids.length&&(!nd.pick||e.target.closest('.tw'))){const c=!r.classList.contains('shut');S.morph(el.closest('.s-card,.s-wcard')||el,()=>{r.classList.toggle('shut',c);r.setAttribute('aria-expanded',!c)},{fade:false});
+        if(c)T.shut[nd.id]=1;else delete T.shut[nd.id];try{localStorage.setItem(TREEK,JSON.stringify(TREES))}catch(_){}return}
+      if(nd.kids&&!nd.pick)return;
+      $$('.s-li.on',el).forEach(x=>x.classList.remove('on'));r.classList.add('on');T.opt.sel=nd.id;if(T.opt.onPick)T.opt.onPick(nd,r)};
+    /* press and hold (or right-click) on a row: its one menu — «تسمية» (opt.onRename) then the app's items (opt.menu(node) → Studio.pop items) */
+    let lp=null,eat=false;
+    const menu=(r,at)=>{const T=el._tree,nd=T.byId[r.dataset.tid];if(!nd||nd.noSet)return false;
+      const it=[];if(T.opt.onRename)it.push({t:S.t('rename'),act:()=>S.treeRename(r,v=>T.opt.onRename(nd,v))});
+      const more=T.opt.menu?T.opt.menu(nd,r)||[]:[];if(it.length&&more.length&&more[0]!=='-')it.push('-');it.push(...more);
+      if(!it.length)return false;S.pop(at,it);return true};
+    /* one gesture, three outcomes (user 2026-12-10): hold and release = the menu; hold and move (finger) or press and move (mouse) = drag the row
+       onto a folder row (opt.onMove(node, target)) or onto the empty space below the rows (target null = no folder); a quick tap = fold / pick. */
+    const canMove=nd=>!!el._tree.opt.onMove&&!nd.noSet;
+    const inside=(a,b)=>{for(let x=b;x;x=x._up)if(x===a)return true;return false};   /* is b inside a (or a itself) */
+    const dropAt=(x,y)=>{const T=el._tree,nd=T.byId[lp.r.dataset.tid],h=document.elementFromPoint(x,y),r=h&&h.closest&&h.closest('[data-tid]');
+      if(r&&el.contains(r)){const t=T.byId[r.dataset.tid];if(!t||!t.kids||inside(nd,t)||nd._up===t||(t.pick&&!T.opt.canDrop))return undefined;
+        return T.opt.canDrop&&!T.opt.canDrop(nd,t)?undefined:{t,r}}
+      if(h&&el.contains(h)&&nd._up)return T.opt.canDrop&&!T.opt.canDrop(nd,null)?undefined:{t:null,r:el};return undefined};
+    const mark=d=>{el.classList.remove('drop');$$('.drop',el).forEach(x=>x.classList.remove('drop'));if(d)d.r.classList.add('drop')};
+    const lift=()=>{const L=lp,b=L.r.getBoundingClientRect(),g=L.r.cloneNode(true);g.classList.add('s-ghost');g.classList.remove('on');
+      g.style.width=b.width+'px';g.style.left=b.left+'px';g.style.top=b.top+'px';document.body.appendChild(g);L.g=g;L.dx=L.x-b.left;L.dy=L.y-b.top;L.r.classList.add('lifted');el.classList.add('dragging');L.drag=true;S.closePop&&S.closePop()};
+    el.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-tid]');eat=false;if(!r||e.button>0||e.target.closest('input,[data-tset]'))return;
+      const nd=el._tree.byId[r.dataset.tid];
+      lp={r,nd,id:e.pointerId,x:e.clientX,y:e.clientY,mouse:e.pointerType==='mouse',armed:false,t:setTimeout(()=>{if(!lp)return;lp.armed=true;
+        if(lp.mouse){lp=null;return}r.classList.add('held');if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}},500)}});
+    el.addEventListener('pointermove',e=>{if(!lp||lp.id!==e.pointerId)return;const L=lp,d=Math.hypot(e.clientX-L.x,e.clientY-L.y);
+      if(!L.drag){if(d<=(L.mouse?5:10))return;
+        if((L.mouse||L.armed)&&canMove(L.nd)){clearTimeout(L.t);L.r.classList.remove('held');try{el.setPointerCapture(e.pointerId)}catch(_){}lift()}
+        else{clearTimeout(L.t);L.r.classList.remove('held');lp=null;return}}
+      L.g.style.left=(e.clientX-L.dx)+'px';L.g.style.top=(e.clientY-L.dy)+'px';L.to=dropAt(e.clientX,e.clientY);mark(L.to)});
+    /* while a row is held or dragged, the finger must not scroll the card */
+    el.addEventListener('touchmove',e=>{if(lp&&(lp.armed||lp.drag))e.preventDefault()},{passive:false});
+    const end=e=>{const L=lp;if(!L||(e&&L.id!==e.pointerId))return;clearTimeout(L.t);lp=null;L.r.classList.remove('held','lifted');
+      if(L.drag){L.g.remove();mark(null);el.classList.remove('dragging');eat=true;if(e.type==='pointerup'&&L.to!==undefined){const T=el._tree;T.opt.onMove(L.nd,L.to&&L.to.t)}return}
+      if(L.armed&&!L.mouse&&e.type==='pointerup'){if(menu(L.r,{x:L.x,y:L.y}))eat=true}};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+    el.addEventListener('click',e=>{if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
+    el.addEventListener('contextmenu',e=>{const r=e.target.closest('[data-tid]');if(r&&menu(r,{x:e.clientX,y:e.clientY}))e.preventDefault()});
+    el.addEventListener('click',act);
+    el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-tid]')){e.preventDefault();act(e)}})}
+  return el};
+/* rename a tree row in place: Enter or leaving the field saves, Esc cancels; cb(newName) only when it changed */
+S.treeRename=function(r,cb){const l=r.querySelector(':scope>.l');if(!l)return;const old=l.textContent,inp=document.createElement('input');
+  inp.className='s-tin';inp.value=old;l.replaceWith(inp);inp.focus();inp.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();l.textContent=ok&&v?v:old;inp.replaceWith(l);if(ok&&v&&v!==old)cb(v)};
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)});
+  inp.addEventListener('blur',()=>fin(true));inp.addEventListener('click',e=>e.stopPropagation())};
+/* 1.14.0: a small button beside an element, outside it, at the end of the reading direction (user 2026-12-10, Marks: a keyboard button
+   beside the chosen cell, like Keynote with the pencil). const b=Studio.anchorBtn({ic:'keyboard', tk:'…', onClick}); b.at(cell, clipEl); b.at(null) hides it.
+   It follows the element on scroll and resize, and hides when the element leaves clipEl (e.g. the table's scroll box). */
+const rtlDoc=()=>document.documentElement.dir==='rtl';
+S.anchorBtn=function(o){o=o||{};const b=document.createElement('button');b.type='button';b.className='s-btn s-abtn';b.hidden=true;b.dataset.ic=o.ic||'ellipsis';if(o.tk)b.dataset.tk=o.tk;
+  document.body.appendChild(b);fillIcons(b.parentElement);S.apply(b.parentElement);let el=null,clip=null;
+  b.addEventListener('pointerdown',e=>e.preventDefault());   /* keep the focus (and the chosen cell) where it is */
+  b.addEventListener('click',e=>{e.stopPropagation();if(o.onClick)o.onClick(el,b)});
+  const place=()=>{if(!el||!el.isConnected){b.hidden=true;return}const r=el.getBoundingClientRect();
+    if(clip){const c=clip.getBoundingClientRect();if(r.bottom<c.top||r.top>c.bottom||r.right<c.left||r.left>c.right){b.hidden=true;return}}
+    b.hidden=false;const bw=b.offsetWidth,bh=b.offsetHeight,x=rtlDoc()?r.left-bw-4:r.right+4;
+    b.style.left=Math.max(4,Math.min(innerWidth-bw-4,x))+'px';b.style.top=(r.top+(r.height-bh)/2)+'px'};
+  addEventListener('scroll',()=>{if(el)place()},true);addEventListener('resize',()=>{if(el)place()});
+  b.at=(e,c)=>{el=e||null;if(c!==undefined)clip=c;place();return b};b.place=place;return b};
+/* 1.14.0: put a floating box (a bubble: .s-bubble, or any position:fixed card) beside an element, to its end side so the rows below stay in
+   view; flips to the other side when there is no room and stays on screen. opt.dy moves it up or down from the element's top (default -40). */
+S.beside=function(box,el,opt){opt=opt||{};if(!box||!el)return;const r=el.getBoundingClientRect(),W=box.offsetWidth,H=box.offsetHeight,g=opt.gap==null?8:opt.gap;
+  let x=rtlDoc()?r.left-W-g:r.right+g,y=r.top+(opt.dy==null?-40:opt.dy);
+  if(x<8||x+W>innerWidth-8)x=rtlDoc()?r.right+g:r.left-W-g;x=Math.max(8,Math.min(innerWidth-W-8,x));y=Math.max(8,Math.min(innerHeight-H-8,y));
+  Object.assign(box.style,{right:'auto',bottom:'auto',left:x+'px',top:y+'px'})};
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */
@@ -374,6 +487,8 @@ S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};o
   $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;
     const min=v!=null?v==='1':(c.dataset.fold==='portrait'&&port);c.classList.toggle('min',min);$$('[data-s=collapse]',c).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'})});
   $$('[data-s=hideui]').forEach(b=>{b.dataset.ic='maximize';b.dataset.tk='hideUI'});
+  $$('[data-s=secopt]').forEach(b=>{const on=!b.closest('.s-sec').classList.contains('opt');b.dataset.ic=on?'minus':'plus';b.dataset.tk=on?'secDel':'secAdd'});
+  $$('.s-top>.s-tabs').forEach(t=>{const c=t.closest('.s-card,.s-wcard');if(c&&$('[data-pane]',c))S.tab(c)});
   fillIcons();S.setTheme(UI.theme);S.setLang(UI.lang);inited=true;
   if(o.sw)S.registerSW(o.sw);
   if(o.update!==false&&location.protocol.indexOf('http')===0)watchUpdates();

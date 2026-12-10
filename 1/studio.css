@@ -309,6 +309,15 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sec.min{padding-bottom:calc(var(--p) - 8px)}
 [data-s=secfold] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .s-sec.min [data-s=secfold] svg.i{transform:rotate(180deg)}
+/* ---- 1.14.0: optional section (user decision 2026-12-10, from the Framer comparison).
+   An optional section without a value is only its title row with «+»; «+» opens it, «−» takes the value away and closes it. ---- */
+.s-sec.opt>:not(.s-st){display:none}
+.s-sec.opt{padding-bottom:calc(var(--p) - 8px)}
+.s-sec.opt>.s-st>.n{color:var(--ink2)}
+/* ---- 1.14.0: tabs inside one card. Two cards on the same side become one card with .s-tabs in its .s-top;
+   each tab's content is [data-pane=<value>] inside the card, and only the chosen one shows. ---- */
+.s-top>.s-tabs{flex:1;padding-inline:6px}
+.s-top~[data-pane]>.s-sec:first-child:not(.lined){border-top:0;padding-top:2px}
 /* ---- 1.2: motion ---- */
 [data-s=collapse] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .s-card.min [data-s=collapse] svg.i{transform:rotate(180deg)}
@@ -333,3 +342,29 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-chk.on{background:var(--on);border-color:var(--on);color:var(--onink)}
 .s-cd{width:var(--cd);height:var(--cd);border-radius:50%;flex:none;display:inline-block;background:var(--c);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25);border:0;padding:0}
 button.s-cd{cursor:pointer}
+
+/* ---- 1.14.0: tree (user decision 2026-12-10): institution > term > course in Grade, Check and Marks.
+   Rows are the same .s-li as every list; each level is indented by --ti. A parent row folds on a tap; its chevron turns. ---- */
+.s-tree{--ti:16px}
+.s-tree .s-li{padding-inline-start:calc(8px + var(--lv,0) * var(--ti));gap:6px;cursor:default}
+.s-tree .s-li>.tw{width:16px;height:16px;position:relative;flex:none;display:grid;place-items:center;color:var(--ink3)}
+.s-tree .s-li>.tw svg.i{width:14px;height:14px;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.s-tree .s-li.shut>.tw svg.i{transform:rotate(-90deg)}
+[dir=rtl] .s-tree .s-li.shut>.tw svg.i{transform:rotate(90deg)}
+.s-tree .s-li>.logo{width:var(--ic);height:var(--ic);border-radius:3px;object-fit:contain;flex:none}
+.s-tree .s-kids{display:flex;flex-direction:column;gap:2px}
+.s-tree .s-li.shut+.s-kids{display:none}
+.s-tree .s-li>.s-tin{flex:1;min-width:0;height:26px;border:1px solid var(--acc);border-radius:4px;background:var(--card);padding:0 6px;outline:0;font-size:var(--f)}
+/* drag in the tree: the held row lifts, a ghost follows the finger, the folder under it is marked */
+.s-tree .s-li.held{background:var(--btn);transform:scale(.98);transition:transform .15s}
+.s-tree .s-li.lifted{opacity:.35}
+.s-tree .s-li.drop{background:var(--accs);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.s-tree.drop{box-shadow:inset 0 0 0 1.5px var(--acc);border-radius:var(--rb)}
+.s-ghost{position:fixed;z-index:95;pointer-events:none;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.2);border-radius:var(--rb);opacity:.8;transform:translateY(-14px) scale(.96)}
+.s-tree.dragging{padding-bottom:var(--c)}   /* the space below the rows = no folder */
+.s-tree .s-li>.tw::after{content:'';position:absolute;inset:-8px}   /* the chevron of a course with sections is its own 32 px target */
+/* a card with no top row (the tree's Navigator, user 2026-12-10): its first section has no line above it */
+.s-card>.s-sec:first-child:not(.lined){border-top:0}
+/* 1.14.0: a small button beside a chosen element (Studio.anchorBtn) and a bubble placed beside it (Studio.beside) */
+.s-abtn{position:fixed;z-index:39;background:var(--card);box-shadow:var(--sh)}
+.s-bubble{position:fixed;z-index:40;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
