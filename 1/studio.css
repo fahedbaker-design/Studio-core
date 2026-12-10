@@ -20,7 +20,7 @@
   --ic:16px;--ict:18px;/* icon sizes: inside sections / top level */
   /* icon stroke in screen pixels (non-scaling), matched to the weight of the text beside it (rule 2b.5, 1.8.0):
      regular text -> --sw, semibold text -> --swb. The same on 14, 16 and 18 px icons. */
-  --sw:1.25;--swb:1.75;
+  --sw:1.25;--swb:var(--sw);   /* 1.16.1: --swb kept for older app CSS, now the same as --sw */
   /* ---- type: the iPad's own font for the interface (SF Pro + SF Arabic); free fonts are used for anything exported ---- */
   --font:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Noto Sans","Noto Sans Arabic",sans-serif;
   /* type scale (rule 2b.6, user decision 2026-12-08): four sizes only, 18 is the largest.
@@ -69,7 +69,7 @@ button{cursor:pointer}
 svg.i{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
 svg.i *{vector-effect:non-scaling-stroke}
 /* icons inside a semibold text element take the heavier stroke */
-.s-btn.w svg.i,.s-seg>button.on svg.i,.s-li.on svg.i,.s-pop>button.on svg.i,.s-tabs>button.on svg.i,.s-badge svg.i,.s-title svg.i{stroke-width:var(--swb)}
+/* 1.16.1 (user 2026-12-10): every icon has the same stroke, also beside bold text; no heavier icons */
 /* text trimmed to the letters (rule 2b.4): spacing is measured from the top of the letters to the baseline, not from the line box */
 .s-trim,.s-hint,.s-note>.t,.s-tip,.s-info,.s-sheet>.b>p{text-box:trim-both cap alphabetic}
 [hidden]{display:none!important}
@@ -370,7 +370,7 @@ button.s-cd{cursor:pointer}
 .s-bubble{position:fixed;z-index:40;background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column}
 /* 1.14.1: top bar of the tree apps (user 2026-12-10 16:04): [panel button] [name field, as wide as the Navigator] [the rest].
    The panel button is its own button, never part of the name. */
-.s-name{width:var(--cw);flex:none;height:var(--t);min-width:0;background:var(--btn);border-radius:var(--rb);display:flex;align-items:center;gap:6px;padding-inline:12px;
+.s-name{width:var(--cw);flex:none;height:var(--t);min-width:0;background:transparent;border-radius:var(--rb);display:flex;align-items:center;gap:6px;padding-inline:12px;
   font-weight:600;font-size:var(--fl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;color:var(--ink);text-align:start}
 .s-name>.l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .s-name>svg.i{width:14px;height:14px;color:var(--ink2)}
@@ -386,3 +386,4 @@ button.s-cd{cursor:pointer}
 [data-s=notes],#s-nwin{display:none!important}
 /* 1.16.0: vertical divider between groups of a top bar (rule 14), the same in a toolbar card and in a card's top row */
 .s-top>.s-vsep{width:1px;align-self:stretch;margin:8px 4px;background:var(--line2);flex:none}
+@media (hover:hover){.s-name:hover{background:var(--btn)}}   /* 1.16.1: no background on the name (user 2026-12-10), only on hover */

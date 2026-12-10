@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.16.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.16.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.16.0 | 4.9.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.16.0 | 2.8.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: core 1.16.1, one icon stroke (Claude, Studio-core thread)
+- README rule 15: no heavier icons (the `--swb` rule is gone; `--swb` = `--sw` for older CSS). `.s-name` has no background (hover only). Marks drops its local override when it moves to `?v=1.16.1`.
 
 ### 2026-12-10: Marks 2.6.0 on core 1.16.0 (Claude, Marks thread; Marks PR 6, deployed)
 - Rule 14: top bar view · show (search, columns) | edit (undo, redo, lock) | + ≡ with two `.s-vsep`.
