@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.4.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.1 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.2 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.2.0 |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -27,6 +27,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: Organize 3.2.0 (Claude, Organize thread; Organize PR 2, merged)
 - The «اليوم» head is a picture at its own 3:2, fully shown; date, clock, greeting, hijri date and wisdom sit in its sky. Six images from the user in `scene/` (dawn · morning · noon · afternoon · sunset · night, WebP ~125 KB total, in the `sw.js` cache), chosen by the hour; sunrise and sunset follow the date (near Gaza). Fade on change. Greeting «صباح الخير» from 3 to 12. Only one (green) set so far; per-season sets can follow with the same six names.
 - Superseded: the drawn SVG scene (user: the drawings did not fit).
+
+### 2026-12-10: Marks 2.4.2 (Claude, Marks thread; Marks PR 3, deployed)
+- A deleted institution no longer comes back: a term this device knows keeps its own institution, and courses are corrected and saved with it. Only an unknown term can bring in an institution from a course's copy.
+- «حذف» shows on every course row the user can edit; only the owner deletes (others get «هذا لمالك المساق فقط»).
 
 ### 2026-12-10: Check 2.4.0 on core 1.14.1 (Claude, Check thread; Check PR 2, merged)
 - Tree: institution › term › course › assignment (`clipboard-check`, done/all) › section; a section filters that assignment's students. The assignment picker row is gone.
