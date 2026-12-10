@@ -162,12 +162,12 @@ S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.
    opt.sel = id of the chosen row. Default icons by level: university · folder · file (opt.icons to change). */
 const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
 S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['university','folder','file'],byId={};
-  const row=(nd,lv)=>{byId[nd.id]=nd;const kids=nd.kids&&nd.kids.length,isP=!!nd.kids,closed=isP&&!!shut[nd.id];
-    const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||IC[Math.min(lv,IC.length-1)]);
+  const row=(nd,lv,up)=>{byId[nd.id]=nd;Object.defineProperty(nd,'_up',{value:up||null,configurable:true,enumerable:false});const kids=nd.kids&&nd.kids.length,isP=!!nd.kids,closed=isP&&!!shut[nd.id];
+    const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||(isP?IC[Math.min(lv,IC.length-2)]:IC[IC.length-1]));
     return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
       '<span class="tw">'+(kids?S.ic('chevron-down'):'')+'</span>'+ic+'<span class="l">'+esc(nd.t)+'</span>'+(nd.n!=null&&nd.n!==''?'<span class="n">'+esc(nd.n)+'</span>':'')+
       (isP&&opt.onSet&&!nd.noSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
-      (kids?'<div class="s-kids" role="group">'+nd.kids.map(k=>row(k,lv+1)).join('')+'</div>':'')};
+      (kids?'<div class="s-kids" role="group">'+nd.kids.map(k=>row(k,lv+1,nd)).join('')+'</div>':'')};
   el.classList.add('s-tree','s-list');el.setAttribute('role','tree');el.innerHTML=(nodes||[]).map(n=>row(n,0)).join('');S.apply(el);
   el._tree={opt,byId,shut,key};
   if(!el._treeOn){el._treeOn=1;
@@ -183,10 +183,32 @@ S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[k
       const it=[];if(T.opt.onRename)it.push({t:S.t('rename'),act:()=>S.treeRename(r,v=>T.opt.onRename(nd,v))});
       const more=T.opt.menu?T.opt.menu(nd,r)||[]:[];if(it.length&&more.length&&more[0]!=='-')it.push('-');it.push(...more);
       if(!it.length)return false;S.pop(at,it);return true};
-    el.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-tid]');eat=false;if(!r||e.button>0||e.target.closest('input'))return;
-      lp={r,id:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(()=>{const L=lp;lp=null;if(L&&menu(L.r,{x:L.x,y:L.y}))eat=true},500)}});
-    el.addEventListener('pointermove',e=>{if(lp&&lp.id===e.pointerId&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}});
-    const end=()=>{if(lp){clearTimeout(lp.t);lp=null}};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+    /* one gesture, three outcomes (user 2026-12-10): hold and release = the menu; hold and move (finger) or press and move (mouse) = drag the row
+       onto a folder row (opt.onMove(node, target)) or onto the empty space below the rows (target null = no folder); a quick tap = fold / pick. */
+    const canMove=nd=>!!el._tree.opt.onMove&&!nd.noSet;
+    const inside=(a,b)=>{for(let x=b;x;x=x._up)if(x===a)return true;return false};   /* is b inside a (or a itself) */
+    const dropAt=(x,y)=>{const T=el._tree,nd=T.byId[lp.r.dataset.tid],h=document.elementFromPoint(x,y),r=h&&h.closest&&h.closest('[data-tid]');
+      if(r&&el.contains(r)){const t=T.byId[r.dataset.tid];if(!t||!t.kids||inside(nd,t)||nd._up===t)return undefined;
+        return T.opt.canDrop&&!T.opt.canDrop(nd,t)?undefined:{t,r}}
+      if(h&&el.contains(h)&&nd._up)return T.opt.canDrop&&!T.opt.canDrop(nd,null)?undefined:{t:null,r:el};return undefined};
+    const mark=d=>{el.classList.remove('drop');$$('.drop',el).forEach(x=>x.classList.remove('drop'));if(d)d.r.classList.add('drop')};
+    const lift=()=>{const L=lp,b=L.r.getBoundingClientRect(),g=L.r.cloneNode(true);g.classList.add('s-ghost');g.classList.remove('on');
+      g.style.width=b.width+'px';g.style.left=b.left+'px';g.style.top=b.top+'px';document.body.appendChild(g);L.g=g;L.dx=L.x-b.left;L.dy=L.y-b.top;L.r.classList.add('lifted');el.classList.add('dragging');L.drag=true;S.closePop&&S.closePop()};
+    el.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-tid]');eat=false;if(!r||e.button>0||e.target.closest('input,[data-tset]'))return;
+      const nd=el._tree.byId[r.dataset.tid];
+      lp={r,nd,id:e.pointerId,x:e.clientX,y:e.clientY,mouse:e.pointerType==='mouse',armed:false,t:setTimeout(()=>{if(!lp)return;lp.armed=true;
+        if(lp.mouse){lp=null;return}r.classList.add('held');if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}},500)}});
+    el.addEventListener('pointermove',e=>{if(!lp||lp.id!==e.pointerId)return;const L=lp,d=Math.hypot(e.clientX-L.x,e.clientY-L.y);
+      if(!L.drag){if(d<=(L.mouse?5:10))return;
+        if((L.mouse||L.armed)&&canMove(L.nd)){clearTimeout(L.t);L.r.classList.remove('held');try{el.setPointerCapture(e.pointerId)}catch(_){}lift()}
+        else{clearTimeout(L.t);L.r.classList.remove('held');lp=null;return}}
+      L.g.style.left=(e.clientX-L.dx)+'px';L.g.style.top=(e.clientY-L.dy)+'px';L.to=dropAt(e.clientX,e.clientY);mark(L.to)});
+    /* while a row is held or dragged, the finger must not scroll the card */
+    el.addEventListener('touchmove',e=>{if(lp&&(lp.armed||lp.drag))e.preventDefault()},{passive:false});
+    const end=e=>{const L=lp;if(!L||(e&&L.id!==e.pointerId))return;clearTimeout(L.t);lp=null;L.r.classList.remove('held','lifted');
+      if(L.drag){L.g.remove();mark(null);el.classList.remove('dragging');eat=true;if(e.type==='pointerup'&&L.to!==undefined){const T=el._tree;T.opt.onMove(L.nd,L.to&&L.to.t)}return}
+      if(L.armed&&!L.mouse&&e.type==='pointerup'){if(menu(L.r,{x:L.x,y:L.y}))eat=true}};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
     el.addEventListener('click',e=>{if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
     el.addEventListener('contextmenu',e=>{const r=e.target.closest('[data-tid]');if(r&&menu(r,{x:e.clientX,y:e.clientY}))e.preventDefault()});
     el.addEventListener('click',act);
