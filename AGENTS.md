@@ -8,7 +8,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.15.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.15.0 | 4.7.1 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.7.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.15.0 | 2.7.1 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
@@ -36,6 +36,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
 - `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
 - README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
+
+### 2026-12-10: Check 2.7.1 (Claude, Check thread; Check PR 7, merged)
+- An app on the iPad home screen keeps its own storage, so Check had no GitHub key and showed no institutions/terms. With no key (or a failing one: 401/403/404) the Navigator now asks for it above the tree («ربط»). Core 1.15.0: both key fields are password inputs with `data-key` (eye + copy).
 
 ### 2026-12-10: Check 2.7.0 (Claude, Check thread; Check PR 5, merged)
 - Press-and-hold menus as Grade: course «الإعدادات · — · حذف», assignment «الإعدادات · نقل · — · حذف». Marks course settings are read-only; a Check-only course has its name. Deleting a Marks course removes only its Check assignments.
