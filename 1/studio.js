@@ -159,11 +159,12 @@ S.addMenu=function(btn,items){btn.dataset.ic=btn.dataset.ic||'plus';btn.dataset.
    nodes: [{id, t, ic, logo, n, noSet, kids:[…]}]; noSet hides the settings button (a group the app makes, e.g. «بلا فصل»). A row with kids folds on a tap (remembered under opt.key); press and hold opens its menu
    (opt.onRename → «تسمية», plus opt.menu(node) items; user 2026-12-10: renaming is the only setting of an institution or term);
    opt.onSet (optional, older) adds a settings button on the row; a row without kids is picked on a tap (opt.onPick: choose it and show its settings).
-   opt.sel = id of the chosen row. Default icons by level: university · folder · file (opt.icons to change). */
+   opt.sel = id of the chosen row. A node with pick:true and kids (a course with sections) is chosen on a tap of its row
+   and folds on a tap of its chevron. Icons: university · folder · file (course) · users-round (section, a child of a course); opt.icons to change. */
 const TREEK='studio-tree';let TREES={};try{TREES=JSON.parse(localStorage.getItem(TREEK)||'{}')}catch(_){}
-S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['university','folder','file'],byId={};
+S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[key]||(TREES[key]={}),IC=opt.icons||['university','folder','file','users-round'],byId={};
   const row=(nd,lv,up)=>{byId[nd.id]=nd;Object.defineProperty(nd,'_up',{value:up||null,configurable:true,enumerable:false});const kids=nd.kids&&nd.kids.length,isP=!!nd.kids,closed=isP&&!!shut[nd.id];
-    const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||(isP?IC[Math.min(lv,IC.length-2)]:IC[IC.length-1]));
+    const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||(nd.pick?IC[2]:isP?IC[Math.min(lv,1)]:up&&up.pick?IC[3]:IC[2]));
     return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
       '<span class="tw">'+(kids?S.ic('chevron-down'):'')+'</span>'+ic+'<span class="l">'+esc(nd.t)+'</span>'+(nd.n!=null&&nd.n!==''?'<span class="n">'+esc(nd.n)+'</span>':'')+
       (isP&&opt.onSet&&!nd.noSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
@@ -173,9 +174,9 @@ S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[k
   if(!el._treeOn){el._treeOn=1;
     const act=e=>{const T=el._tree,r=e.target.closest('[data-tid]');if(!r||!el.contains(r))return;const nd=T.byId[r.dataset.tid];if(!nd)return;
       if(e.target.closest('[data-tset]')){e.stopPropagation();if(T.opt.onSet)T.opt.onSet(nd,r);return}
-      if(nd.kids&&nd.kids.length){const c=!r.classList.contains('shut');S.morph(el.closest('.s-card,.s-wcard')||el,()=>{r.classList.toggle('shut',c);r.setAttribute('aria-expanded',!c)},{fade:false});
+      if(nd.kids&&nd.kids.length&&(!nd.pick||e.target.closest('.tw'))){const c=!r.classList.contains('shut');S.morph(el.closest('.s-card,.s-wcard')||el,()=>{r.classList.toggle('shut',c);r.setAttribute('aria-expanded',!c)},{fade:false});
         if(c)T.shut[nd.id]=1;else delete T.shut[nd.id];try{localStorage.setItem(TREEK,JSON.stringify(TREES))}catch(_){}return}
-      if(nd.kids)return;
+      if(nd.kids&&!nd.pick)return;
       $$('.s-li.on',el).forEach(x=>x.classList.remove('on'));r.classList.add('on');T.opt.sel=nd.id;if(T.opt.onPick)T.opt.onPick(nd,r)};
     /* press and hold (or right-click) on a row: its one menu — «تسمية» (opt.onRename) then the app's items (opt.menu(node) → Studio.pop items) */
     let lp=null,eat=false;
@@ -188,7 +189,7 @@ S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[k
     const canMove=nd=>!!el._tree.opt.onMove&&!nd.noSet;
     const inside=(a,b)=>{for(let x=b;x;x=x._up)if(x===a)return true;return false};   /* is b inside a (or a itself) */
     const dropAt=(x,y)=>{const T=el._tree,nd=T.byId[lp.r.dataset.tid],h=document.elementFromPoint(x,y),r=h&&h.closest&&h.closest('[data-tid]');
-      if(r&&el.contains(r)){const t=T.byId[r.dataset.tid];if(!t||!t.kids||inside(nd,t)||nd._up===t)return undefined;
+      if(r&&el.contains(r)){const t=T.byId[r.dataset.tid];if(!t||!t.kids||inside(nd,t)||nd._up===t||(t.pick&&!T.opt.canDrop))return undefined;
         return T.opt.canDrop&&!T.opt.canDrop(nd,t)?undefined:{t,r}}
       if(h&&el.contains(h)&&nd._up)return T.opt.canDrop&&!T.opt.canDrop(nd,null)?undefined:{t:null,r:el};return undefined};
     const mark=d=>{el.classList.remove('drop');$$('.drop',el).forEach(x=>x.classList.remove('drop'));if(d)d.r.classList.add('drop')};
