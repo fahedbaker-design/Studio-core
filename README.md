@@ -55,6 +55,7 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|notes|hideui|collapse"` (built-in actions).
 
 ## API
+- **1.12.0:** `Studio.sheet({..., back:true})` — closing the window (`x`, Cancel, tap outside) reopens the last `Studio.settings()` window; `Studio.backToSettings()` does it by hand. Organize 3.0.0 uses it for its Settings sub-windows.
 
 `Studio.init(o)` · `t(key)` · `tr(ar,en)` · `apply(root)` · `ic(name)` · `icons(root)` · `setLang` · `setTheme` · `toggleUI` · `insets()` · `watchInsets(el)` · `pop(at,items,{h})` · `select(btn,items,value,onPick)` · `sheet({title,body,foot,onOpen})` · `toast(msg,actions)` · `info(lines)` · `about()` · `settings({body,foot,onOpen})` · `toolPop(at,groups,onPick)` · `toolDot(btn,colour)` · `notes()` · `sendNotes()` · `gh()` · `ghFile(path)` · `ghPut(path,text,sha)` · `registerSW(url)`
 
