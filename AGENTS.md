@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.0 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.3.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.0 | 2.3.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
@@ -23,6 +23,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Grade 4.4.0 (Claude, Grade thread; Grade PR 2, merged)
+- Exercises are rows of the courses tree (`clipboard-check`, n = graded/all), under their section or straight under the course; the exercise picker is gone. Exercise and course settings open from the row's press-and-hold menu. Tapping a course chooses it without opening an exercise.
 
 ### 2026-12-10: Check 2.3.0 on core 1.14.0 (Claude, Check thread; Check PR 1, merged)
 - One card: the Navigator is its start column (`#navPane`), shown/hidden by the panel button (course name) at the start of the top row; «+» (`Studio.addMenu`: تكليف · تسليمات) after it; ≡ ends the row; no full-screen button.
