@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.14.1 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.4.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.14.0 | 4.5.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.14.1 | 2.4.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.14.0 | 2.4.2 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
@@ -23,6 +23,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Grade 4.5.0 (Claude, Grade thread; Grade PR 3, merged)
+- Sections are a filter, not a tree level (user decision): tree = institution › term › course › exercises. On import `ex.sec` is read from the Marks roster (`courses[].stu`, sid then normalised name): one section → it, several → '' (all); `ex.secMan` keeps a hand choice from the exercise settings select. A `.s-seg` («الكل» + sections) above the students filters them when they span several sections. Same as Check.
 
 ### 2026-12-10: Marks 2.4.2 (Claude, Marks thread; Marks PR 3, deployed)
 - A deleted institution no longer comes back: a term this device knows keeps its own institution, and courses are corrected and saved with it. Only an unknown term can bring in an institution from a course's copy.
