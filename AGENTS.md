@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.13.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.18.1 | 3.3.3 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -24,6 +24,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: Organize 3.3.2 → 3.3.3 on core 1.18.1 (Claude, Organize thread; Organize PR 6, merged)
+- Rule 17: language and dark mode are the core rows `Studio.darkRow()` · `Studio.langRow()`, placed by Organize just above its own GitHub key row (`Studio.settings({key:false, lang:false, dark:false})`); its own «العربية | English» and «فاتح | داكن» are gone. Shortcuts: `Studio.init({keys:()=>KEYS()})`; ? opens Settings on «اختصارات»; the shortcuts entry left ≡ and Settings.
+- Rule 18: ≡ stays at the end of the top bar; Organize's properties pane opens on demand inside the one card and has no `.s-top` of its own.
 
 ### 2026-12-11: Marks 2.8.1 on core 1.18.1 (Claude, Marks thread; Marks PR 8, deployed)
 - Rules 17–19: language, dark mode and shortcuts (`Studio.init({keys})`) in Settings; ≡ (last in the top bar, which also spans the Properties pane) shows the Google profile picture and holds the account (email, sign out) and «الإعدادات»; the account row left Settings. «+» sits right before the eye.
