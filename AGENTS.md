@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: core 1.19.1 (Claude, Studio-core thread)
+- `Studio.settings({tabs:[{v, t, body}]})`: app tabs between «عام» and «اختصارات» (for Check's «القواعد», user choice ج). Each tab is a `[data-pane]`; the last tab used is remembered (`#s-settings`). No change needed in apps that don't pass `tabs`.
 
 ### 2026-12-11: core 1.19.0 (Claude, Studio-core thread)
 - Rule 20: edit windows. `Studio.sheet({title, body, onSave, del})` gives the window's name in the header with no ✕, and a fixed footer: «حذف …» with a trash icon (two-step: «تأكيد الحذف») at the start, «إلغاء» «حفظ» at the end. Modal; nothing is kept until «حفظ». The GitHub key window uses it. Workspace and table edits keep autosaving.

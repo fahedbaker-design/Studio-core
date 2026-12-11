@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.19.0';
+S.coreVer='1.19.1';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -377,11 +377,16 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
   if(o.about){const b=v.querySelector('.s-sheet>.b');v.querySelector('.s-sheet').classList.add('s-setw');if(o.dark!==false&&!b.querySelector('.s-darkrow'))b.insertAdjacentHTML('beforeend',S.darkRow());if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());v.querySelector('.s-sheet').insertAdjacentHTML('beforeend',S.about());
     /* 1.18.0 (user 2026-12-11): the keyboard shortcuts are a tab of the Settings window: «عام | اختصارات» in its header */
-    if(KEYS_FN&&o.keys!==false){const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
-      b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');
+    /* 1.19.1: an app may add its own tabs between «عام» and «اختصارات»: settings({tabs:[{v:'rules', t:'القواعد', body:html}]});
+       each tab is its own [data-pane]; the last tab used is remembered (as in every card with tabs) */
+    const xt=(o.tabs||[]).filter(x=>x&&x.v&&x.v!=='gen'&&x.v!=='keys'),hasK=KEYS_FN&&o.keys!==false;
+    if(hasK||xt.length){const sh=v.querySelector('.s-sheet');sh.id='s-settings';
+      const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
+      xt.forEach(x=>b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="'+esc(x.v)+'" hidden>'+(x.body||'')+'</div>'));
+      if(hasK)b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');
       const tt=v.querySelector('.s-sheet>.s-top>.s-title');if(tt){const t=document.createElement('div');t.className='s-tabs';
-        t.innerHTML='<button data-v="gen" class="on">'+esc(S.t('setGen'))+'</button><button data-v="keys">'+esc(S.t('keysTab'))+'</button>';tt.replaceWith(t);
-        t.insertAdjacentHTML('afterend','<span class="sp"></span>')}}
+        t.innerHTML='<button data-v="gen" class="on">'+esc(S.t('setGen'))+'</button>'+xt.map(x=>'<button data-v="'+esc(x.v)+'">'+esc(x.t||x.v)+'</button>').join('')+(hasK?'<button data-v="keys">'+esc(S.t('keysTab'))+'</button>':'');tt.replaceWith(t);
+        t.insertAdjacentHTML('afterend','<span class="sp"></span>');S.tab(sh)}}
     fillIcons(b);S.apply(b)}
   if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
 /* 1.11.0: the settings window of an app. Same as sheet(); the about block (app, version, file info, core) sits at its bottom. */
