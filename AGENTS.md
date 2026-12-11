@@ -26,6 +26,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 ## Handoff log (newest first)
 
 ### 2026-12-11: core 1.19.2 (Claude, Studio-core thread)
+- Fix: menus (`.s-pop`, z 80) now open above windows (`.s-veil`, z 70), e.g. Studio.select inside a sheet. A native `<select>` inside `.s-field` has no browser frame.
 - Settings tab option `wide:true` → window `.s-wide` up to 840 px while that tab is open (Check «القواعد», user's choice ج). Other windows unchanged.
 
 ### 2026-12-11: Marks 2.9.0 on core 1.19.0 (Claude, Marks thread; Marks PR 9, deployed)
