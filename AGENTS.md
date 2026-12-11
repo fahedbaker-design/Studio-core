@@ -8,7 +8,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.17.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.10.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.16.0 | 2.8.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.17.0 | 2.8.1 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
@@ -66,6 +66,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
 - `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
 - README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
+
+### 2026-12-11: Check 2.8.1 (Claude, Check thread; Check PR 9, merged)
+- Core 1.17.0 (rules 15–16): keep-submissions and next-student are switch rows (Studio.setRow + Studio.sw); ⓘ is Studio.inf; key row is the core's «… · مربوط · تغيير».
 
 ### 2026-12-10: Check 2.8.0 (Claude, Check thread; Check PR 8, merged)
 - Core 1.16.0. GitHub key only in ≡ → الإعدادات (keyRow/ghKey, rule 12); Navigator shows a hint, send dialog has no key field. No sample and no notes (rule 13); an old sample course is dropped at start. Top bar (rule 14): panel · course … ↑ ↓ | + ≡.
