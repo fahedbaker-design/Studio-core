@@ -317,6 +317,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 /* ---- 1.14.0: tabs inside one card. Two cards on the same side become one card with .s-tabs in its .s-top;
    each tab's content is [data-pane=<value>] inside the card, and only the chosen one shows. ---- */
 .s-top>.s-tabs{flex:1;padding-inline:6px}
+.s-top>.s-tabs>button{flex:1;min-width:0}   /* 1.18.1: tabs in a card header fill the bar */
 .s-top~[data-pane]>.s-sec:first-child:not(.lined){border-top:0;padding-top:2px}
 /* ---- 1.2: motion ---- */
 [data-s=collapse] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
