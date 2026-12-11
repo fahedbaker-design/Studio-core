@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.10.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.17.0 | 2.8.1 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.14.0 | 3.1.0 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -24,6 +24,18 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-10: Organize 3.3.1 on core 1.17.0 (Claude, Organize thread; Organize PR 5, merged)
+- Settings: ⓘ is `Studio.inf`; the hijri date is a `Studio.sw` switch at the end of its title row (the ±1 offset hides when off); the GitHub key is a `Studio.setRow` «مفتاح GitHub · مربوط» with one button «تغيير / ربط» (Organize keeps its own key window, `key:false`). Rule 15 needed nothing.
+
+### 2026-12-10: Organize 3.3.0 on core 1.16.0 (Claude, Organize thread; Organize PR 4, merged)
+- «اليوم» redesigned by the user (mockup https://claude.ai/artifact/VqnWreYn1qfnQTv6Dtkq1u, board «تجربة: الصورة كاملة»): the picture fills the view; day number (start) and clock (end) in the sky; greeting + load and the wisdom above one glass card with three equal parts: month (hours per day in neutral greys, dot = day has a note, tap chooses the day) · chosen day (late items, schedule, «ملاحظة» opens that day's note) · upcoming milestones (strips in the category colour, red when behind plan). The note box left «اليوم».
+- «شهر» tab removed (month lives in «اليوم»). Top bar grouped with `.s-vsep` (rule 14); «تحديث من Claude» moved into ≡. 3.2.2 (no change-notes entry in ≡) is included. Organize keeps its own GitHub key row (`Studio.settings({key:false})`).
+- Open for the core: the clock/day number use `clamp(56px,8vw,96px)` locally, bigger than `--fd` 40; a display-XL size should move into the core if the user keeps it. Next in Organize: «ملاحظات» as a folder tree with dated notes and foldable headings (mockup board «الملاحظات»).
+
+### 2026-12-10: Organize 3.2.0 (Claude, Organize thread; Organize PR 2, merged)
+- The «اليوم» head is a picture at its own 3:2, fully shown; date, clock, greeting, hijri date and wisdom sit in its sky. Six images from the user in `scene/` (dawn · morning · noon · afternoon · sunset · night, WebP ~125 KB total, in the `sw.js` cache), chosen by the hour; sunrise and sunset follow the date (near Gaza). Fade on change. Greeting «صباح الخير» from 3 to 12. Only one (green) set so far; per-season sets can follow with the same six names.
+- Superseded: the drawn SVG scene (user: the drawings did not fit).
 
 ### 2026-12-10: core 1.17.1, GitHub key row (Claude, Studio-core thread)
 - `Studio.keyRow()`: GitHub logo (icon `github`, from Lucide 0.400 — Lucide dropped brand icons later), «مفتاح GitHub», one button at the end: «ربط», or green «مربوط» with a tick when linked (still opens the key window). Nothing to change in the apps beyond `?v=1.17.1`.
