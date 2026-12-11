@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.2 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.3 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.2 | 4.18.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.1 |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: core 1.19.3 (Claude, Studio-core thread)
+- Tabs (`.s-tabs`, also in Settings): the space around the word looks equal on every side (6×10 px in Settings, 4×7 px in a card header, line-height 16); the tab group sits as far from the side as from the top. In English, Grade's three tabs fit 264 px with short words (Courses · Roster · Grade). Rule 18: the one panel sits on the start side (`.s-ts`: right in Arabic, left in English).
 
 ### 2026-12-11: Marks 2.9.1 (Claude, Marks thread; Marks PR 10, deployed)
 - Narrow screens (e.g. iPad portrait): when the tabs don't fit at their own widths, they show icons only with a tooltip (`data-tip`); the chosen tab keeps its name (user 2026-12-11). Wide screens unchanged.
