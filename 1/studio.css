@@ -161,6 +161,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* ---- fields ---- */
 .s-field{height:var(--c);min-width:0;background:var(--btn);border-radius:var(--rb);display:flex;align-items:center;gap:6px;padding-inline:8px;border:1px solid transparent}
+.s-sec>.s-field,.s-sheet>.b>.s-field{flex:none}   /* a field on its own row keeps its height */
 .s-field:focus-within{background:var(--card);border-color:var(--acc);outline:0}
 .s-field>.k{font-size:var(--fs);color:var(--ink3);flex:none;min-width:12px;display:flex;align-items:center}
 .s-field>.k svg.i{width:14px;height:14px}
@@ -239,9 +240,12 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sheet>.f{padding:0 var(--p) var(--p);display:flex;gap:var(--g);justify-content:flex-end;flex-wrap:wrap}
 /* 1.19.0: edit window — fixed footer: delete (start side) · sp · «إلغاء» «حفظ» (end side) */
 .s-sheet.s-edit>.f{flex:none;justify-content:flex-start;align-items:center;padding:var(--p)}
-/* user 2026-12-11: in an edit window the only line is the one under its header; a section gets its line only while folded */
-.s-sheet.s-edit .s-sec:not(.min):not(.opt){border-top:0}
-.s-sheet.s-edit .s-sec:not(.min):not(.opt)+.s-sec.min,.s-sheet.s-edit .s-sec.min+.s-sec,.s-sheet.s-edit .s-sec.opt+.s-sec{border-top:1px solid var(--line)}
+/* user 2026-12-11 (all windows: edit windows and Settings): the only line is the one under the window's header; sections are not
+   cut apart by lines — a section gets its line only while folded */
+.s-sheet .s-sec:not(.min):not(.opt){border-top:0}
+.s-sheet .s-sec:not(.min):not(.opt)+.s-sec.min,.s-sheet .s-sec.min+.s-sec,.s-sheet .s-sec.opt+.s-sec{border-top:1px solid var(--line)}
+.s-sheet .s-about{border-top:0}
+.s-sheet>.b>.s-sec:not(.min):not(.opt),.s-sheet>.b>.s-pane>.s-sec:not(.min):not(.opt){padding-bottom:0}   /* no line: the gap between sections is compressed instead */
 .s-sheet.s-edit>.f>.sp{flex:1}
 .s-sheet.s-edit>.f>.s-btn{min-width:96px;justify-content:center}
 .s-btn.s-del.sure{background:var(--bad);color:#fff}
