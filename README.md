@@ -29,6 +29,7 @@ Shared UI system and behaviour for every Studio app (Grade, Marks, Check, Organi
     - ⓘ is the core's `Studio.inf(text)` in every app.
     - A window has one line under its header; the first section has no second line. Section lines run the full width of the window.
     - The about block repeats nothing shown above it (e.g. no account e-mail when «الحساب» shows it).
+17. **Language and keyboard shortcuts are in Settings (1.18.0, user 2026-12-11, all apps).** The app's main Settings window (`Studio.settings`) has, above the GitHub key: «اللغة» with «عربي | English», and the keyboard shortcuts are a **tab** of the Settings window: its header reads «عام | اختصارات» (user 2026-12-11 07:49). No language button in a bar or a menu (the core hides `data-s="lang"`), and no separate shortcuts entry. The app gives its shortcuts once: `Studio.init({keys:()=>[[keys, what], …]})`.
 
 ## Use in an app
 
@@ -73,6 +74,7 @@ Unit system (1.1): two levels. Top level (card header row `.s-top`, toolbar, vie
 Attributes: `data-ic="icon"` (Lucide), `data-tk="key"` (tooltip name|what it does + aria-label), `data-t="key"` (text), `data-s="theme|lang|hideui|collapse|ghkey"` (built-in actions; `notes` is retired in 1.16.0).
 
 ## API
+- **1.18.0:** `Studio.init({keys, keysNote})` — the app's shortcuts (array or function); `Studio.settings` adds the language row and, with `keys`, the «عام | اختصارات» tabs in its header (`lang:false` / `keys:false` leave them out); `Studio.keys()` (or `data-s="keys"`) opens Settings on the shortcuts tab; `Studio.langRow()` gives the language row.
 - **1.17.0:** `Studio.sw(on, attrs)` / `Studio.setSw(el, on)` — the switch (`change` with `detail.value`); `[data-s=secopt]` is drawn as the switch. `Studio.inf(text)` — ⓘ with its bubble. `Studio.setRow({label, info, value, end})` — a settings row. `Studio.keyRow()` now has its button at the end.
 - **1.16.0:** `Studio.notes()` is retired (does nothing; rule 13). `notes.json` stays as the change log; Claude writes it from the project.
 - **1.16.0:** `Studio.settings({...})` ends with the «مفتاح GitHub» row (`key:false` leaves it out); `Studio.keyRow()` gives the row; `Studio.ghKey({back, hint, onSave})` opens the key window; `data-s="ghkey"` on any button opens it. The key is saved with `Studio.setGh` (`studio-gh`).
