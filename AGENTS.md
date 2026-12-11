@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.2 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.18.1 | 3.3.3 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -27,6 +27,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ### 2026-12-11: core 1.19.2 (Claude, Studio-core thread)
 - Settings tab option `wide:true` → window `.s-wide` up to 840 px while that tab is open (Check «القواعد», user's choice ج). Other windows unchanged.
+
+### 2026-12-11: Marks 2.9.0 on core 1.19.0 (Claude, Marks thread; Marks PR 9, deployed)
+- Course window = core edit window (`onSave`, `del`): «إعدادات المساق»; name · code; «توزيع الدرجات» rows grip · name (column/table icon) · weight % · type select · delete, «+ عمود» «+ جدول» under the name field; «المجموع 100% + 5% إضافي»; «درجة النجاح» field (always on); switches «متاح للمساعدين», «التعديل بالانحراف المعياري». All edits are a draft until «حفظ». Item kinds renamed «عمود تقييم» / «جدول تقييم». Institution/term fields and the students row left the window; «كشف طلاب» / «كشف الدرجات» are top-bar icons.
+- Table: header rows 34 px like body rows, header text 14 px; tree rows line up with table rows; band «المشاركة» and «إجمالي» under «المساق» filled.
+- Top-bar tabs: six equal slots starting exactly at the table edge, each wide enough for icon, name and lock; on a narrow screen each tab keeps its own width (bar scrolls). Candidate for core: a «weight | type» row grid and fixed tab slots.
 
 ### 2026-12-11: core 1.19.1 (Claude, Studio-core thread)
 - `Studio.settings({tabs:[{v, t, body}]})`: app tabs between «عام» and «اختصارات» (for Check's «القواعد», user choice ج). Each tab is a `[data-pane]`; the last tab used is remembered (`#s-settings`). No change needed in apps that don't pass `tabs`.
