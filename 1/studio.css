@@ -212,7 +212,11 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* ---- pop-up menu (dark, floats over the workspace) ---- */
 .s-pop{position:fixed;z-index:60;background:var(--menu);color:var(--menuink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:1px;
-  box-shadow:0 10px 30px rgba(0,0,0,.28);min-width:180px;max-width:min(320px,92vw);max-height:70dvh;overflow:auto}
+  box-shadow:0 10px 30px rgba(0,0,0,.28);min-width:180px;max-width:min(320px,calc(100vw - 2 * var(--m)));max-height:min(70dvh,calc(100dvh - 2 * var(--m)));overflow:auto}
+/* 1.18.1: the arrow of a menu (points at its button) and the button whose menu is open */
+.s-parr{position:fixed;z-index:61;width:14px;height:14px;background:var(--menu);border-radius:2px;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);animation:s-parr-in .16s ease}
+@keyframes s-parr-in{from{opacity:0}}
+.s-btn.s-popon,.s-btn.s-popon:hover,.s-abtn.s-popon{background:var(--on);color:var(--onink)}
 .s-pop.h{flex-direction:row;min-width:0}
 .s-pop>button{height:var(--c);min-width:0;border:0;background:transparent;border-radius:var(--rb);display:flex;align-items:center;gap:10px;padding-inline:8px 12px;color:inherit;white-space:nowrap;text-align:start}
 .s-pop.h>button{flex-direction:column;justify-content:center;gap:3px;height:auto;min-height:48px;padding:6px 10px;font-size:var(--fx)}

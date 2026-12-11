@@ -30,6 +30,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 - New core row «الوضع الداكن» with a switch (`Studio.darkRow`, added above «اللغة» in every Settings window; `dark:false` leaves it out). `[data-s=theme]` buttons are hidden everywhere: remove the theme item from ≡ and bars.
 - `setRow`: ⓘ sits right after the label; key row shows «مفتاح GitHub» then the logo; end buttons share one width (96px) so they form one column.
 - Rule 18 (user 2026-12-11): ≡ moves to the end of the Properties card's top bar; the Navigator keeps only «+»; the students list (Grade, Check) becomes a Properties tab (`.s-top>.s-tabs` + `[data-pane]`, existing since 1.14.0). Core string `menu` added.
+- Rule 19 (user 2026-12-11): every dark menu has an arrow to its button, centred when it fits; its button is marked black while open (`.s-popon`); a second press closes it; menus keep the `--m` margin from the window edge. Comes free with `Studio.pop`; apps must not open menus of their own.
 - Apps: load `?v=1.18.1`, drop their own theme/language items (also from ≡ pop lists), move ≡ per rule 18.
 
 ### 2026-12-11: core 1.18.0, language and shortcuts in Settings (Claude, Studio-core thread)

@@ -288,7 +288,27 @@ S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dat
 
 /* ---------- pop-up menu ---------- */
 let popEl=null,popClose=null;
-S.closePop=function(){if(popEl){popEl.remove();popEl=null;const f=popClose;popClose=null;if(f)f()}};
+let popArr=null,popAt=null,popShut={el:null,t:0};
+S.closePop=function(){if(popArr){popArr.remove();popArr=null}if(popAt){popAt.classList.remove('s-popon');popAt=null}
+  if(popEl){popEl.remove();popEl=null;const f=popClose;popClose=null;if(f)f()}};
+/* 1.18.1 (user 2026-12-11, all apps): every dark menu opens from its button with an arrow that points at it; the button stays marked
+   (.s-popon, black like a chosen button) while its menu is open, and a second press of it closes the menu. The menu stays inside the
+   window with the outer side margin (--m); it is centred on its button when there is room, and the arrow follows the button when it is not. */
+const popPlace=function(p,at,o){o=o||{};const M=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||12,G=10,R=16,W=innerWidth,H=innerHeight,w=p.offsetWidth,h=p.offsetHeight;
+  let x,y,dir,ax=0,ay=0;
+  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();
+    if(o.side){const rtl=document.documentElement.dir==='rtl';x=rtl?r.left-w-G:r.right+G;if(x<M||x+w>W-M)x=rtl?r.right+G:r.left-w-G;y=r.top+r.height/2-h/2;ay=r.top+r.height/2;dir=x>=r.right?'l':'r'}
+    else{ax=r.left+r.width/2;x=ax-w/2;const below=r.bottom+G,above=r.top-h-G;
+      if(o.above){y=above;dir='d';if(y<M){y=below;dir='u'}}else{y=below;dir='u';if(y+h>H-M&&above>=M){y=above;dir='d'}}}
+    if(at.matches&&at.matches('.s-btn,.s-abtn')){at.classList.add('s-popon');popAt=at}}
+  else{ax=at.x;x=ax-w/2;y=at.y-h-G;dir='d';if(y<M){y=at.y+G;dir='u'}}
+  x=Math.max(M,Math.min(W-w-M,x));y=Math.max(M,Math.min(H-h-M,y));p.style.left=x+'px';p.style.top=y+'px';
+  const a=document.createElement('i');a.className='s-parr';
+  if(dir==='u'||dir==='d'){a.style.left=Math.max(x+R,Math.min(x+w-R,ax))+'px';a.style.top=(dir==='u'?y:y+h)+'px'}
+  else{a.style.top=Math.max(y+R,Math.min(y+h-R,ay))+'px';a.style.left=(dir==='l'?x:x+w)+'px'}
+  document.body.appendChild(a);popArr=a};
+/* the press that closed a menu on its own button must not open it again */
+addEventListener('click',e=>{if(popShut.el&&Date.now()-popShut.t<600&&popShut.el.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}popShut.el=null},true);
 /* at: an element (menu opens below/beside it) or {x,y}; items: [{ic,t,kbd,on,bad,act}] or '-' for a divider; opt.h = horizontal strip */
 /* ---------- colours for items (calendars, tasks, layers): the seven iPad colours, plus any custom hex ---------- */
 S.palette=[['red','#e84136','أحمر','Red'],['orange','#ee9234','برتقالي','Orange'],['yellow','#f8d34a','أصفر','Yellow'],['green','#abe68a','أخضر','Green'],
@@ -310,14 +330,10 @@ S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createEle
     b.innerHTML=(it.sw?'<i class="sw" style="background:'+esc(it.sw)+'"></i>':'')+(it.ic?S.ic(it.ic):'')+'<span class="l">'+esc(it.t)+'</span>'+(it.kbd&&!opt.h?'<span class="kbd">'+esc(it.kbd)+'</span>':'');
     b.onclick=ev=>{ev.stopPropagation();S.closePop();if(it.act)it.act()};p.appendChild(b)});
   document.body.appendChild(p);popEl=p;popClose=opt.onClose||null;
-  let w=p.offsetWidth,h=p.offsetHeight,x,y;const W=innerWidth,H=innerHeight;
-  if(at&&at.getBoundingClientRect&&opt.match){const r0=at.getBoundingClientRect();p.style.minWidth=r0.width+'px';p.style.maxWidth=Math.max(r0.width,320)+'px';w=p.offsetWidth;h=p.offsetHeight}
-  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=document.documentElement.dir==='rtl'?r.right-w:r.left;y=r.bottom+6;if(y+h>H-8)y=r.top-h-6;
-    if(opt.side){x=document.documentElement.dir==='rtl'?r.left-w-6:r.right+6;y=r.top}}
-  else{x=at.x-w/2;y=at.y-h-14;if(y<8)y=at.y+14}
-  p.style.left=Math.max(8,Math.min(W-w-8,x))+'px';p.style.top=Math.max(8,Math.min(H-h-8,y))+'px';
+  if(at&&at.getBoundingClientRect&&opt.match){const r0=at.getBoundingClientRect();p.style.minWidth=r0.width+'px';p.style.maxWidth=Math.max(r0.width,320)+'px'}
+  popPlace(p,at,{side:opt.side});
   const first=p.querySelector('button');if(first&&opt.focus)first.focus();return p};
-document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target))S.closePop()},true);
+document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target)){const a=popAt;S.closePop();if(a&&a.contains(e.target))popShut={el:a,t:Date.now()}}},true);
 
 /* select field: <button class="s-sel" data-sel="key"> — the app gives the list through S.select(btn, items, value, onPick) */
 /* 1.11.0 tool options (user rule 2026-12-09): colours, line widths and similar choices of a tool open in a pop-up from the tool's
@@ -333,9 +349,7 @@ S.toolPop=function(at,groups,onPick){S.closePop();const p=document.createElement
       b.onclick=ev=>{ev.stopPropagation();g.v=it.v;$$(':scope>button',r).forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-checked',o)});if(onPick)onPick(g.k,it.v)};
       r.appendChild(b)});p.appendChild(r)});
   document.body.appendChild(p);popEl=p;popClose=null;
-  const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight;let x=8,y=8;
-  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=r.left+r.width/2-w/2;y=r.top-h-8;if(y<8)y=r.bottom+8}
-  p.style.left=Math.max(8,Math.min(W-w-8,x))+'px';p.style.top=Math.max(8,Math.min(H-h-8,y))+'px';return p};
+  popPlace(p,at,{above:true});return p};
 /* the tool button shows its current colour as a small dot */
 S.toolDot=function(btn,color){if(!btn)return;let d=btn.querySelector('.s-cdot');if(!d){d=document.createElement('i');d.className='s-cdot';btn.appendChild(d)}d.style.background=S.color(color)};
 
