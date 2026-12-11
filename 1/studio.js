@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.17.1';
+S.coreVer='1.18.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -28,6 +28,7 @@ const CORE_STR={
   add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
   secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
   rename:['تسمية','Rename'],
+  keysT:['اختصارات لوحة المفاتيح','Keyboard shortcuts'],keysTab:['اختصارات','Shortcuts'],setGen:['عام','General'],keysNote:['بلوحة مفاتيح الآيباد، والعربية أيضاً؛ لا تعمل أثناء الكتابة في حقل.','With the iPad keyboard, Arabic layout too; not while typing in a field.'],
   ghKey:['مفتاح GitHub','GitHub key'],ghChange:['تغيير','Change'],ghLink:['ربط','Link'],ghLinkT:['ربط','Link'],ghLinkTD:['يربط التطبيق بـ GitHub بمفتاحك','Links the app to GitHub with your key'],ghLinkedT:['مربوط','Linked'],ghLinkedTD:['التطبيق مربوط بـ GitHub. اضغط لتغيير المفتاح أو حذفه','The app is linked to GitHub. Tap to change or remove the key'],infoL:['شرح','Explanation'],ghKeyK:['المفتاح','Key'],ghLinked:['مربوط','Linked'],ghNotLinked:['غير مربوط','Not linked'],ghRemoved:['حُذف المفتاح','Key removed'],
   ghKeyHint:['مفتاح واحد لكل تطبيقات Studio: الملاحظات، وصندوق Claude، وما تتبادله التطبيقات.','One key for every Studio app: notes, the Claude inbox, and what the apps share.'],
   secShow:['إظهار','Show'],secShowD:['يُظهر ما في الحقل','Shows what is in the field'],secHide:['إخفاء','Hide'],secHideD:['يُخفي ما في الحقل بدوائر','Hides what is in the field'],
@@ -130,7 +131,7 @@ document.addEventListener('click',e=>{
     seg.dataset.value=sb.dataset.v||'';if(seg.matches('.s-top>.s-tabs'))showPane(seg,sb.dataset.v,true);
     seg.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:sb.dataset.v}}));return}
   const s=e.target.closest&&e.target.closest('[data-s]');if(!s)return;
-  const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes();else if(a==='ghkey')S.ghKey({back:!!s.closest('.s-sheet')})});
+  const a=s.dataset.s;if(a==='theme')S.setTheme(UI.theme==='dark'?'light':'dark');else if(a==='lang')S.setLang(UI.lang==='en'?'ar':'en');else if(a==='hideui')S.toggleUI();else if(a==='notes')S.notes();else if(a==='ghkey')S.ghKey({back:!!s.closest('.s-sheet')});else if(a==='keys')S.keys()});
 /* fold / unfold a card with a short height animation; the chevron turns (CSS) */
 S.fold=function(card,min,remember){const h0=card.offsetHeight;card.classList.toggle('min',!!min);const h1=card.offsetHeight;
   $$('[data-s=collapse]',card).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'});fillIcons(card);S.apply(card);
@@ -153,7 +154,7 @@ S.secOpt=function(sec,on,fire){const card=sec.closest('.s-card,.s-wcard,.s-sheet
   if(on&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
   if(fire)sec.dispatchEvent(new CustomEvent('studio:secopt',{bubbles:true,detail:{on:!!on}}))};
 /* 1.14.0: tabs inside one card: the chosen tab shows its [data-pane]; remembered per card id */
-const showPane=(tabs,v,remember)=>{const card=tabs.closest('.s-card,.s-wcard');if(!card)return;
+const showPane=(tabs,v,remember)=>{const card=tabs.closest('.s-card,.s-wcard,.s-sheet');if(!card)return;
   $$('[data-pane]',card).forEach(p=>{p.hidden=p.dataset.pane!==String(v)});
   if(remember&&card.id)try{localStorage.setItem('studio-tab-'+card.id,v)}catch(_){}};
 S.tab=function(card,v){const tabs=$('.s-top>.s-tabs',card);if(!tabs)return;
@@ -349,7 +350,14 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   if(o.modal)v.dataset.modal='1';
   /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
-  if(o.about){const b=v.querySelector('.s-sheet>.b');if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());fillIcons(b);S.apply(b)}
+  if(o.about){const b=v.querySelector('.s-sheet>.b');if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());
+    /* 1.18.0 (user 2026-12-11): the keyboard shortcuts are a tab of the Settings window: «عام | اختصارات» in its header */
+    if(KEYS_FN&&o.keys!==false){const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
+      b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');
+      const tt=v.querySelector('.s-sheet>.s-top>.s-title');if(tt){const t=document.createElement('div');t.className='s-tabs';
+        t.innerHTML='<button data-v="gen" class="on">'+esc(S.t('setGen'))+'</button><button data-v="keys">'+esc(S.t('keysTab'))+'</button>';tt.replaceWith(t);
+        t.insertAdjacentHTML('afterend','<span class="sp"></span>')}}
+    fillIcons(b);S.apply(b)}
   if(o.onOpen)o.onOpen(v.querySelector('.s-sheet'));return v.querySelector('.s-sheet')};
 /* 1.11.0: the settings window of an app. Same as sheet(); the about block (app, version, file info, core) sits at its bottom. */
 let lastSet=null;
@@ -363,6 +371,14 @@ S.ghKey=function(o){o=o||{};const g=S.gh();
     foot:'<span class="sp"></span><button class="s-btn w dark" id="s-gOk">'+esc(S.t('save'))+'</button><button class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>',
     onOpen:d=>{d.querySelector('#s-gOk').onclick=()=>{const v=d.querySelector('#s-gT').value.trim();S.setGh(v);if(o.onSave)o.onSave(v);S.toast(S.t(v?'nKeyOk':'ghRemoved'));
       S.closeSheet();if(o.back)S.backToSettings();S.sendNotes&&S.sendNotes(true)}}})};
+/* 1.18.0 (user 2026-12-11, all apps): the language and the keyboard shortcuts live in the app's main Settings window, as rows above
+   the GitHub key — not as separate buttons in a bar or a menu. Studio.init({keys:()=>[[keys, what], …]}) gives the app's shortcuts. */
+let KEYS_FN=null,KEYS_NOTE='';
+S.langRow=()=>S.setRow({label:S.t('lang'),end:'<div class="s-seg s-langseg"><button data-v="ar" class="'+(UI.lang!=='en'?'on':'')+'">عربي</button><button data-v="en" class="'+(UI.lang==='en'?'on':'')+'">English</button></div>'}).replace('class="s-set"','class="s-set s-langrow"');
+S.keysBody=o=>{o=o||{};const L=(o.list||KEYS_FN&&KEYS_FN()||[]);return '<div class="s-hint">'+esc(o.note||KEYS_NOTE||S.t('keysNote'))+'</div><div class="s-keys">'+L.map(([k,n])=>'<span class="k">'+esc(k)+'</span><span>'+esc(n)+'</span>').join('')+'</div>'};
+/* the shortcuts on their own (e.g. a ⌘/ key): opens Settings on its «اختصارات» tab */
+S.keys=function(){if(!lastSet&&!KEYS_FN)return;const sh=S.settings(lastSet||{});const s2=$('.s-sheet');if(s2)S.tab(s2,'keys');return sh};
+document.addEventListener('change',e=>{const g=e.target.closest&&e.target.closest('.s-langseg');if(!g)return;S.setLang(e.detail.value)});
 S.settings=function(o){o=Object.assign({title:S.t('settings')},o||{});o.about=true;lastSet=o;return S.sheet(o)};
 /* 1.12.0 (user rule 2026-12-10, all apps): sheet({back:true}) — closing it with x, Cancel or a tap outside reopens the last Settings window */
 S.backToSettings=function(){if(lastSet)S.settings(lastSet)};
@@ -549,6 +565,7 @@ S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};o
   if(o.sw)S.registerSW(o.sw);
   if(o.update!==false&&location.protocol.indexOf('http')===0)watchUpdates();
   if(o.info)S.info(o.info);
+  if(o.keys)KEYS_FN=typeof o.keys==='function'?o.keys:()=>o.keys;if(o.keysNote)KEYS_NOTE=o.keysNote;
   addEventListener('online',()=>S.sendNotes(true));setTimeout(()=>S.sendNotes(true),3000);
   return S};
 })();

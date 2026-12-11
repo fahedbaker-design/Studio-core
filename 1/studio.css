@@ -416,3 +416,13 @@ button.s-cd{cursor:pointer}
 .s-btn.w.s-link.ok{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
 .s-btn.w.s-link.ok svg.i{width:14px;height:14px}
 .s-keyrow>svg.i{color:var(--ink)}
+/* 1.18.0: language and shortcuts in Settings; language buttons elsewhere are hidden (user 2026-12-11) */
+[data-s=lang]{display:none!important}
+.s-langseg{width:160px}
+.s-keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.s-keys>.k{font-variant-numeric:tabular-nums;direction:ltr;font-weight:600;font-size:var(--fs);background:var(--btn);border-radius:4px;padding:3px 8px;justify-self:start;white-space:nowrap}
+.s-sheet>.s-top>.s-tabs{padding-inline:6px}
+.s-sheet>.b>.s-pane{display:flex;flex-direction:column;gap:var(--g)}
+.s-sheet>.b>.s-pane>.s-sec{margin-inline:calc(-1 * var(--p))}
+.s-sheet>.b>.s-pane>.s-sec:first-child{border-top:0;margin-top:calc(-1 * var(--p))}
+.s-sheet>.b>.s-pane>.s-about{margin-inline:calc(-1 * var(--p));padding-inline:var(--p)}
