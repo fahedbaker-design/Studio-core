@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.18.1 | 3.3.3 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -39,6 +39,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Settings window: height follows content (the 1.18.1 square is gone); app · version · Studio Core are its footer (line above, 48 px to the bottom, ≤ 2 lines); shortcuts in two vertical columns.
 - Rule 18 rewritten (user 2026-12-11): Navigator and Properties are one card with plain `.s-tabs` at the top (gray background behind the chosen tab, no segmented frame), then «+» and ≡. Only `.s-seg.s-tabs` stretches to fill.
 - Apps: load `?v=1.19.0`; move every item window (course, exercise, column…) to `onSave`/`del`, title = window name, drop local ✕/save/delete buttons; put import/export in the top bar, not in the window.
+
+### 2026-12-11: Organize 3.4.0 on core 1.19.1 (Claude, Organize thread; Organize PR 7, merged)
+- Rule 20: Settings, Categories and the GitHub key window use `Studio.sheet/settings({onSave})`; the local «حفظ · إلغاء» foot is gone. Field names were already inside fields (`fld()` → `.s-field .k`). The repeat-scope, backup and calendar windows keep their own action buttons (they are choices or actions, not edits).
 
 ### 2026-12-11: Organize 3.3.2 → 3.3.3 on core 1.18.1 (Claude, Organize thread; Organize PR 6, merged)
 - Rule 17: language and dark mode are the core rows `Studio.darkRow()` · `Studio.langRow()`, placed by Organize just above its own GitHub key row (`Studio.settings({key:false, lang:false, dark:false})`); its own «العربية | English» and «فاتح | داكن» are gone. Shortcuts: `Studio.init({keys:()=>KEYS()})`; ? opens Settings on «اختصارات»; the shortcuts entry left ≡ and Settings.
