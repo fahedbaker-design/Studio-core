@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.3 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.3 | 4.20.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.3 | 4.21.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: Grade 4.21.0 (Claude, Grade thread; Grade PR 19)
+- Faster pen while recording: during a stroke the finished strokes come from a cached copy (`INKC`), so a move draws only the stroke in hand; the video frame is drawn at the video rate (12/24 fps, not every screen refresh) over a cached plate.
 
 ### 2026-12-11: Grade 4.19.0 – 4.20.0 on core 1.19.3 (Claude, Grade thread; Grade PR 18)
 - One panel on the start side (`.s-ts`: right in Arabic, left in English). Courses tab = «+ مساق» (top, end side) and the tree only; the exercise/Marks block under the tree is gone. Grading tab: exercise progress + send to Marks, student name with ↑ ↓ and flag, the student's images. Toolbar: undo/redo after the tools; new page (page-with-plus glyph) beside record. English tabs Courses · Roster · Grade.
