@@ -310,7 +310,8 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 /* ---- 1.2: tabs (UI3 style: words, the chosen one on a soft pill) ---- */
 .s-tabs{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .s-tabs::-webkit-scrollbar{display:none}
-.s-tabs>button{height:28px;flex:none;border:0;background:transparent;border-radius:var(--rb);padding:0 10px;color:var(--ink2);font-size:var(--f);position:relative;white-space:nowrap}
+.s-tabs>button{height:auto;line-height:16px;flex:none;border:0;background:transparent;border-radius:var(--rb);padding:6px;color:var(--ink2);font-size:var(--f);position:relative;white-space:nowrap}
+/* 1.19.3 (user 2026-12-11, all tabs): the space around a tab's word is equal on every side */
 .s-tabs>button::after{content:'';position:absolute;inset:-6px 0}
 @media (hover:hover){.s-tabs>button:hover{color:var(--ink)}}
 .s-tabs>button.on{background:var(--btn);color:var(--ink);font-weight:600}
@@ -336,7 +337,8 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 /* ---- 1.14.0: tabs inside one card. Two cards on the same side become one card with .s-tabs in its .s-top;
    each tab's content is [data-pane=<value>] inside the card, and only the chosen one shows. ---- */
 .s-top>.s-tabs{flex:0 1 auto;padding-inline:0}
-.s-top>.s-tabs>button{padding:0 4px;font-size:var(--fs);flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* 1.19.0: three tabs, «+» and ≡ fit the 264 px panel in Arabic and English; a longer word shrinks with … */
+.s-top>.s-tabs>button{padding:4px;line-height:16px;font-size:var(--fs);flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* 1.19.0: three tabs, «+» and ≡ fit the 264 px panel in Arabic and English; a longer word shrinks with … */
+.s-sheet>.s-top>.s-tabs>button{padding:6px;font-size:var(--f)}   /* the Settings window has room: full-size tabs, 6 px on every side */
 .s-top>.s-seg.s-tabs{flex:1;padding-inline:6px}
 .s-top>.s-seg.s-tabs>button{flex:1;min-width:0}   /* 1.18.1: a segmented tab bar fills the card header; plain .s-tabs (rule 18) keep their own width */
 .s-top~[data-pane]>.s-sec:first-child:not(.lined){border-top:0;padding-top:2px}
