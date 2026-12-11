@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.18.1 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.13.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.18.1 | 3.3.3 |
@@ -62,6 +62,13 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ### 2026-12-10: core 1.17.1, GitHub key row (Claude, Studio-core thread)
 - `Studio.keyRow()`: GitHub logo (icon `github`, from Lucide 0.400 — Lucide dropped brand icons later), «مفتاح GitHub», one button at the end: «ربط», or green «مربوط» with a tick when linked (still opens the key window). Nothing to change in the apps beyond `?v=1.17.1`.
+
+### 2026-12-11: Grade 4.14.0 – 4.17.0 (Claude, Grade thread; Grade PR 16, holds closed PRs 13–15)
+- 4.14.0: «+ → صفحة» blank white pages (listed under «صفحات» in the tree, delete from its menu). Record button in the toolbar: the plate as seen in the free area + microphone → 16:9 MP4 (WebM fallback) via MediaRecorder; Settings «دقة الفيديو» 480p (default) | 720p and «إطارات الفيديو» 12 (default) | 24.
+- 4.15.0: one panel (user decision): Navigator card removed; the one card has plain `.s-tabs` «مساقات | طلاب | تصحيح» (no `.s-seg` frame) then «+» and ≡. Exercise picked → «طلاب»; student tapped → «تصحيح».
+- 4.16.0: Marks column linked in «إعدادات التمرين» (`mkLinkHtml` / `mkLinkClick`); the send window only shows it.
+- 4.17.0: file info off Settings (`Studio.info([])`); shown in a core `.s-info` box at the bottom end corner of the plate area (left in Arabic).
+- Core note: three tabs + «+» + ≡ clip English labels in a 264px card.
 
 ### 2026-12-11: Grade 4.12.0 + 4.13.0 on core 1.18.1 (Claude, Grade thread; Grade PR 12, includes closed PR 11)
 - Rule 17: language and theme items gone from ≡; shortcuts given once via `Studio.init({keys:KEYS})`, `?` opens the Settings «اختصارات» tab; local shortcuts window removed.
