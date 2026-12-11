@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.2 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.2 | 4.18.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
@@ -24,6 +24,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: Grade 4.18.0 on core 1.19.2 (Claude, Grade thread; Grade PR 17)
+- Edit windows are core `Studio.sheet` with `onSave`/`del` (draft until «حفظ»): «إعدادات التمرين» (name, from, course, section, Marks column, criteria, quick values, instruction items, reference), «إعدادات المساق» (name + presets), new course, new chip. Delete is the core two-step button in the footer.
+- Field names inside the fields (`.s-field>.k`); one panel with plain `.s-tabs` and `.sp` before «+» ≡.
+- Backup and restore moved from the exercise window to the ≡ menu («نسخة احتياطية…», «استعادة نسخة…»).
 
 ### 2026-12-11: core 1.19.2 (Claude, Studio-core thread)
 - Fix: menus (`.s-pop`, z 80) now open above windows (`.s-veil`, z 70), e.g. Studio.select inside a sheet. A native `<select>` inside `.s-field` has no browser frame.
