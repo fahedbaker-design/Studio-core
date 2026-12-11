@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.18.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.18.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.11.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.17.0 | 2.8.1 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.17.0 | 2.7.0 |
@@ -24,6 +24,12 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: core 1.18.1 (Claude, Studio-core thread)
+- The Settings window (`Studio.settings`) is a fixed square (height = width, `.s-setw`); its content scrolls inside.
+- New core row «الوضع الداكن» with a switch (`Studio.darkRow`, added above «اللغة» in every Settings window; `dark:false` leaves it out). `[data-s=theme]` buttons are hidden everywhere: remove the theme item from ≡ and bars.
+- `setRow`: ⓘ sits right after the label; key row shows «مفتاح GitHub» then the logo; end buttons share one width (96px) so they form one column.
+- Apps: load `?v=1.18.1` and drop their own theme controls.
 
 ### 2026-12-11: core 1.18.0, language and shortcuts in Settings (Claude, Studio-core thread)
 - README rule 17: `Studio.settings` adds «اللغة» (عربي | English) above the GitHub key row; when the app gave `Studio.init({keys})`, the Settings header becomes the tabs «عام | اختصارات» (user 07:49) and `Studio.keys()` opens that tab. `[data-s=lang]` buttons are hidden everywhere. Apps on `?v=1.18.0`: remove their own language button / menu item and their own shortcuts entry; pass the shortcut list to `Studio.init({keys})` (Organize: its `KEYS()`; drop `showKeys` and its menu item / «,» settings link).

@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.18.0';
+S.coreVer='1.18.1';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -20,7 +20,7 @@ const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const CORE_STR={
   undo:['تراجع','Undo'],undoD:['يلغي آخر تعديل · ⌘Z','Reverses the last change · ⌘Z'],
   redo:['إعادة','Redo'],redoD:['يعيد ما تراجعت عنه · ⇧⌘Z','Brings back what you undid · ⇧⌘Z'],
-  theme:['المظهر','Appearance'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
+  theme:['المظهر','Appearance'],dark:['الوضع الداكن','Dark mode'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
   lang:['اللغة','Language'],langD:['العربية أو الإنجليزية، لكل تطبيقات Studio','Arabic or English, for every Studio app'],
   notes:['ملاحظات التعديل','Notes for changes'],notesD:['اكتب ما تريد تغييره، فيصل إلى Claude عبر GitHub','Write what you want changed; it reaches Claude through GitHub'],
   hideUI:['إخفاء اللوحات','Hide panels'],hideUID:['مساحة العمل كاملة · ⌘\\','Full workspace · ⌘\\'],
@@ -69,7 +69,7 @@ S.icons=fillIcons;
 let onLang=null,onTheme=null;
 S.setLang=function(l){UI.lang=l==='en'?'en':'ar';saveUI();const h=document.documentElement;h.lang=UI.lang;h.dir=UI.lang==='en'?'ltr':'rtl';
   S.apply();themeBtns();if(onLang)onLang(UI.lang)};
-const themeBtns=()=>$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});
+const themeBtns=()=>{$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});$$('.s-darksw').forEach(b=>swSet(b,UI.theme==='dark'))};
 let inited=false;
 S.setTheme=function(t){const was=UI.theme;UI.theme=t==='dark'?'dark':'light';saveUI();document.documentElement.dataset.theme=UI.theme;
 
@@ -350,7 +350,7 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   if(o.modal)v.dataset.modal='1';
   /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
-  if(o.about){const b=v.querySelector('.s-sheet>.b');if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());
+  if(o.about){const b=v.querySelector('.s-sheet>.b');v.querySelector('.s-sheet').classList.add('s-setw');if(o.dark!==false&&!b.querySelector('.s-darkrow'))b.insertAdjacentHTML('beforeend',S.darkRow());if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());
     /* 1.18.0 (user 2026-12-11): the keyboard shortcuts are a tab of the Settings window: «عام | اختصارات» in its header */
     if(KEYS_FN&&o.keys!==false){const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
       b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');
@@ -365,7 +365,7 @@ let lastSet=null;
    the settings window (added by Studio.settings; key:false to leave it out) → a small window with the one key field (eye + copy, rule 11).
    Studio.keyRow() = that row; Studio.ghKey({back, hint, onSave}) = that window. The key is kept in studio-gh for every app on the site. */
 /* 1.17.1 (user 2026-12-10): the GitHub logo, the name, and one button at the end: «ربط» when no key; green «مربوط» when linked (a tap still opens the key window, to change or remove it) */
-S.keyRow=()=>{const on=!!S.gh().token;return '<div class="s-set s-keyrow">'+S.ic('github')+'<span class="l">'+esc(S.t('ghKey'))+'</span><span class="sp"></span><button type="button" class="s-btn w s-link'+(on?' ok':'')+'" data-s="ghkey" data-tk="'+(on?'ghLinkedT':'ghLinkT')+'">'+(on?S.ic('check'):'')+'<span>'+esc(S.t(on?'ghLinked':'ghLink'))+'</span></button></div>'};
+S.keyRow=()=>{const on=!!S.gh().token;return '<div class="s-set s-keyrow"><span class="l">'+esc(S.t('ghKey'))+'</span>'+S.ic('github')+'<span class="sp"></span><button type="button" class="s-btn w s-link'+(on?' ok':'')+'" data-s="ghkey" data-tk="'+(on?'ghLinkedT':'ghLinkT')+'">'+(on?S.ic('check'):'')+'<span>'+esc(S.t(on?'ghLinked':'ghLink'))+'</span></button></div>'};
 S.ghKey=function(o){o=o||{};const g=S.gh();
   return S.sheet({back:o.back,title:S.t('ghKey'),body:'<div class="s-hint">'+esc(o.hint||S.t('ghKeyHint'))+'</div><label class="s-field"><span class="k">'+esc(S.t('ghKeyK'))+'</span><input id="s-gT" type="password" data-key autocapitalize="off" autocomplete="off" dir="ltr" placeholder="github_pat_…" value="'+esc(g.token||'')+'"></label>',
     foot:'<span class="sp"></span><button class="s-btn w dark" id="s-gOk">'+esc(S.t('save'))+'</button><button class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>',
@@ -374,6 +374,8 @@ S.ghKey=function(o){o=o||{};const g=S.gh();
 /* 1.18.0 (user 2026-12-11, all apps): the language and the keyboard shortcuts live in the app's main Settings window, as rows above
    the GitHub key — not as separate buttons in a bar or a menu. Studio.init({keys:()=>[[keys, what], …]}) gives the app's shortcuts. */
 let KEYS_FN=null,KEYS_NOTE='';
+S.darkRow=()=>S.setRow({label:S.t('dark'),end:S.sw(UI.theme==='dark','class-x')}).replace('class="s-set"','class="s-set s-darkrow"').replace('class="s-switch','class="s-switch s-darksw').replace(' class-x','');
+document.addEventListener('change',e=>{const w=e.target.closest&&e.target.closest('.s-darksw');if(w)S.setTheme(e.detail.value?'dark':'light')});
 S.langRow=()=>S.setRow({label:S.t('lang'),end:'<div class="s-seg s-langseg"><button data-v="ar" class="'+(UI.lang!=='en'?'on':'')+'">عربي</button><button data-v="en" class="'+(UI.lang==='en'?'on':'')+'">English</button></div>'}).replace('class="s-set"','class="s-set s-langrow"');
 S.keysBody=o=>{o=o||{};const L=(o.list||KEYS_FN&&KEYS_FN()||[]);return '<div class="s-hint">'+esc(o.note||KEYS_NOTE||S.t('keysNote'))+'</div><div class="s-keys">'+L.map(([k,n])=>'<span class="k">'+esc(k)+'</span><span>'+esc(n)+'</span>').join('')+'</div>'};
 /* the shortcuts on their own (e.g. a ⌘/ key): opens Settings on its «اختصارات» tab */
