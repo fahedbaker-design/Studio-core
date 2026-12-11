@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.17.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.10.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.17.0 | 2.8.1 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.17.0 | 2.7.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -24,6 +24,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: Marks 2.7.0 on core 1.17.0 (Claude, Marks thread; Marks PR 7, deployed)
+- Top bar: course button (no background, Navigator width) · tabs centred, one word, lock inside the chosen tab · eye | undo redo | + ≡. Search only from a magnifier in the «الطالب» band; «+» for a column in each group band; header one line (no «/ max»), «إجمالي», ordinal names for «تمرين N» (display only).
+- Course window (rule 16): no «المساق» title row; name·code, institution / term as separate fields; students row «كشف طلاب» · «كشف الدرجات» · «حذف»; «توزيع الدرجات» inline (autosave) with «درجة النجاح» field + switch (one per course); switch sections «متاح للمساعدين», SD scaling. Settings via `Studio.setRow`; About without email.
+- User 2026-12-11: no sharing with colleagues (Marks on the owner's device only); assistants via Grade/Check + marks-bus. Grade file import removed (marks arrive via the bus).
 
 ### 2026-12-10: Organize 3.3.1 on core 1.17.0 (Claude, Organize thread; Organize PR 5, merged)
 - Settings: ⓘ is `Studio.inf`; the hijri date is a `Studio.sw` switch at the end of its title row (the ±1 offset hides when off); the GitHub key is a `Studio.setRow` «مفتاح GitHub · مربوط» with one button «تغيير / ربط» (Organize keeps its own key window, `key:false`). Rule 15 needed nothing.
