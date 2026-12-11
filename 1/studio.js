@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.19.1';
+S.coreVer='1.19.2';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -156,6 +156,7 @@ S.secOpt=function(sec,on,fire){const card=sec.closest('.s-card,.s-wcard,.s-sheet
 /* 1.14.0: tabs inside one card: the chosen tab shows its [data-pane]; remembered per card id */
 const showPane=(tabs,v,remember)=>{const card=tabs.closest('.s-card,.s-wcard,.s-sheet');if(!card)return;
   $$('[data-pane]',card).forEach(p=>{p.hidden=p.dataset.pane!==String(v)});
+  if(card.dataset.wide)card.classList.toggle('s-wide',card.dataset.wide.split(',').includes(String(v)));   /* 1.19.2: a wide tab widens its window */
   if(remember&&card.id)try{localStorage.setItem('studio-tab-'+card.id,v)}catch(_){}};
 S.tab=function(card,v){const tabs=$('.s-top>.s-tabs',card);if(!tabs)return;
   if(v==null){let m=null;try{m=card.id&&localStorage.getItem('studio-tab-'+card.id)}catch(_){}
@@ -377,10 +378,10 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
   if(o.about){const b=v.querySelector('.s-sheet>.b');v.querySelector('.s-sheet').classList.add('s-setw');if(o.dark!==false&&!b.querySelector('.s-darkrow'))b.insertAdjacentHTML('beforeend',S.darkRow());if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());v.querySelector('.s-sheet').insertAdjacentHTML('beforeend',S.about());
     /* 1.18.0 (user 2026-12-11): the keyboard shortcuts are a tab of the Settings window: «عام | اختصارات» in its header */
-    /* 1.19.1: an app may add its own tabs between «عام» and «اختصارات»: settings({tabs:[{v:'rules', t:'القواعد', body:html}]});
+    /* 1.19.1: an app may add its own tabs between «عام» and «اختصارات»: settings({tabs:[{v:'rules', t:'القواعد', body:html, wide:true}]}); wide (1.19.2, optional) widens the window to 840 px while that tab is open;
        each tab is its own [data-pane]; the last tab used is remembered (as in every card with tabs) */
     const xt=(o.tabs||[]).filter(x=>x&&x.v&&x.v!=='gen'&&x.v!=='keys'),hasK=KEYS_FN&&o.keys!==false;
-    if(hasK||xt.length){const sh=v.querySelector('.s-sheet');sh.id='s-settings';
+    if(hasK||xt.length){const sh=v.querySelector('.s-sheet');sh.id='s-settings';const wd=xt.filter(x=>x.wide).map(x=>x.v);if(wd.length)sh.dataset.wide=wd.join(',');
       const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
       xt.forEach(x=>b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="'+esc(x.v)+'" hidden>'+(x.body||'')+'</div>'));
       if(hasK)b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');

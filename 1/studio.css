@@ -464,3 +464,6 @@ button.s-cd{cursor:pointer}
 .s-sheet>.s-about>.v{flex:none;margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.45}
 .s-sheet>.s-about>.v>*{unicode-bidi:isolate;direction:ltr}
 .s-sheet>.s-about>.v>*{white-space:nowrap}
+
+/* 1.19.2 (optional, user approval 2026-12-11): a Settings tab marked wide shows the window at up to 840 px; other tabs stay 480 px */
+.s-sheet.s-wide{width:min(840px,100%)}
