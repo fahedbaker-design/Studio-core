@@ -7,9 +7,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.3 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.2 | 4.18.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -27,6 +27,14 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ### 2026-12-11: core 1.19.3 (Claude, Studio-core thread)
 - Tabs (`.s-tabs`, also in Settings): equal space around the word on every side (6 px; 4 px in a card header so three tabs, «+» and ≡ fit 264 px). Rule 18: the one panel sits on the start side (`.s-ts`: right in Arabic, left in English).
+
+### 2026-12-11: Marks 2.9.1 (Claude, Marks thread; Marks PR 10, deployed)
+- Narrow screens (e.g. iPad portrait): when the tabs don't fit at their own widths, they show icons only with a tooltip (`data-tip`); the chosen tab keeps its name (user 2026-12-11). Wide screens unchanged.
+
+### 2026-12-11: Grade 4.18.0 on core 1.19.2 (Claude, Grade thread; Grade PR 17)
+- Edit windows are core `Studio.sheet` with `onSave`/`del` (draft until «حفظ»): «إعدادات التمرين» (name, from, course, section, Marks column, criteria, quick values, instruction items, reference), «إعدادات المساق» (name + presets), new course, new chip. Delete is the core two-step button in the footer.
+- Field names inside the fields (`.s-field>.k`); one panel with plain `.s-tabs` and `.sp` before «+» ≡.
+- Backup and restore moved from the exercise window to the ≡ menu («نسخة احتياطية…», «استعادة نسخة…»).
 
 ### 2026-12-11: core 1.19.2 (Claude, Studio-core thread)
 - Fix: menus (`.s-pop`, z 80) now open above windows (`.s-veil`, z 70), e.g. Studio.select inside a sheet. A native `<select>` inside `.s-field` has no browser frame.
@@ -141,6 +149,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
 - `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
 - README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
+
+### 2026-12-11: Check 2.11.0 (Claude, Check thread; Check PR 12, merged)
+- Core 1.19.2. Settings «عام | القواعد | اختصارات» (user chose option C): عام = keep + thresholds; القواعد (wide tab) = lists and weights as cards in two columns, «تعديل» opens an onSave window. Course settings use onSave/del. Written in src/p_set.js.
 
 ### 2026-12-11: Check 2.10.0 (Claude, Check thread; Check PR 11, merged)
 - Core 1.18.1 (rule 18): Properties column has its own top «الخصائص | الطلاب» · ≡ (≡ opens Settings directly); students list moved to the «الطلاب» tab; Navigator keeps the tree + open assignment; «+» after the course name.
