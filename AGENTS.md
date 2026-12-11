@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.18.1 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.11.0 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.13.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.17.0 | 2.7.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
@@ -55,6 +55,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ### 2026-12-10: core 1.17.1, GitHub key row (Claude, Studio-core thread)
 - `Studio.keyRow()`: GitHub logo (icon `github`, from Lucide 0.400 — Lucide dropped brand icons later), «مفتاح GitHub», one button at the end: «ربط», or green «مربوط» with a tick when linked (still opens the key window). Nothing to change in the apps beyond `?v=1.17.1`.
+
+### 2026-12-11: Grade 4.12.0 + 4.13.0 on core 1.18.1 (Claude, Grade thread; Grade PR 12, includes closed PR 11)
+- Rule 17: language and theme items gone from ≡; shortcuts given once via `Studio.init({keys:KEYS})`, `?` opens the Settings «اختصارات» tab; local shortcuts window removed.
+- Rule 18: Navigator top = «Grade» + «+»; Properties top = tabs «التصحيح | الطلاب» + ≡. Students list (filters, sections, prev / next, images) moved to `#stBody` [data-pane=st] (`renderSt`); grading pane starts with the student's name and undo · redo | flag.
+- Core note: `.s-top>.s-tabs` buttons don't stretch to fill the bar (core styling, not changed in Grade).
 
 ### 2026-12-11: Grade 4.11.0 (Claude, Grade thread; Grade PR 10)
 - «سحب من مودل» opens as a core `Studio.sheet` (code field, «نسخ», steps, ✕) instead of `moodle-pull.html` in a new window (no way back in the installed app). Bookmarklet and `moodle-pull.js` unchanged; an assistant uses it with their own Moodle login, no key.
