@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.18.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.13.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.17.0 | 2.7.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: Marks 2.8.1 on core 1.18.1 (Claude, Marks thread; Marks PR 8, deployed)
+- Rules 17–19: language, dark mode and shortcuts (`Studio.init({keys})`) in Settings; ≡ (last in the top bar, which also spans the Properties pane) shows the Google profile picture and holds the account (email, sign out) and «الإعدادات»; the account row left Settings. «+» sits right before the eye.
 
 ### 2026-12-11: core 1.18.1 (Claude, Studio-core thread)
 - The Settings window (`Studio.settings`) is a fixed square (height = width, `.s-setw`); its content scrolls inside.
