@@ -29,7 +29,8 @@ Read this first, then the README of the repo you are in. The design and wording 
 - The Settings window (`Studio.settings`) is a fixed square (height = width, `.s-setw`); its content scrolls inside.
 - New core row «الوضع الداكن» with a switch (`Studio.darkRow`, added above «اللغة» in every Settings window; `dark:false` leaves it out). `[data-s=theme]` buttons are hidden everywhere: remove the theme item from ≡ and bars.
 - `setRow`: ⓘ sits right after the label; key row shows «مفتاح GitHub» then the logo; end buttons share one width (96px) so they form one column.
-- Apps: load `?v=1.18.1` and drop their own theme controls.
+- Rule 18 (user 2026-12-11): ≡ moves to the end of the Properties card's top bar; the Navigator keeps only «+»; the students list (Grade, Check) becomes a Properties tab (`.s-top>.s-tabs` + `[data-pane]`, existing since 1.14.0). Core string `menu` added.
+- Apps: load `?v=1.18.1`, drop their own theme/language items (also from ≡ pop lists), move ≡ per rule 18.
 
 ### 2026-12-11: core 1.18.0, language and shortcuts in Settings (Claude, Studio-core thread)
 - README rule 17: `Studio.settings` adds «اللغة» (عربي | English) above the GitHub key row; when the app gave `Studio.init({keys})`, the Settings header becomes the tabs «عام | اختصارات» (user 07:49) and `Studio.keys()` opens that tab. `[data-s=lang]` buttons are hidden everywhere. Apps on `?v=1.18.0`: remove their own language button / menu item and their own shortcuts entry; pass the shortcut list to `Studio.init({keys})` (Organize: its `KEYS()`; drop `showKeys` and its menu item / «,» settings link).

@@ -20,7 +20,7 @@ const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const CORE_STR={
   undo:['تراجع','Undo'],undoD:['يلغي آخر تعديل · ⌘Z','Reverses the last change · ⌘Z'],
   redo:['إعادة','Redo'],redoD:['يعيد ما تراجعت عنه · ⇧⌘Z','Brings back what you undid · ⇧⌘Z'],
-  theme:['المظهر','Appearance'],dark:['الوضع الداكن','Dark mode'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
+  theme:['المظهر','Appearance'],menu:['القائمة','Menu'],dark:['الوضع الداكن','Dark mode'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
   lang:['اللغة','Language'],langD:['العربية أو الإنجليزية، لكل تطبيقات Studio','Arabic or English, for every Studio app'],
   notes:['ملاحظات التعديل','Notes for changes'],notesD:['اكتب ما تريد تغييره، فيصل إلى Claude عبر GitHub','Write what you want changed; it reaches Claude through GitHub'],
   hideUI:['إخفاء اللوحات','Hide panels'],hideUID:['مساحة العمل كاملة · ⌘\\','Full workspace · ⌘\\'],
