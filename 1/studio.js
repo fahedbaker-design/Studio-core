@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.16.0';
+S.coreVer='1.17.1';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -28,7 +28,7 @@ const CORE_STR={
   add:['إضافة','Add'],addD:['كل ما يمكن إضافته، في قائمة واحدة','Everything you can add, in one menu'],
   secAdd:['إضافة','Add'],secDel:['إزالة','Remove'],
   rename:['تسمية','Rename'],
-  ghKey:['مفتاح GitHub','GitHub key'],ghKeyK:['المفتاح','Key'],ghLinked:['مربوط','Linked'],ghNotLinked:['غير مربوط','Not linked'],ghRemoved:['حُذف المفتاح','Key removed'],
+  ghKey:['مفتاح GitHub','GitHub key'],ghChange:['تغيير','Change'],ghLink:['ربط','Link'],ghLinkT:['ربط','Link'],ghLinkTD:['يربط التطبيق بـ GitHub بمفتاحك','Links the app to GitHub with your key'],ghLinkedT:['مربوط','Linked'],ghLinkedTD:['التطبيق مربوط بـ GitHub. اضغط لتغيير المفتاح أو حذفه','The app is linked to GitHub. Tap to change or remove the key'],infoL:['شرح','Explanation'],ghKeyK:['المفتاح','Key'],ghLinked:['مربوط','Linked'],ghNotLinked:['غير مربوط','Not linked'],ghRemoved:['حُذف المفتاح','Key removed'],
   ghKeyHint:['مفتاح واحد لكل تطبيقات Studio: الملاحظات، وصندوق Claude، وما تتبادله التطبيقات.','One key for every Studio app: notes, the Claude inbox, and what the apps share.'],
   secShow:['إظهار','Show'],secShowD:['يُظهر ما في الحقل','Shows what is in the field'],secHide:['إخفاء','Hide'],secHideD:['يُخفي ما في الحقل بدوائر','Hides what is in the field'],
   secCopy:['نسخ','Copy'],secCopyD:['ينسخ ما في الحقل','Copies what is in the field'],secCopied:['نُسخ','Copied'],
@@ -54,6 +54,7 @@ S.tip=k=>{const d=STR[k+'D']||CORE_STR[k+'D'];return S.t(k)+'|'+(d?S.t(k+'D'):''
 /* fill [data-t] text, [data-tk] tooltips (name|what it does) and aria-labels */
 S.apply=function(root){root=root||document;
   if(root.querySelectorAll)$$('.s-field>input[type=password]:not([data-plain])',root).forEach(i=>S.secret(i));
+  if(root.querySelectorAll)$$('[data-s=secopt]:not(.s-switch)',root).forEach(b=>{const sec=b.closest('.s-sec');swSet(b,!(sec&&sec.classList.contains('opt')))});
   $$('[data-t]',root).forEach(e=>{e.textContent=S.t(e.dataset.t)});
   $$('[data-tk]',root).forEach(e=>{e.dataset.tip=S.tip(e.dataset.tk);e.setAttribute('aria-label',S.t(e.dataset.tk))});
   $$('[data-ph]',root).forEach(e=>{e.placeholder=S.t(e.dataset.ph)})};
@@ -118,6 +119,10 @@ document.addEventListener('click',e=>{
   if(c){const card=c.closest('.s-card');S.fold(card,!card.classList.contains('min'),true);return}
   const sf=e.target.closest&&e.target.closest('[data-s=secfold]');
   if(sf){const sec=sf.closest('.s-sec');S.foldSec(sec,!sec.classList.contains('min'));return}
+  const inf=e.target.closest&&e.target.closest('.s-inf[data-info]');
+  if(inf){e.stopPropagation();if(infEl&&infEl._for===inf){infClose();return}S.infShow(inf);infEl._for=inf;return}
+  const sw=e.target.closest&&e.target.closest('.s-switch:not([data-s])');
+  if(sw&&!sw.disabled){const on=!sw.classList.contains('on');swSet(sw,on);sw.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:on}}));return}
   const so=e.target.closest&&e.target.closest('[data-s=secopt]');
   if(so){const sec=so.closest('.s-sec');S.secOpt(sec,sec.classList.contains('opt'),true);return}
   const sb=e.target.closest&&e.target.closest('.s-seg>button,.s-tabs>button');
@@ -141,10 +146,10 @@ S.foldSec=function(sec,min){const card=sec.closest('.s-card,.s-wcard')||sec.pare
   if(!min&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
   const k=sec.dataset.sec;if(k){SECS[k]=min?1:0;try{localStorage.setItem(SECK,JSON.stringify(SECS))}catch(_){}}};
 /* 1.14.0: optional section. on=true opens it (the app fills in a value), false closes it to its title row.
-   A press on «+» / «−» fires 'studio:secopt' on the section with detail {on}; the app adds or removes the value there.
+   1.17.0: its button is the switch at the end of the title row (user 2026-12-10). A press fires 'studio:secopt' on the section with detail {on}; the app adds or removes the value there.
    The state follows the data (the app sets it when it draws), so it is not remembered. */
 S.secOpt=function(sec,on,fire){const card=sec.closest('.s-card,.s-wcard,.s-sheet')||sec.parentElement;
-  S.morph(card,()=>{sec.classList.toggle('opt',!on);$$('[data-s=secopt]',sec).forEach(b=>{b.dataset.ic=on?'minus':'plus';b.dataset.tk=on?'secDel':'secAdd'});fillIcons(sec);S.apply(sec)},{fade:false});
+  S.morph(card,()=>{sec.classList.toggle('opt',!on);$$('[data-s=secopt]',sec).forEach(b=>swSet(b,on));S.apply(sec)},{fade:false});
   if(on&&motionOK())$$(':scope>:not(.s-st)',sec).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));
   if(fire)sec.dispatchEvent(new CustomEvent('studio:secopt',{bubbles:true,detail:{on:!!on}}))};
 /* 1.14.0: tabs inside one card: the chosen tab shows its [data-pane]; remembered per card id */
@@ -260,6 +265,24 @@ S.secret=function(inp){if(!inp||inp.dataset.secret)return inp;inp.dataset.secret
     let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(_){try{const t=inp.type;inp.type='text';inp.select();ok=document.execCommand('copy');inp.type=t;inp.setSelectionRange(0,0)}catch(__){}}
     if(ok){cp.dataset.ic='check';fillIcons(f);S.toast(S.t('secCopied'));setTimeout(()=>{cp.dataset.ic='copy';fillIcons(f)},1500)}});
   fillIcons(f);tips();return inp};
+/* 1.17.0: the switch (user 2026-12-10): one on/off setting = a switch at the end of its title row, never a two-choice «متوقف | مفعّل».
+   Studio.sw(on, attrs) → HTML; Studio.setSw(el, on); a tap toggles it and fires 'change' with detail.value = true / false.
+   A section's optional switch ([data-s=secopt]) is the same switch and also opens / folds the section. */
+const swSet=(b,on)=>{b.classList.add('s-switch');b.classList.remove('s-btn');delete b.dataset.ic;delete b.dataset.icDone;$$(':scope>svg',b).forEach(x=>x.remove());
+  b.classList.toggle('on',!!on);b.setAttribute('role','switch');b.setAttribute('aria-checked',on?'true':'false')};
+S.sw=(on,attrs)=>'<button type="button" class="s-switch'+(on?' on':'')+'" role="switch" aria-checked="'+(on?'true':'false')+'"'+(attrs?' '+attrs:'')+'></button>';
+S.setSw=(el,on)=>swSet(el,on);
+/* 1.17.0: the ⓘ button and its bubble, one for every app (Organize and Marks had their own). Studio.inf(text) → HTML. */
+S.inf=t=>'<button type="button" class="s-inf" data-info="'+esc(t)+'" aria-label="'+esc(S.t('infoL'))+'">'+S.ic('info')+'</button>';
+let infEl=null;const infClose=()=>{if(infEl){infEl.remove();infEl=null}};
+S.infShow=function(btn){infClose();const d=document.createElement('div');d.className='s-tip s-infob';d.textContent=btn.dataset.info||'';document.body.appendChild(d);infEl=d;
+  const r=btn.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight;let y=r.bottom+6;if(y+h>innerHeight-8)y=r.top-h-6;
+  d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=Math.max(8,y)+'px'};
+document.addEventListener('pointerdown',e=>{if(infEl&&!(e.target.closest&&e.target.closest('.s-inf')))infClose()},true);
+addEventListener('scroll',infClose,true);
+/* 1.17.0: a settings row (user 2026-12-10): the label (and its ⓘ) at the start, its value right after it, the actions at the far end.
+   Studio.setRow({label, info, value, end}) → HTML; end is the HTML of the buttons. */
+S.setRow=o=>'<div class="s-set"><span class="l">'+esc(o.label||'')+'</span>'+(o.info?S.inf(o.info):'')+(o.value!=null&&o.value!==''?'<span class="v">'+esc(o.value)+'</span>':'')+'<span class="sp"></span>'+(o.end||'')+'</div>';
 S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));seg.dataset.value=v};
 
 /* ---------- pop-up menu ---------- */
@@ -333,7 +356,8 @@ let lastSet=null;
 /* 1.16.0: the GitHub key, the same in every app (user rule 2026-12-10, as in Organize): ≡ → الإعدادات → «مفتاح GitHub» at the bottom of
    the settings window (added by Studio.settings; key:false to leave it out) → a small window with the one key field (eye + copy, rule 11).
    Studio.keyRow() = that row; Studio.ghKey({back, hint, onSave}) = that window. The key is kept in studio-gh for every app on the site. */
-S.keyRow=()=>'<div class="s-list s-keyrow"><button class="s-li" data-s="ghkey">'+S.ic('lock-keyhole')+'<span class="l">'+esc(S.t('ghKey'))+'</span><span class="n">'+esc(S.t(S.gh().token?'ghLinked':'ghNotLinked'))+'</span></button></div>';
+/* 1.17.1 (user 2026-12-10): the GitHub logo, the name, and one button at the end: «ربط» when no key; green «مربوط» when linked (a tap still opens the key window, to change or remove it) */
+S.keyRow=()=>{const on=!!S.gh().token;return '<div class="s-set s-keyrow">'+S.ic('github')+'<span class="l">'+esc(S.t('ghKey'))+'</span><span class="sp"></span><button type="button" class="s-btn w s-link'+(on?' ok':'')+'" data-s="ghkey" data-tk="'+(on?'ghLinkedT':'ghLinkT')+'">'+(on?S.ic('check'):'')+'<span>'+esc(S.t(on?'ghLinked':'ghLink'))+'</span></button></div>'};
 S.ghKey=function(o){o=o||{};const g=S.gh();
   return S.sheet({back:o.back,title:S.t('ghKey'),body:'<div class="s-hint">'+esc(o.hint||S.t('ghKeyHint'))+'</div><label class="s-field"><span class="k">'+esc(S.t('ghKeyK'))+'</span><input id="s-gT" type="password" data-key autocapitalize="off" autocomplete="off" dir="ltr" placeholder="github_pat_…" value="'+esc(g.token||'')+'"></label>',
     foot:'<span class="sp"></span><button class="s-btn w dark" id="s-gOk">'+esc(S.t('save'))+'</button><button class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>',
@@ -519,7 +543,7 @@ S.init=function(o){o=o||{};APP=o.app||'Studio';VER=o.ver||'';STR=o.strings||{};o
   $$('.s-card[id]').forEach(c=>{let v=null;try{v=localStorage.getItem('studio-card-'+c.id)}catch(_){}const port=innerHeight>innerWidth;
     const min=v!=null?v==='1':(c.dataset.fold==='portrait'&&port);c.classList.toggle('min',min);$$('[data-s=collapse]',c).forEach(b=>{b.dataset.ic='chevron-up';b.dataset.tk=min?'expand':'collapse'})});
   $$('[data-s=hideui]').forEach(b=>{b.dataset.ic='maximize';b.dataset.tk='hideUI'});
-  $$('[data-s=secopt]').forEach(b=>{const on=!b.closest('.s-sec').classList.contains('opt');b.dataset.ic=on?'minus':'plus';b.dataset.tk=on?'secDel':'secAdd'});
+  $$('[data-s=secopt]').forEach(b=>swSet(b,!b.closest('.s-sec').classList.contains('opt')));
   $$('.s-top>.s-tabs').forEach(t=>{const c=t.closest('.s-card,.s-wcard');if(c&&$('[data-pane]',c))S.tab(c)});
   fillIcons();S.setTheme(UI.theme);S.setLang(UI.lang);inited=true;
   if(o.sw)S.registerSW(o.sw);

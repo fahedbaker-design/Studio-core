@@ -6,11 +6,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.16.0 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.16.0 | 4.9.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.16.0 | 2.8.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.15.0 | 2.5.1 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.16.0 | 3.3.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.17.1 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.10.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.17.0 | 2.8.1 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.16.0 | 2.6.0 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -25,6 +25,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ## Handoff log (newest first)
 
+### 2026-12-10: Organize 3.3.1 on core 1.17.0 (Claude, Organize thread; Organize PR 5, merged)
+- Settings: ⓘ is `Studio.inf`; the hijri date is a `Studio.sw` switch at the end of its title row (the ±1 offset hides when off); the GitHub key is a `Studio.setRow` «مفتاح GitHub · مربوط» with one button «تغيير / ربط» (Organize keeps its own key window, `key:false`). Rule 15 needed nothing.
+
 ### 2026-12-10: Organize 3.3.0 on core 1.16.0 (Claude, Organize thread; Organize PR 4, merged)
 - «اليوم» redesigned by the user (mockup https://claude.ai/artifact/VqnWreYn1qfnQTv6Dtkq1u, board «تجربة: الصورة كاملة»): the picture fills the view; day number (start) and clock (end) in the sky; greeting + load and the wisdom above one glass card with three equal parts: month (hours per day in neutral greys, dot = day has a note, tap chooses the day) · chosen day (late items, schedule, «ملاحظة» opens that day's note) · upcoming milestones (strips in the category colour, red when behind plan). The note box left «اليوم».
 - «شهر» tab removed (month lives in «اليوم»). Top bar grouped with `.s-vsep` (rule 14); «تحديث من Claude» moved into ≡. 3.2.2 (no change-notes entry in ≡) is included. Organize keeps its own GitHub key row (`Studio.settings({key:false})`).
@@ -33,6 +36,23 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: Organize 3.2.0 (Claude, Organize thread; Organize PR 2, merged)
 - The «اليوم» head is a picture at its own 3:2, fully shown; date, clock, greeting, hijri date and wisdom sit in its sky. Six images from the user in `scene/` (dawn · morning · noon · afternoon · sunset · night, WebP ~125 KB total, in the `sw.js` cache), chosen by the hour; sunrise and sunset follow the date (near Gaza). Fade on change. Greeting «صباح الخير» from 3 to 12. Only one (green) set so far; per-season sets can follow with the same six names.
 - Superseded: the drawn SVG scene (user: the drawings did not fit).
+
+### 2026-12-10: core 1.17.1, GitHub key row (Claude, Studio-core thread)
+- `Studio.keyRow()`: GitHub logo (icon `github`, from Lucide 0.400 — Lucide dropped brand icons later), «مفتاح GitHub», one button at the end: «ربط», or green «مربوط» with a tick when linked (still opens the key window). Nothing to change in the apps beyond `?v=1.17.1`.
+
+### 2026-12-10: Grade 4.10.0 on core 1.17.0 (Claude, Grade thread; Grade PR 9)
+- `?v=1.17.0`. Settings «الرسم بالإصبع» is `Studio.setRow` + ⓘ + `Studio.sw`; the «next student» and export «grades below image» checkboxes are switches; ⓘ is `Studio.inf` (local `.inf` / `.bub` / handler removed).
+
+### 2026-12-10: core 1.17.0, settings windows (Claude, Studio-core thread)
+- README rule 16 from the user's marked-up Marks screenshots: `Studio.sw` switch (replaces «متوقف | مفعّل» and the «+ / −» of optional sections), `Studio.inf` ⓘ bubble (apps drop their own `.inf` / `INF`), `Studio.setRow` settings row (label + ⓘ + value at the start, buttons at the end), key row with its button at the end, one line under a window's header and full-width section lines. Apps: move to `?v=1.17.0`, replace two-choice on/off segments with `Studio.sw`, use `Studio.inf` / `Studio.setRow`, and drop the account e-mail from `Studio.info` where «الحساب» shows it (Marks).
+
+### 2026-12-10: core 1.16.1, one icon stroke (Claude, Studio-core thread)
+- README rule 15: no heavier icons (the `--swb` rule is gone; `--swb` = `--sw` for older CSS). `.s-name` has no background (hover only). Marks drops its local override when it moves to `?v=1.16.1`.
+
+### 2026-12-10: Marks 2.6.0 on core 1.16.0 (Claude, Marks thread; Marks PR 6, deployed)
+- Rule 14: top bar view · show (search, columns) | edit (undo, redo, lock) | + ≡ with two `.s-vsep`.
+- Rule 12: the inline key field left Settings; the core «مفتاح GitHub» row opens `Studio.ghKey({back, hint, onSave})` with Marks' hint (Marks catches the row's click to pass them; core's `data-s=ghkey` takes no hint/onSave, a core option for that would be cleaner). After saving, Marks re-checks marks-bus and Organize.
+
 ### 2026-12-10: Grade 4.9.0 (Claude, Grade thread; Grade PR 8, merged)
 - Core `?v=1.16.0`. GitHub key only in Settings (rule 12): the send dialog lost its key field; without a key a toast opens `Studio.ghKey`. «ملاحظات التعديل» removed from ≡ (rule 13). Sample course removed (`addDemo`, `?sample`); old sample data (`ex.demo`) is deleted on load. Top bars (rule 14): Navigator «Grade · + ≡»; Properties has a divider between undo/redo and the review flag.
 
@@ -58,6 +78,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
 - `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
 - README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
+
+### 2026-12-11: Check 2.8.1 (Claude, Check thread; Check PR 9, merged)
+- Core 1.17.0 (rules 15–16): keep-submissions and next-student are switch rows (Studio.setRow + Studio.sw); ⓘ is Studio.inf; key row is the core's «… · مربوط · تغيير».
 
 ### 2026-12-10: Check 2.8.0 (Claude, Check thread; Check PR 8, merged)
 - Core 1.16.0. GitHub key only in ≡ → الإعدادات (keyRow/ghKey, rule 12); Navigator shows a hint, send dialog has no key field. No sample and no notes (rule 13); an old sample course is dropped at start. Top bar (rule 14): panel · course … ↑ ↓ | + ≡.
