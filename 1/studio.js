@@ -375,7 +375,7 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   if(o.modal)v.dataset.modal='1';
   /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
-  if(o.about){const b=v.querySelector('.s-sheet>.b');v.querySelector('.s-sheet').classList.add('s-setw');if(o.dark!==false&&!b.querySelector('.s-darkrow'))b.insertAdjacentHTML('beforeend',S.darkRow());if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());
+  if(o.about){const b=v.querySelector('.s-sheet>.b');v.querySelector('.s-sheet').classList.add('s-setw');if(o.dark!==false&&!b.querySelector('.s-darkrow'))b.insertAdjacentHTML('beforeend',S.darkRow());if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('afterend',S.about());
     /* 1.18.0 (user 2026-12-11): the keyboard shortcuts are a tab of the Settings window: «عام | اختصارات» in its header */
     if(KEYS_FN&&o.keys!==false){const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
       b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');
@@ -400,7 +400,7 @@ let KEYS_FN=null,KEYS_NOTE='';
 S.darkRow=()=>S.setRow({label:S.t('dark'),end:S.sw(UI.theme==='dark','class-x')}).replace('class="s-set"','class="s-set s-darkrow"').replace('class="s-switch','class="s-switch s-darksw').replace(' class-x','');
 document.addEventListener('change',e=>{const w=e.target.closest&&e.target.closest('.s-darksw');if(w)S.setTheme(e.detail.value?'dark':'light')});
 S.langRow=()=>S.setRow({label:S.t('lang'),end:'<div class="s-seg s-langseg"><button data-v="ar" class="'+(UI.lang!=='en'?'on':'')+'">عربي</button><button data-v="en" class="'+(UI.lang==='en'?'on':'')+'">English</button></div>'}).replace('class="s-set"','class="s-set s-langrow"');
-S.keysBody=o=>{o=o||{};const L=(o.list||KEYS_FN&&KEYS_FN()||[]);return '<div class="s-hint">'+esc(o.note||KEYS_NOTE||S.t('keysNote'))+'</div><div class="s-keys">'+L.map(([k,n])=>'<span class="k">'+esc(k)+'</span><span>'+esc(n)+'</span>').join('')+'</div>'};
+S.keysBody=o=>{o=o||{};const L=(o.list||KEYS_FN&&KEYS_FN()||[]);return '<div class="s-hint">'+esc(o.note||KEYS_NOTE||S.t('keysNote'))+'</div><div class="s-keys">'+L.map(([k,n])=>'<div class="r"><span class="k">'+esc(k)+'</span><span>'+esc(n)+'</span></div>').join('')+'</div>'};
 /* the shortcuts on their own (e.g. a ⌘/ key): opens Settings on its «اختصارات» tab */
 S.keys=function(){if(!lastSet&&!KEYS_FN)return;const sh=S.settings(lastSet||{});const s2=$('.s-sheet');if(s2)S.tab(s2,'keys');return sh};
 document.addEventListener('change',e=>{const g=e.target.closest&&e.target.closest('.s-langseg');if(!g)return;S.setLang(e.detail.value)});
@@ -427,7 +427,9 @@ S.toast=function(msg,actions,ms){$$('.s-toast').forEach(x=>x.remove());clearTime
 let APP='',VER='',INFO=[];
 S.info=function(lines){INFO=(lines||[]).filter(Boolean).map(String);$$('#s-info,#s-ver').forEach(x=>{x.hidden=true});
   const a=$('.s-veil .s-about');if(a)a.outerHTML=S.about()};
-S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><b>'+esc(APP+' '+VER)+'</b>'+INFO.map(l=>'<span>'+esc(l)+'</span>').join('')+'<span>'+esc(S.t('coreV')+' '+S.coreVer)+'</span></div>'};
+/* 1.19.0 (user 2026-12-11, all apps): the app, its version and Studio Core sit at the bottom of the Settings window, under one line,
+   in two lines at most: «App 4.13 · Studio Core 1.19.0», then the app's own info (Studio.info) on one line. */
+S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><span><b>'+esc(APP+' '+VER)+'</b> · '+esc(S.t('coreV')+' '+S.coreVer)+'</span>'+(INFO.length?'<span class="i">'+INFO.map(l=>'<bdi>'+esc(l)+'</bdi>').join(' · ')+'</span>':'')+'</div>'};
 
 /* ---------- tooltips: hover 0.4 s (mouse), or long press 0.5 s (finger, Pencil) without running the button ---------- */
 (function(){let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;

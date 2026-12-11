@@ -263,7 +263,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* ---- 1.11.0: about block at the bottom of the settings window: app + version, file info, core version ---- */
 .s-about{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:var(--p);border-top:1px solid var(--line);font-size:var(--fs);color:var(--ink3);font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
-.s-about>b{font-weight:600;color:var(--ink2)}
+.s-about b{font-weight:600;color:var(--ink2)}
 .s-about>span{text-box:trim-both cap alphabetic}
 /* ---- old info box (kept for older app CSS; hidden on screen since 1.11.0) ---- */
 .s-info{display:flex;flex-direction:column;gap:1px;font-size:var(--fx);color:var(--ink3);pointer-events:none;line-height:1.45;font-variant-numeric:tabular-nums;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--canvas) 85%,transparent)}
@@ -443,14 +443,21 @@ button.s-cd{cursor:pointer}
 /* 1.18.0: language and shortcuts in Settings; language buttons elsewhere are hidden (user 2026-12-11) */
 [data-s=lang],[data-s=theme]{display:none!important}
 .s-langseg{width:160px}
-.s-keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
-.s-keys>.k{font-variant-numeric:tabular-nums;direction:ltr;font-weight:600;font-size:var(--fs);background:var(--btn);border-radius:4px;padding:3px 8px;justify-self:start;white-space:nowrap}
+.s-keys{columns:2;column-gap:16px}   /* 1.19.0: shortcuts flow down two columns */
+.s-keys>.r{display:flex;align-items:center;gap:8px;break-inside:avoid;margin-bottom:6px;min-width:0}
+.s-keys>.r>span:last-child{min-width:0}
+.s-keys .k{font-variant-numeric:tabular-nums;direction:ltr;font-weight:600;font-size:var(--fs);background:var(--btn);border-radius:4px;padding:3px 8px;justify-self:start;white-space:nowrap}
 .s-sheet>.s-top>.s-tabs{padding-inline:6px}
 .s-sheet>.b>.s-pane{display:flex;flex-direction:column;gap:var(--g)}
 .s-sheet>.b>.s-pane>.s-sec{margin-inline:calc(-1 * var(--p))}
 .s-sheet>.b>.s-pane>.s-sec:first-child{border-top:0;margin-top:calc(-1 * var(--p))}
 .s-sheet>.b>.s-pane>.s-about{margin-inline:calc(-1 * var(--p));padding-inline:var(--p)}
 /* 1.18.1 (user 2026-12-11): the Settings window keeps one size, a square as tall as it is wide, whatever the tab; its content scrolls inside */
-.s-sheet.s-setw{aspect-ratio:1/1;max-height:100%}
+.s-sheet.s-setw{max-height:100%}   /* 1.19.0: height follows the content (no fixed square) */
 .s-sheet.s-setw>.b{flex:1;min-height:0;overflow:auto;scrollbar-width:none}
 .s-sheet.s-setw>.b::-webkit-scrollbar{display:none}
+
+/* 1.19.0: the about lines are the Settings window's footer: one line above them, and from that line to the window's bottom edge the
+   same height as the header (--t row + padding = 48 px); two lines at most */
+.s-sheet>.s-about{flex:none;margin:0;border-top:1px solid var(--line)!important;min-height:49px;padding:6px var(--p);justify-content:center;gap:0}
+.s-sheet>.s-about>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-box:none;line-height:1.45}

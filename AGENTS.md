@@ -28,6 +28,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-11: core 1.19.0 (Claude, Studio-core thread)
 - Rule 20: edit windows. `Studio.sheet({title, body, onSave, del})` gives the window's name in the header with no ✕, and a fixed footer: «حذف …» with a trash icon (two-step: «تأكيد الحذف») at the start, «إلغاء» «حفظ» at the end. Modal; nothing is kept until «حفظ». The GitHub key window uses it. Workspace and table edits keep autosaving.
 - ⓘ right after a section title (`.s-st>.n + .s-inf`). Every window (edit windows and Settings) keeps only the line under its header (a folded section keeps its line). Field names go inside the field (`.s-field>.k`), never above it (user 2026-12-11; Marks, Grade, Check follow).
+- Settings window: height follows content (the 1.18.1 square is gone); app · version · Studio Core are its footer (line above, 48 px to the bottom, ≤ 2 lines); shortcuts in two vertical columns.
 - Rule 18 rewritten (user 2026-12-11): Navigator and Properties are one card with plain `.s-tabs` at the top (gray background behind the chosen tab, no segmented frame), then «+» and ≡. Only `.s-seg.s-tabs` stretches to fill.
 - Apps: load `?v=1.19.0`; move every item window (course, exercise, column…) to `onSave`/`del`, title = window name, drop local ✕/save/delete buttons; put import/export in the top bar, not in the window.
 
