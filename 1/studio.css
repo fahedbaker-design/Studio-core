@@ -126,6 +126,8 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-st{display:flex;align-items:center;gap:2px;min-height:var(--c);margin-block:-4px}
 .s-st>.n{flex:1;min-width:0;font-weight:600;font-size:var(--fs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-st>.n.big{font-size:var(--f)}
+.s-st>.n:has(+.s-inf){flex:0 1 auto}   /* 1.19.0: ⓘ always right after its text */
+.s-st>.n+.s-inf{margin-inline:4px auto}
 .s-st .s-btn{background:transparent}
 .s-title{flex:1;min-width:0;font-weight:600;padding-inline:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* layout inside a section: two equal columns + a narrow side column for one extra icon */
@@ -159,6 +161,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* ---- fields ---- */
 .s-field{height:var(--c);min-width:0;background:var(--btn);border-radius:var(--rb);display:flex;align-items:center;gap:6px;padding-inline:8px;border:1px solid transparent}
+.s-sec>.s-field,.s-sheet>.b>.s-field{flex:none}   /* a field on its own row keeps its height */
 .s-field:focus-within{background:var(--card);border-color:var(--acc);outline:0}
 .s-field>.k{font-size:var(--fs);color:var(--ink3);flex:none;min-width:12px;display:flex;align-items:center}
 .s-field>.k svg.i{width:14px;height:14px}
@@ -235,6 +238,17 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sheet>.s-top{border-bottom:1px solid var(--line)}
 .s-sheet>.b{padding:var(--p);overflow:auto;display:flex;flex-direction:column;gap:var(--g)}
 .s-sheet>.f{padding:0 var(--p) var(--p);display:flex;gap:var(--g);justify-content:flex-end;flex-wrap:wrap}
+/* 1.19.0: edit window — fixed footer: delete (start side) · sp · «إلغاء» «حفظ» (end side) */
+.s-sheet.s-edit>.f{flex:none;justify-content:flex-start;align-items:center;padding:var(--p)}
+/* user 2026-12-11 (all windows: edit windows and Settings): the only line is the one under the window's header; sections are not
+   cut apart by lines — a section gets its line only while folded */
+.s-sheet .s-sec:not(.min):not(.opt){border-top:0}
+.s-sheet .s-sec:not(.min):not(.opt)+.s-sec.min,.s-sheet .s-sec.min+.s-sec,.s-sheet .s-sec.opt+.s-sec{border-top:1px solid var(--line)}
+.s-sheet .s-about{border-top:0}
+.s-sheet>.b>.s-sec:not(.min):not(.opt),.s-sheet>.b>.s-pane>.s-sec:not(.min):not(.opt){padding-bottom:0}   /* no line: the gap between sections is compressed instead */
+.s-sheet.s-edit>.f>.sp{flex:1}
+.s-sheet.s-edit>.f>.s-btn{min-width:96px;justify-content:center}
+.s-btn.s-del.sure{background:var(--bad);color:#fff}
 
 /* ---- tooltip: name | what it does ---- */
 .s-tip{position:fixed;z-index:90;max-width:min(260px,90vw);background:var(--menu);color:var(--menuink);border-radius:8px;padding:10px;font-size:var(--fx);line-height:1.5;pointer-events:none;unicode-bidi:plaintext;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22)}
@@ -249,7 +263,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 
 /* ---- 1.11.0: about block at the bottom of the settings window: app + version, file info, core version ---- */
 .s-about{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:var(--p);border-top:1px solid var(--line);font-size:var(--fs);color:var(--ink3);font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
-.s-about>b{font-weight:600;color:var(--ink2)}
+.s-about b{font-weight:600;color:var(--ink2)}
 .s-about>span{text-box:trim-both cap alphabetic}
 /* ---- old info box (kept for older app CSS; hidden on screen since 1.11.0) ---- */
 .s-info{display:flex;flex-direction:column;gap:1px;font-size:var(--fx);color:var(--ink3);pointer-events:none;line-height:1.45;font-variant-numeric:tabular-nums;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--canvas) 85%,transparent)}
@@ -320,8 +334,10 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sec.opt>.s-st>.n{color:var(--ink2)}
 /* ---- 1.14.0: tabs inside one card. Two cards on the same side become one card with .s-tabs in its .s-top;
    each tab's content is [data-pane=<value>] inside the card, and only the chosen one shows. ---- */
-.s-top>.s-tabs{flex:1;padding-inline:6px}
-.s-top>.s-tabs>button{flex:1;min-width:0}   /* 1.18.1: tabs in a card header fill the bar */
+.s-top>.s-tabs{flex:0 1 auto;padding-inline:0}
+.s-top>.s-tabs>button{padding:0 4px;font-size:var(--fs);flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* 1.19.0: three tabs, «+» and ≡ fit the 264 px panel in Arabic and English; a longer word shrinks with … */
+.s-top>.s-seg.s-tabs{flex:1;padding-inline:6px}
+.s-top>.s-seg.s-tabs>button{flex:1;min-width:0}   /* 1.18.1: a segmented tab bar fills the card header; plain .s-tabs (rule 18) keep their own width */
 .s-top~[data-pane]>.s-sec:first-child:not(.lined){border-top:0;padding-top:2px}
 /* ---- 1.2: motion ---- */
 [data-s=collapse] svg.i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
@@ -427,14 +443,24 @@ button.s-cd{cursor:pointer}
 /* 1.18.0: language and shortcuts in Settings; language buttons elsewhere are hidden (user 2026-12-11) */
 [data-s=lang],[data-s=theme]{display:none!important}
 .s-langseg{width:160px}
-.s-keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
-.s-keys>.k{font-variant-numeric:tabular-nums;direction:ltr;font-weight:600;font-size:var(--fs);background:var(--btn);border-radius:4px;padding:3px 8px;justify-self:start;white-space:nowrap}
+.s-keys{columns:2;column-gap:16px}   /* 1.19.0: shortcuts flow down two columns */
+.s-keys>.r{display:flex;align-items:center;gap:8px;break-inside:avoid;margin-bottom:6px;min-width:0}
+.s-keys>.r>span:last-child{min-width:0}
+.s-keys .k{font-variant-numeric:tabular-nums;direction:ltr;font-weight:600;font-size:var(--fs);background:var(--btn);border-radius:4px;padding:3px 8px;justify-self:start;white-space:nowrap}
 .s-sheet>.s-top>.s-tabs{padding-inline:6px}
 .s-sheet>.b>.s-pane{display:flex;flex-direction:column;gap:var(--g)}
 .s-sheet>.b>.s-pane>.s-sec{margin-inline:calc(-1 * var(--p))}
 .s-sheet>.b>.s-pane>.s-sec:first-child{border-top:0;margin-top:calc(-1 * var(--p))}
 .s-sheet>.b>.s-pane>.s-about{margin-inline:calc(-1 * var(--p));padding-inline:var(--p)}
 /* 1.18.1 (user 2026-12-11): the Settings window keeps one size, a square as tall as it is wide, whatever the tab; its content scrolls inside */
-.s-sheet.s-setw{aspect-ratio:1/1;max-height:100%}
+.s-sheet.s-setw{max-height:100%}   /* 1.19.0: height follows the content (no fixed square) */
 .s-sheet.s-setw>.b{flex:1;min-height:0;overflow:auto;scrollbar-width:none}
 .s-sheet.s-setw>.b::-webkit-scrollbar{display:none}
+
+/* 1.19.0: the about lines are the Settings window's footer: one line above them, and from that line to the window's bottom edge the
+   same height as the header (--t row + padding = 48 px); two lines at most */
+.s-sheet>.s-about{flex:none;margin:0;border-top:1px solid var(--line)!important;min-height:49px;padding:6px var(--p);flex-direction:row;align-items:center;justify-content:space-between;gap:16px;unicode-bidi:normal}
+.s-sheet>.s-about>.i{flex:1;min-width:0;text-align:start;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.s-sheet>.s-about>.v{flex:none;margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.45}
+.s-sheet>.s-about>.v>*{unicode-bidi:isolate;direction:ltr}
+.s-sheet>.s-about>.v>*{white-space:nowrap}

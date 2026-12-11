@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.18.1 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.0 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
@@ -24,6 +24,13 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: core 1.19.0 (Claude, Studio-core thread)
+- Rule 20: edit windows. `Studio.sheet({title, body, onSave, del})` gives the window's name in the header with no ✕, and a fixed footer: «حذف …» with a trash icon (two-step: «تأكيد الحذف») at the start, «إلغاء» «حفظ» at the end. Modal; nothing is kept until «حفظ». The GitHub key window uses it. Workspace and table edits keep autosaving.
+- ⓘ right after a section title (`.s-st>.n + .s-inf`). Every window (edit windows and Settings) keeps only the line under its header (a folded section keeps its line). Field names go inside the field (`.s-field>.k`), never above it (user 2026-12-11; Marks, Grade, Check follow).
+- Settings window: height follows content (the 1.18.1 square is gone); app · version · Studio Core are its footer (line above, 48 px to the bottom, ≤ 2 lines); shortcuts in two vertical columns.
+- Rule 18 rewritten (user 2026-12-11): Navigator and Properties are one card with plain `.s-tabs` at the top (gray background behind the chosen tab, no segmented frame), then «+» and ≡. Only `.s-seg.s-tabs` stretches to fill.
+- Apps: load `?v=1.19.0`; move every item window (course, exercise, column…) to `onSave`/`del`, title = window name, drop local ✕/save/delete buttons; put import/export in the top bar, not in the window.
 
 ### 2026-12-11: Organize 3.3.2 → 3.3.3 on core 1.18.1 (Claude, Organize thread; Organize PR 6, merged)
 - Rule 17: language and dark mode are the core rows `Studio.darkRow()` · `Studio.langRow()`, placed by Organize just above its own GitHub key row (`Studio.settings({key:false, lang:false, dark:false})`); its own «العربية | English» and «فاتح | داكن» are gone. Shortcuts: `Studio.init({keys:()=>KEYS()})`; ? opens Settings on «اختصارات»; the shortcuts entry left ≡ and Settings.
