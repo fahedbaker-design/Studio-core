@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.18.0';
+S.coreVer='1.18.1';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -20,7 +20,7 @@ const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const CORE_STR={
   undo:['تراجع','Undo'],undoD:['يلغي آخر تعديل · ⌘Z','Reverses the last change · ⌘Z'],
   redo:['إعادة','Redo'],redoD:['يعيد ما تراجعت عنه · ⇧⌘Z','Brings back what you undid · ⇧⌘Z'],
-  theme:['المظهر','Appearance'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
+  theme:['المظهر','Appearance'],menu:['القائمة','Menu'],dark:['الوضع الداكن','Dark mode'],themeD:['فاتح أو داكن، لكل تطبيقات Studio','Light or dark, for every Studio app'],
   lang:['اللغة','Language'],langD:['العربية أو الإنجليزية، لكل تطبيقات Studio','Arabic or English, for every Studio app'],
   notes:['ملاحظات التعديل','Notes for changes'],notesD:['اكتب ما تريد تغييره، فيصل إلى Claude عبر GitHub','Write what you want changed; it reaches Claude through GitHub'],
   hideUI:['إخفاء اللوحات','Hide panels'],hideUID:['مساحة العمل كاملة · ⌘\\','Full workspace · ⌘\\'],
@@ -69,7 +69,7 @@ S.icons=fillIcons;
 let onLang=null,onTheme=null;
 S.setLang=function(l){UI.lang=l==='en'?'en':'ar';saveUI();const h=document.documentElement;h.lang=UI.lang;h.dir=UI.lang==='en'?'ltr':'rtl';
   S.apply();themeBtns();if(onLang)onLang(UI.lang)};
-const themeBtns=()=>$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});
+const themeBtns=()=>{$$('[data-s=theme]').forEach(b=>{b.dataset.ic=UI.theme==='dark'?'sun':'moon';fillIcons(b.parentElement)});$$('.s-darksw').forEach(b=>swSet(b,UI.theme==='dark'))};
 let inited=false;
 S.setTheme=function(t){const was=UI.theme;UI.theme=t==='dark'?'dark':'light';saveUI();document.documentElement.dataset.theme=UI.theme;
 
@@ -288,7 +288,27 @@ S.seg=(seg,v)=>{$$(':scope>button',seg).forEach(b=>b.classList.toggle('on',b.dat
 
 /* ---------- pop-up menu ---------- */
 let popEl=null,popClose=null;
-S.closePop=function(){if(popEl){popEl.remove();popEl=null;const f=popClose;popClose=null;if(f)f()}};
+let popArr=null,popAt=null,popShut={el:null,t:0};
+S.closePop=function(){if(popArr){popArr.remove();popArr=null}if(popAt){popAt.classList.remove('s-popon');popAt=null}
+  if(popEl){popEl.remove();popEl=null;const f=popClose;popClose=null;if(f)f()}};
+/* 1.18.1 (user 2026-12-11, all apps): every dark menu opens from its button with an arrow that points at it; the button stays marked
+   (.s-popon, black like a chosen button) while its menu is open, and a second press of it closes the menu. The menu stays inside the
+   window with the outer side margin (--m); it is centred on its button when there is room, and the arrow follows the button when it is not. */
+const popPlace=function(p,at,o){o=o||{};const M=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||12,G=10,R=16,W=innerWidth,H=innerHeight,w=p.offsetWidth,h=p.offsetHeight;
+  let x,y,dir,ax=0,ay=0;
+  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();
+    if(o.side){const rtl=document.documentElement.dir==='rtl';x=rtl?r.left-w-G:r.right+G;if(x<M||x+w>W-M)x=rtl?r.right+G:r.left-w-G;y=r.top+r.height/2-h/2;ay=r.top+r.height/2;dir=x>=r.right?'l':'r'}
+    else{ax=r.left+r.width/2;x=ax-w/2;const below=r.bottom+G,above=r.top-h-G;
+      if(o.above){y=above;dir='d';if(y<M){y=below;dir='u'}}else{y=below;dir='u';if(y+h>H-M&&above>=M){y=above;dir='d'}}}
+    if(at.matches&&at.matches('.s-btn,.s-abtn')){at.classList.add('s-popon');popAt=at}}
+  else{ax=at.x;x=ax-w/2;y=at.y-h-G;dir='d';if(y<M){y=at.y+G;dir='u'}}
+  x=Math.max(M,Math.min(W-w-M,x));y=Math.max(M,Math.min(H-h-M,y));p.style.left=x+'px';p.style.top=y+'px';
+  const a=document.createElement('i');a.className='s-parr';
+  if(dir==='u'||dir==='d'){a.style.left=Math.max(x+R,Math.min(x+w-R,ax))+'px';a.style.top=(dir==='u'?y:y+h)+'px'}
+  else{a.style.top=Math.max(y+R,Math.min(y+h-R,ay))+'px';a.style.left=(dir==='l'?x:x+w)+'px'}
+  document.body.appendChild(a);popArr=a};
+/* the press that closed a menu on its own button must not open it again */
+addEventListener('click',e=>{if(popShut.el&&Date.now()-popShut.t<600&&popShut.el.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}popShut.el=null},true);
 /* at: an element (menu opens below/beside it) or {x,y}; items: [{ic,t,kbd,on,bad,act}] or '-' for a divider; opt.h = horizontal strip */
 /* ---------- colours for items (calendars, tasks, layers): the seven iPad colours, plus any custom hex ---------- */
 S.palette=[['red','#e84136','أحمر','Red'],['orange','#ee9234','برتقالي','Orange'],['yellow','#f8d34a','أصفر','Yellow'],['green','#abe68a','أخضر','Green'],
@@ -310,14 +330,10 @@ S.pop=function(at,items,opt){opt=opt||{};S.closePop();const p=document.createEle
     b.innerHTML=(it.sw?'<i class="sw" style="background:'+esc(it.sw)+'"></i>':'')+(it.ic?S.ic(it.ic):'')+'<span class="l">'+esc(it.t)+'</span>'+(it.kbd&&!opt.h?'<span class="kbd">'+esc(it.kbd)+'</span>':'');
     b.onclick=ev=>{ev.stopPropagation();S.closePop();if(it.act)it.act()};p.appendChild(b)});
   document.body.appendChild(p);popEl=p;popClose=opt.onClose||null;
-  let w=p.offsetWidth,h=p.offsetHeight,x,y;const W=innerWidth,H=innerHeight;
-  if(at&&at.getBoundingClientRect&&opt.match){const r0=at.getBoundingClientRect();p.style.minWidth=r0.width+'px';p.style.maxWidth=Math.max(r0.width,320)+'px';w=p.offsetWidth;h=p.offsetHeight}
-  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=document.documentElement.dir==='rtl'?r.right-w:r.left;y=r.bottom+6;if(y+h>H-8)y=r.top-h-6;
-    if(opt.side){x=document.documentElement.dir==='rtl'?r.left-w-6:r.right+6;y=r.top}}
-  else{x=at.x-w/2;y=at.y-h-14;if(y<8)y=at.y+14}
-  p.style.left=Math.max(8,Math.min(W-w-8,x))+'px';p.style.top=Math.max(8,Math.min(H-h-8,y))+'px';
+  if(at&&at.getBoundingClientRect&&opt.match){const r0=at.getBoundingClientRect();p.style.minWidth=r0.width+'px';p.style.maxWidth=Math.max(r0.width,320)+'px'}
+  popPlace(p,at,{side:opt.side});
   const first=p.querySelector('button');if(first&&opt.focus)first.focus();return p};
-document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target))S.closePop()},true);
+document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target)){const a=popAt;S.closePop();if(a&&a.contains(e.target))popShut={el:a,t:Date.now()}}},true);
 
 /* select field: <button class="s-sel" data-sel="key"> — the app gives the list through S.select(btn, items, value, onPick) */
 /* 1.11.0 tool options (user rule 2026-12-09): colours, line widths and similar choices of a tool open in a pop-up from the tool's
@@ -333,9 +349,7 @@ S.toolPop=function(at,groups,onPick){S.closePop();const p=document.createElement
       b.onclick=ev=>{ev.stopPropagation();g.v=it.v;$$(':scope>button',r).forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-checked',o)});if(onPick)onPick(g.k,it.v)};
       r.appendChild(b)});p.appendChild(r)});
   document.body.appendChild(p);popEl=p;popClose=null;
-  const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight;let x=8,y=8;
-  if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();x=r.left+r.width/2-w/2;y=r.top-h-8;if(y<8)y=r.bottom+8}
-  p.style.left=Math.max(8,Math.min(W-w-8,x))+'px';p.style.top=Math.max(8,Math.min(H-h-8,y))+'px';return p};
+  popPlace(p,at,{above:true});return p};
 /* the tool button shows its current colour as a small dot */
 S.toolDot=function(btn,color){if(!btn)return;let d=btn.querySelector('.s-cdot');if(!d){d=document.createElement('i');d.className='s-cdot';btn.appendChild(d)}d.style.background=S.color(color)};
 
@@ -350,7 +364,7 @@ S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.class
   if(o.modal)v.dataset.modal='1';
   /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
   v.addEventListener('click',e=>{if((e.target===v&&!o.modal)||e.target.closest('[data-x]')){S.closeSheet();/* 1.12.0: a window opened from Settings goes back to Settings */const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()}});
-  if(o.about){const b=v.querySelector('.s-sheet>.b');if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());
+  if(o.about){const b=v.querySelector('.s-sheet>.b');v.querySelector('.s-sheet').classList.add('s-setw');if(o.dark!==false&&!b.querySelector('.s-darkrow'))b.insertAdjacentHTML('beforeend',S.darkRow());if(o.lang!==false&&!b.querySelector('.s-langrow'))b.insertAdjacentHTML('beforeend',S.langRow());if(o.key!==false&&!b.querySelector('[data-s=ghkey]'))b.insertAdjacentHTML('beforeend',S.keyRow());b.insertAdjacentHTML('beforeend',S.about());
     /* 1.18.0 (user 2026-12-11): the keyboard shortcuts are a tab of the Settings window: «عام | اختصارات» in its header */
     if(KEYS_FN&&o.keys!==false){const gen=document.createElement('div');gen.dataset.pane='gen';gen.className='s-pane';while(b.firstChild)gen.appendChild(b.firstChild);b.appendChild(gen);
       b.insertAdjacentHTML('beforeend','<div class="s-pane" data-pane="keys" hidden>'+S.keysBody()+'</div>');
@@ -365,7 +379,7 @@ let lastSet=null;
    the settings window (added by Studio.settings; key:false to leave it out) → a small window with the one key field (eye + copy, rule 11).
    Studio.keyRow() = that row; Studio.ghKey({back, hint, onSave}) = that window. The key is kept in studio-gh for every app on the site. */
 /* 1.17.1 (user 2026-12-10): the GitHub logo, the name, and one button at the end: «ربط» when no key; green «مربوط» when linked (a tap still opens the key window, to change or remove it) */
-S.keyRow=()=>{const on=!!S.gh().token;return '<div class="s-set s-keyrow">'+S.ic('github')+'<span class="l">'+esc(S.t('ghKey'))+'</span><span class="sp"></span><button type="button" class="s-btn w s-link'+(on?' ok':'')+'" data-s="ghkey" data-tk="'+(on?'ghLinkedT':'ghLinkT')+'">'+(on?S.ic('check'):'')+'<span>'+esc(S.t(on?'ghLinked':'ghLink'))+'</span></button></div>'};
+S.keyRow=()=>{const on=!!S.gh().token;return '<div class="s-set s-keyrow"><span class="l">'+esc(S.t('ghKey'))+'</span>'+S.ic('github')+'<span class="sp"></span><button type="button" class="s-btn w s-link'+(on?' ok':'')+'" data-s="ghkey" data-tk="'+(on?'ghLinkedT':'ghLinkT')+'">'+(on?S.ic('check'):'')+'<span>'+esc(S.t(on?'ghLinked':'ghLink'))+'</span></button></div>'};
 S.ghKey=function(o){o=o||{};const g=S.gh();
   return S.sheet({back:o.back,title:S.t('ghKey'),body:'<div class="s-hint">'+esc(o.hint||S.t('ghKeyHint'))+'</div><label class="s-field"><span class="k">'+esc(S.t('ghKeyK'))+'</span><input id="s-gT" type="password" data-key autocapitalize="off" autocomplete="off" dir="ltr" placeholder="github_pat_…" value="'+esc(g.token||'')+'"></label>',
     foot:'<span class="sp"></span><button class="s-btn w dark" id="s-gOk">'+esc(S.t('save'))+'</button><button class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>',
@@ -374,6 +388,8 @@ S.ghKey=function(o){o=o||{};const g=S.gh();
 /* 1.18.0 (user 2026-12-11, all apps): the language and the keyboard shortcuts live in the app's main Settings window, as rows above
    the GitHub key — not as separate buttons in a bar or a menu. Studio.init({keys:()=>[[keys, what], …]}) gives the app's shortcuts. */
 let KEYS_FN=null,KEYS_NOTE='';
+S.darkRow=()=>S.setRow({label:S.t('dark'),end:S.sw(UI.theme==='dark','class-x')}).replace('class="s-set"','class="s-set s-darkrow"').replace('class="s-switch','class="s-switch s-darksw').replace(' class-x','');
+document.addEventListener('change',e=>{const w=e.target.closest&&e.target.closest('.s-darksw');if(w)S.setTheme(e.detail.value?'dark':'light')});
 S.langRow=()=>S.setRow({label:S.t('lang'),end:'<div class="s-seg s-langseg"><button data-v="ar" class="'+(UI.lang!=='en'?'on':'')+'">عربي</button><button data-v="en" class="'+(UI.lang==='en'?'on':'')+'">English</button></div>'}).replace('class="s-set"','class="s-set s-langrow"');
 S.keysBody=o=>{o=o||{};const L=(o.list||KEYS_FN&&KEYS_FN()||[]);return '<div class="s-hint">'+esc(o.note||KEYS_NOTE||S.t('keysNote'))+'</div><div class="s-keys">'+L.map(([k,n])=>'<span class="k">'+esc(k)+'</span><span>'+esc(n)+'</span>').join('')+'</div>'};
 /* the shortcuts on their own (e.g. a ⌘/ key): opens Settings on its «اختصارات» tab */
