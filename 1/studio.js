@@ -428,8 +428,8 @@ let APP='',VER='',INFO=[];
 S.info=function(lines){INFO=(lines||[]).filter(Boolean).map(String);$$('#s-info,#s-ver').forEach(x=>{x.hidden=true});
   const a=$('.s-veil .s-about');if(a)a.outerHTML=S.about()};
 /* 1.19.0 (user 2026-12-11, all apps): the app, its version and Studio Core sit at the bottom of the Settings window, under one line,
-   in two lines at most: «App 4.13 · Studio Core 1.19.0», then the app's own info (Studio.info) on one line. */
-S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><span><b>'+esc(APP+' '+VER)+'</b> · '+esc(S.t('coreV')+' '+S.coreVer)+'</span>'+(INFO.length?'<span class="i">'+INFO.map(l=>'<bdi>'+esc(l)+'</bdi>').join(' · ')+'</span>':'')+'</div>'};
+   two lines at most: the app, its version and Studio Core on the left (aligned left), the app's own info (Studio.info) on the right (aligned right, up to two lines). */
+S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><div class="i">'+INFO.map(l=>'<bdi>'+esc(l)+'</bdi>').join(' · ')+'</div><div class="v"><b>'+esc(APP+' '+VER)+'</b><span>'+esc(S.t('coreV')+' '+S.coreVer)+'</span></div></div>'};
 
 /* ---------- tooltips: hover 0.4 s (mouse), or long press 0.5 s (finger, Pencil) without running the button ---------- */
 (function(){let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;

@@ -459,5 +459,7 @@ button.s-cd{cursor:pointer}
 
 /* 1.19.0: the about lines are the Settings window's footer: one line above them, and from that line to the window's bottom edge the
    same height as the header (--t row + padding = 48 px); two lines at most */
-.s-sheet>.s-about{flex:none;margin:0;border-top:1px solid var(--line)!important;min-height:49px;padding:6px var(--p);justify-content:center;gap:0}
-.s-sheet>.s-about>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-box:none;line-height:1.45}
+.s-sheet>.s-about{flex:none;margin:0;border-top:1px solid var(--line)!important;min-height:49px;padding:6px var(--p);flex-direction:row;align-items:center;justify-content:space-between;gap:16px;unicode-bidi:normal}
+.s-sheet>.s-about>.i{flex:1;min-width:0;text-align:start;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.s-sheet>.s-about>.v{flex:none;display:flex;flex-direction:column;align-items:flex-start;line-height:1.45;direction:ltr;text-align:left}
+.s-sheet>.s-about>.v>*{white-space:nowrap}
