@@ -238,7 +238,10 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sheet>.b{padding:var(--p);overflow:auto;display:flex;flex-direction:column;gap:var(--g)}
 .s-sheet>.f{padding:0 var(--p) var(--p);display:flex;gap:var(--g);justify-content:flex-end;flex-wrap:wrap}
 /* 1.19.0: edit window — fixed footer: delete (start side) · sp · «إلغاء» «حفظ» (end side) */
-.s-sheet.s-edit>.f{flex:none;justify-content:flex-start;align-items:center;padding:var(--p);border-top:1px solid var(--line)}
+.s-sheet.s-edit>.f{flex:none;justify-content:flex-start;align-items:center;padding:var(--p)}
+/* user 2026-12-11: in an edit window the only line is the one under its header; a section gets its line only while folded */
+.s-sheet.s-edit .s-sec:not(.min):not(.opt){border-top:0}
+.s-sheet.s-edit .s-sec:not(.min):not(.opt)+.s-sec.min,.s-sheet.s-edit .s-sec.min+.s-sec,.s-sheet.s-edit .s-sec.opt+.s-sec{border-top:1px solid var(--line)}
 .s-sheet.s-edit>.f>.sp{flex:1}
 .s-sheet.s-edit>.f>.s-btn{min-width:96px;justify-content:center}
 .s-btn.s-del.sure{background:var(--bad);color:#fff}
