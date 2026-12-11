@@ -7,10 +7,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.0 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.17.0 | 4.11.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.0 | 2.9.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.17.0 | 2.7.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.17.0 | 3.3.1 |
+| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.13.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
+| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.18.1 | 2.8.1 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.18.1 | 3.3.3 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -29,6 +29,13 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Rule 20: edit windows. `Studio.sheet({title, body, onSave, del})` gives the window's name in the header with no ✕, and a fixed footer: «حذف …» with a trash icon (two-step: «تأكيد الحذف») at the start, «إلغاء» «حفظ» at the end. Modal; nothing is kept until «حفظ». The GitHub key window uses it. Workspace and table edits keep autosaving.
 - ⓘ right after a section title (`.s-st>.n + .s-inf`).
 - Apps: load `?v=1.19.0`; move every item window (course, exercise, column…) to `onSave`/`del`, title = window name, drop local ✕/save/delete buttons; put import/export in the top bar, not in the window.
+
+### 2026-12-11: Organize 3.3.2 → 3.3.3 on core 1.18.1 (Claude, Organize thread; Organize PR 6, merged)
+- Rule 17: language and dark mode are the core rows `Studio.darkRow()` · `Studio.langRow()`, placed by Organize just above its own GitHub key row (`Studio.settings({key:false, lang:false, dark:false})`); its own «العربية | English» and «فاتح | داكن» are gone. Shortcuts: `Studio.init({keys:()=>KEYS()})`; ? opens Settings on «اختصارات»; the shortcuts entry left ≡ and Settings.
+- Rule 18: ≡ stays at the end of the top bar; Organize's properties pane opens on demand inside the one card and has no `.s-top` of its own.
+
+### 2026-12-11: Marks 2.8.1 on core 1.18.1 (Claude, Marks thread; Marks PR 8, deployed)
+- Rules 17–19: language, dark mode and shortcuts (`Studio.init({keys})`) in Settings; ≡ (last in the top bar, which also spans the Properties pane) shows the Google profile picture and holds the account (email, sign out) and «الإعدادات»; the account row left Settings. «+» sits right before the eye.
 
 ### 2026-12-11: core 1.18.1 (Claude, Studio-core thread)
 - The Settings window (`Studio.settings`) is a fixed square (height = width, `.s-setw`); its content scrolls inside.
@@ -60,6 +67,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 ### 2026-12-10: core 1.17.1, GitHub key row (Claude, Studio-core thread)
 - `Studio.keyRow()`: GitHub logo (icon `github`, from Lucide 0.400 — Lucide dropped brand icons later), «مفتاح GitHub», one button at the end: «ربط», or green «مربوط» with a tick when linked (still opens the key window). Nothing to change in the apps beyond `?v=1.17.1`.
+
+### 2026-12-11: Grade 4.12.0 + 4.13.0 on core 1.18.1 (Claude, Grade thread; Grade PR 12, includes closed PR 11)
+- Rule 17: language and theme items gone from ≡; shortcuts given once via `Studio.init({keys:KEYS})`, `?` opens the Settings «اختصارات» tab; local shortcuts window removed.
+- Rule 18: Navigator top = «Grade» + «+»; Properties top = tabs «التصحيح | الطلاب» + ≡. Students list (filters, sections, prev / next, images) moved to `#stBody` [data-pane=st] (`renderSt`); grading pane starts with the student's name and undo · redo | flag.
+- Core note: `.s-top>.s-tabs` buttons don't stretch to fill the bar (core styling, not changed in Grade).
 
 ### 2026-12-11: Grade 4.11.0 (Claude, Grade thread; Grade PR 10)
 - «سحب من مودل» opens as a core `Studio.sheet` (code field, «نسخ», steps, ✕) instead of `moodle-pull.html` in a new window (no way back in the installed app). Bookmarklet and `moodle-pull.js` unchanged; an assistant uses it with their own Moodle login, no key.
@@ -102,6 +114,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 ### 2026-12-10: core 1.15.0, secret fields (Claude, Studio-core thread)
 - `Studio.ghFile(path, repo)` / `Studio.ghPut(path, text, sha, msg, repo)`: optional repo, same owner and key; default `organize-inbox`. For Marks' private `marks-bus` repo (assistant marks).
 - README rule 11 + `Studio.secret`: every password field gets the eye (show / hide); keys and tokens (`data-key`) also get copy; `Studio.apply` adds them to every `.s-field>input[type=password]`, so the core's own GitHub key field in the notes window has them too. Apps: move to `?v=1.15.0`; a secret input that is not `.s-field>input[type=password]` should become one or call `Studio.secret`.
+
+### 2026-12-11: Check 2.10.0 (Claude, Check thread; Check PR 11, merged)
+- Core 1.18.1 (rule 18): Properties column has its own top «الخصائص | الطلاب» · ≡ (≡ opens Settings directly); students list moved to the «الطلاب» tab; Navigator keeps the tree + open assignment; «+» after the course name.
 
 ### 2026-12-11: Check 2.9.0 (Claude, Check thread; Check PR 10, merged)
 - Core 1.18.0 (rule 17): Settings is Studio.settings (base modal becomes its body, handlers in onOpen): «عام | اختصارات» tabs via Studio.init({keys}), language row, key row, about. ≡ = الإعدادات + المظهر; «?» opens the shortcuts tab.
