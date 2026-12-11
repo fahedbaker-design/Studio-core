@@ -165,6 +165,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-field:focus-within{background:var(--card);border-color:var(--acc);outline:0}
 .s-field>.k{font-size:var(--fs);color:var(--ink3);flex:none;min-width:12px;display:flex;align-items:center}
 .s-field>.k svg.i{width:14px;height:14px}
+.s-field>select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;padding:0;font:inherit;font-size:var(--f);color:inherit;cursor:pointer}   /* 1.19.2: a native select inside a field */
 .s-field>input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;padding:0;font-variant-numeric:tabular-nums;font-size:var(--f)}
 .s-field>.u{font-size:var(--fx);color:var(--ink3);flex:none}
 .s-text{width:100%;min-height:96px;border:1px solid transparent;border-radius:var(--rb);background:var(--btn);padding:8px 10px;outline:0;resize:vertical;font-size:var(--f);line-height:1.5}
@@ -214,10 +215,10 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-val>.v{font-weight:600;font-variant-numeric:tabular-nums}
 
 /* ---- pop-up menu (dark, floats over the workspace) ---- */
-.s-pop{position:fixed;z-index:60;background:var(--menu);color:var(--menuink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:1px;
+.s-pop{position:fixed;z-index:80;background:var(--menu);color:var(--menuink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:1px;
   box-shadow:0 10px 30px rgba(0,0,0,.28);min-width:180px;max-width:min(320px,calc(100vw - 2 * var(--m)));max-height:min(70dvh,calc(100dvh - 2 * var(--m)));overflow:auto}
 /* 1.18.1: the arrow of a menu (points at its button) and the button whose menu is open */
-.s-parr{position:fixed;z-index:61;width:14px;height:14px;background:var(--menu);border-radius:2px;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);animation:s-parr-in .16s ease}
+.s-parr{position:fixed;z-index:81;width:14px;height:14px;background:var(--menu);border-radius:2px;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);animation:s-parr-in .16s ease}
 @keyframes s-parr-in{from{opacity:0}}
 .s-btn.s-popon,.s-btn.s-popon:hover,.s-abtn.s-popon{background:var(--on);color:var(--onink)}
 .s-pop.h{flex-direction:row;min-width:0}
@@ -464,3 +465,6 @@ button.s-cd{cursor:pointer}
 .s-sheet>.s-about>.v{flex:none;margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.45}
 .s-sheet>.s-about>.v>*{unicode-bidi:isolate;direction:ltr}
 .s-sheet>.s-about>.v>*{white-space:nowrap}
+
+/* 1.19.2 (optional, user approval 2026-12-11): a Settings tab marked wide shows the window at up to 840 px; other tabs stay 480 px */
+.s-sheet.s-wide{width:min(840px,100%)}

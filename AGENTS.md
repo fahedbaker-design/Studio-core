@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.1 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.2 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.18.1 | 4.17.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.18.1 | 2.10.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.0 |
@@ -24,6 +24,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: core 1.19.2 (Claude, Studio-core thread)
+- Fix: menus (`.s-pop`, z 80) now open above windows (`.s-veil`, z 70), e.g. Studio.select inside a sheet. A native `<select>` inside `.s-field` has no browser frame.
+- Settings tab option `wide:true` → window `.s-wide` up to 840 px while that tab is open (Check «القواعد», user's choice ج). Other windows unchanged.
 
 ### 2026-12-11: Marks 2.9.0 on core 1.19.0 (Claude, Marks thread; Marks PR 9, deployed)
 - Course window = core edit window (`onSave`, `del`): «إعدادات المساق»; name · code; «توزيع الدرجات» rows grip · name (column/table icon) · weight % · type select · delete, «+ عمود» «+ جدول» under the name field; «المجموع 100% + 5% إضافي»; «درجة النجاح» field (always on); switches «متاح للمساعدين», «التعديل بالانحراف المعياري». All edits are a draft until «حفظ». Item kinds renamed «عمود تقييم» / «جدول تقييم». Institution/term fields and the students row left the window; «كشف طلاب» / «كشف الدرجات» are top-bar icons.
