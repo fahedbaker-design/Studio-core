@@ -412,3 +412,7 @@ button.s-cd{cursor:pointer}
 .s-sheet>.b>.s-sec{margin-inline:calc(-1 * var(--p))}
 .s-sheet>.b>.s-sec:first-child{border-top:0;margin-top:calc(-1 * var(--p))}
 .s-sheet>.b>.s-about{margin-inline:calc(-1 * var(--p));padding-inline:var(--p)}
+/* 1.17.1: the GitHub key button: «ربط», or green «مربوط» when linked */
+.s-btn.w.s-link.ok{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
+.s-btn.w.s-link.ok svg.i{width:14px;height:14px}
+.s-keyrow>svg.i{color:var(--ink)}
