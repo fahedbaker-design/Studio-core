@@ -126,6 +126,8 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-st{display:flex;align-items:center;gap:2px;min-height:var(--c);margin-block:-4px}
 .s-st>.n{flex:1;min-width:0;font-weight:600;font-size:var(--fs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-st>.n.big{font-size:var(--f)}
+.s-st>.n:has(+.s-inf){flex:0 1 auto}   /* 1.19.0: ⓘ always right after its text */
+.s-st>.n+.s-inf{margin-inline:4px auto}
 .s-st .s-btn{background:transparent}
 .s-title{flex:1;min-width:0;font-weight:600;padding-inline:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* layout inside a section: two equal columns + a narrow side column for one extra icon */
@@ -235,6 +237,11 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-sheet>.s-top{border-bottom:1px solid var(--line)}
 .s-sheet>.b{padding:var(--p);overflow:auto;display:flex;flex-direction:column;gap:var(--g)}
 .s-sheet>.f{padding:0 var(--p) var(--p);display:flex;gap:var(--g);justify-content:flex-end;flex-wrap:wrap}
+/* 1.19.0: edit window — fixed footer: delete (start side) · sp · «إلغاء» «حفظ» (end side) */
+.s-sheet.s-edit>.f{flex:none;justify-content:flex-start;align-items:center;padding:var(--p);border-top:1px solid var(--line)}
+.s-sheet.s-edit>.f>.sp{flex:1}
+.s-sheet.s-edit>.f>.s-btn{min-width:96px;justify-content:center}
+.s-btn.s-del.sure{background:var(--bad);color:#fff}
 
 /* ---- tooltip: name | what it does ---- */
 .s-tip{position:fixed;z-index:90;max-width:min(260px,90vw);background:var(--menu);color:var(--menuink);border-radius:8px;padding:10px;font-size:var(--fx);line-height:1.5;pointer-events:none;unicode-bidi:plaintext;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22)}

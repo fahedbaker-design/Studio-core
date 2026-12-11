@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.18.1';
+S.coreVer='1.19.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -42,7 +42,7 @@ const CORE_STR={
   nKey:['مفتاح GitHub','GitHub key'],nKeyD:['يُلصق مرة واحدة، ويعمل في كل تطبيقات Studio على هذا الموقع. نفس مفتاح Organize.','Paste once; it works in every Studio app on this site. Same key as Organize.'],
   nKeyOk:['المفتاح محفوظ','Key saved'],nNoKey:['بلا مفتاح: الملاحظات تبقى على الجهاز','No key: notes stay on this device'],
   nSending:['جارٍ الإرسال…','Sending…'],nSendOk:['وصلت الملاحظات إلى Claude','Notes reached Claude'],nSendBad:['تعذّر الإرسال، ستُرسل لاحقًا','Could not send; will retry later'],
-  nDel:['حذف','Delete'],nDelQ:['حذف هذه الملاحظة؟','Delete this note?'],save:['حفظ','Save'],
+  nDel:['حذف','Delete'],nDelQ:['حذف هذه الملاحظة؟','Delete this note?'],save:['حفظ','Save'],delSure:['تأكيد الحذف','Confirm delete'],
   about:['عن التطبيق','About'],settings:['الإعدادات','Settings'],coreV:['Studio Core','Studio Core'],
   color:['اللون','Colour'],width:['سماكة الخط','Line width'],
   newVer:['نسخة جديدة','New version'],update:['تحديث','Update'],later:['لاحقًا','Later']
@@ -358,8 +358,19 @@ S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it
 /* ---------- dialog ---------- */
 let veil=null;
 S.closeSheet=function(){if(veil){veil.remove();veil=null}};
+/* 1.19.0 (user 2026-12-11, all apps): a window that edits something is an edit window: sheet({title, body, onSave, del}).
+   Its header is the window's name (e.g. «إعدادات المساق»), never the item's name, and it has no ✕. Its fixed footer has, at the start
+   side, the delete button with a trash icon (del:{t:'حذف المساق', act}) — a first press asks «تأكيد الحذف», a second press deletes —
+   and at the end side «إلغاء» then «حفظ». Nothing in the window is kept until «حفظ»: onSave(sheet) runs, and returning false keeps the
+   window open. Edits in the workspace and in grading tables are not windows: they save themselves at once. */
 S.sheet=function(o){S.closeSheet();const v=document.createElement('div');v.className='s-veil';
-  v.innerHTML='<div class="s-sheet" role="dialog" aria-modal="true"><div class="s-top"><span class="s-title">'+esc(o.title||'')+'</span><button class="s-btn" data-x data-tk="close">'+S.ic('x')+'</button></div><div class="b">'+(o.body||'')+'</div>'+(o.foot?'<div class="f">'+o.foot+'</div>':'')+'</div>';
+  const ed=!!(o.onSave||o.del);if(ed)o.modal=true;
+  const foot=ed?(o.del?'<button type="button" class="s-btn w bad s-del">'+S.ic('trash-2')+'<span>'+esc(o.del.t||S.t('nDel'))+'</span></button>':'')+'<span class="sp"></span><button type="button" class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>'+(o.onSave?'<button type="button" class="s-btn w dark s-save">'+esc(S.t('save'))+'</button>':''):o.foot;
+  v.innerHTML='<div class="s-sheet'+(ed?' s-edit':'')+'" role="dialog" aria-modal="true"><div class="s-top"><span class="s-title">'+esc(o.title||'')+'</span>'+(ed?'':'<button class="s-btn" data-x data-tk="close">'+S.ic('x')+'</button>')+'</div><div class="b">'+(o.body||'')+'</div>'+(foot?'<div class="f">'+foot+'</div>':'')+'</div>';
+  if(ed){const sh=v.querySelector('.s-sheet'),sv=sh.querySelector('.s-save'),dl=sh.querySelector('.s-del');
+    if(sv)sv.onclick=()=>{if(o.onSave(sh)===false)return;S.closeSheet();const bk=o.back===true?S.backToSettings:o.back;if(bk)bk()};
+    if(dl){let armed=0;dl.onclick=()=>{if(Date.now()-armed<4000){S.closeSheet();o.del.act&&o.del.act();return}armed=Date.now();dl.classList.add('sure');dl.querySelector('span').textContent=S.t('delSure');
+      setTimeout(()=>{if(dl.isConnected&&Date.now()-armed>=4000){dl.classList.remove('sure');dl.querySelector('span').textContent=o.del.t||S.t('nDel')}},4050)}}}
   document.body.appendChild(v);veil=v;S.apply(v);fillIcons(v);
   if(o.modal)v.dataset.modal='1';
   /* 1.13.0: sheet({modal:true}) closes only with x / Cancel / Save — not with a tap outside or Esc */
@@ -382,9 +393,7 @@ let lastSet=null;
 S.keyRow=()=>{const on=!!S.gh().token;return '<div class="s-set s-keyrow"><span class="l">'+esc(S.t('ghKey'))+'</span>'+S.ic('github')+'<span class="sp"></span><button type="button" class="s-btn w s-link'+(on?' ok':'')+'" data-s="ghkey" data-tk="'+(on?'ghLinkedT':'ghLinkT')+'">'+(on?S.ic('check'):'')+'<span>'+esc(S.t(on?'ghLinked':'ghLink'))+'</span></button></div>'};
 S.ghKey=function(o){o=o||{};const g=S.gh();
   return S.sheet({back:o.back,title:S.t('ghKey'),body:'<div class="s-hint">'+esc(o.hint||S.t('ghKeyHint'))+'</div><label class="s-field"><span class="k">'+esc(S.t('ghKeyK'))+'</span><input id="s-gT" type="password" data-key autocapitalize="off" autocomplete="off" dir="ltr" placeholder="github_pat_…" value="'+esc(g.token||'')+'"></label>',
-    foot:'<span class="sp"></span><button class="s-btn w dark" id="s-gOk">'+esc(S.t('save'))+'</button><button class="s-btn w" data-x>'+esc(S.t('nCancel'))+'</button>',
-    onOpen:d=>{d.querySelector('#s-gOk').onclick=()=>{const v=d.querySelector('#s-gT').value.trim();S.setGh(v);if(o.onSave)o.onSave(v);S.toast(S.t(v?'nKeyOk':'ghRemoved'));
-      S.closeSheet();if(o.back)S.backToSettings();S.sendNotes&&S.sendNotes(true)}}})};
+    onSave:d=>{const v=d.querySelector('#s-gT').value.trim();S.setGh(v);if(o.onSave)o.onSave(v);S.toast(S.t(v?'nKeyOk':'ghRemoved'));S.sendNotes&&S.sendNotes(true)}})};
 /* 1.18.0 (user 2026-12-11, all apps): the language and the keyboard shortcuts live in the app's main Settings window, as rows above
    the GitHub key — not as separate buttons in a bar or a menu. Studio.init({keys:()=>[[keys, what], …]}) gives the app's shortcuts. */
 let KEYS_FN=null,KEYS_NOTE='';
