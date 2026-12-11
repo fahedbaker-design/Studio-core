@@ -26,7 +26,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 ## Handoff log (newest first)
 
 ### 2026-12-11: core 1.19.3 (Claude, Studio-core thread)
-- Tabs (`.s-tabs`, also in Settings): equal space around the word on every side (6 px; 4 px in a card header so three tabs, «+» and ≡ fit 264 px). Rule 18: the one panel sits on the start side (`.s-ts`: right in Arabic, left in English).
+- Tabs (`.s-tabs`, also in Settings): the space around the word looks equal on every side (6×10 px in Settings, 4×7 px in a card header, line-height 16); the tab group sits as far from the side as from the top. In English, Grade's three tabs fit 264 px with short words (Courses · Roster · Grade). Rule 18: the one panel sits on the start side (`.s-ts`: right in Arabic, left in English).
 
 ### 2026-12-11: Marks 2.9.1 (Claude, Marks thread; Marks PR 10, deployed)
 - Narrow screens (e.g. iPad portrait): when the tabs don't fit at their own widths, they show icons only with a tooltip (`data-tip`); the chosen tab keeps its name (user 2026-12-11). Wide screens unchanged.
