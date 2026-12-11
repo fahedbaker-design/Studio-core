@@ -7,13 +7,31 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.19.3 |
-| Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.3 | 4.21.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
-| Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.1 |
+| Grade *(app **Draw**)* | Draw: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.19.3 | 4.22.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.12.0 |
+| Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.19.0 | 2.10.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
-| marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
+| marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
-| Moodle | **Retired.** Its two files live on in Grade | — | — | — |
+| Moodle | **Retired.** Its two files live on in Draw (repo `Grade`) | — | — | — |
+
+## App names (user decision 2026-12-11)
+
+| New name | Was | What it is | Repo today |
+|---|---|---|---|
+| **Grade** | Marks | Grade sheet (table of marks), owner only | `Marks` |
+| **Draw** | Grade | Drawing and correcting plates from Moodle | `Grade` |
+| **Check** | — | Text PDF indicator | `Check` |
+| **Organize** | — | Calendar, tasks, notes | `Organize` |
+| **Design** | (planned «Draw») | Planned, not built | — |
+| **Build** | (planned 3D app) | Planned 3D app, not built | — |
+
+The handoff log below keeps the old names (history): before 2026-12-11 «Grade» there means Draw and «Marks» means Grade.
+
+### Renaming plan
+- **Step 1 (done 2026-12-11):** names the user sees only: titles, `manifest.webmanifest`, `Studio.init({app})`, UI text, READMEs, AGENTS.md, the deploy workflow name. Nothing that breaks: repos, URLs, Firebase project, storage keys (`marks-*`, `grade-bus`, `plates-*`), Grade's cache prefix (`marks-`), data files (`marks-index.json`, `marks-in.json`, `marks-bus`) and batch fields keep their names. Grade shows old batches `from:'Grade'` as «Draw».
+- **Step 2 (later, when the user chooses):** rename repo `Grade` → `Draw` first, then `Marks` → `Grade` (GitHub needs the name free). Before it, the user backs up Draw on the home screen (≡ → backup), because the URL moves from `…github.io/Grade/` to `…github.io/Draw/` and a home-screen app has its own storage; then re-add Draw to the home screen and restore. Send assistants the new Draw link (their fine-grained key is tied to the repo, not its name, so it keeps working). Update `../Grade/` paths, core links, project settings repo URLs, and the project instructions. Grade's Firebase URL (`marks-512a7`) cannot be renamed; a new Hosting site would mean signing in again and losing local settings, so keep it unless the user asks.
+- Recommended to keep for good: `marks-bus`, `marks-index.json`, `marks-in.json` («marks» = the marks themselves). Renaming them breaks assistants until they update.
 
 ## How things fit
 
@@ -24,6 +42,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-11: renaming step 1 (Claude, rename thread): Draw 4.22.0, Grade 2.10.0, Check 2.12.0
+- Shown names only (user decision): ex-Grade → **Draw** (repo `Grade`), ex-Marks → **Grade** (repo `Marks`). Titles, manifests, `Studio.init({app})`, UI text, docs, sw cache `draw-4.22.0` (Draw also clears old `grade-` caches). Repos, URLs, storage keys and data files unchanged; see «App names» above. Studio-core README app list updated; core code untouched. Organize unchanged (its mentions are history or the verb «Grade»).
 
 ### 2026-12-11: Grade 4.21.0 (Claude, Grade thread; Grade PR 19)
 - Faster pen while recording: during a stroke the finished strokes come from a cached copy (`INKC`), so a move draws only the stroke in hand; the video frame is drawn at the video rate (12/24 fps, not every screen refresh) over a cached plate.
