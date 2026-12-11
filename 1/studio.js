@@ -428,8 +428,8 @@ let APP='',VER='',INFO=[];
 S.info=function(lines){INFO=(lines||[]).filter(Boolean).map(String);$$('#s-info,#s-ver').forEach(x=>{x.hidden=true});
   const a=$('.s-veil .s-about');if(a)a.outerHTML=S.about()};
 /* 1.19.0 (user 2026-12-11, all apps): the app, its version and Studio Core sit at the bottom of the Settings window, under one line,
-   two lines at most: the app, its version and Studio Core on the left (aligned left), the app's own info (Studio.info) on the right (aligned right, up to two lines). */
-S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><div class="i">'+INFO.map(l=>'<bdi>'+esc(l)+'</bdi>').join(' · ')+'</div><div class="v"><b>'+esc(APP+' '+VER)+'</b><span>'+esc(S.t('coreV')+' '+S.coreVer)+'</span></div></div>'};
+   two lines on the left (aligned left): the app and its version, then Studio Core. Studio.info (file details) is not shown in Settings (user 2026-12-11): an app shows such details on its workspace. */
+S.about=function(){return '<div class="s-about" aria-label="'+esc(S.t('about'))+'"><div class="v"><b>'+esc(APP+' '+VER)+'</b><span>'+esc(S.t('coreV')+' '+S.coreVer)+'</span></div></div>'};
 
 /* ---------- tooltips: hover 0.4 s (mouse), or long press 0.5 s (finger, Pencil) without running the button ---------- */
 (function(){let hT=0,hFor=null,hPend=null,hLp=null,hEat=false;
