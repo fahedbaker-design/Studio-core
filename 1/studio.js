@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.20.2';
+S.coreVer='1.20.3';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -107,6 +107,8 @@ S.insets=function(){const r={top:0,bottom:0,start:0,end:0},W=innerWidth,H=innerH
     else if(f.matches('.s-ts')){rtl?(r.start=Math.max(r.start,right)):(r.start=Math.max(r.start,left))}
     else if(f.matches('.s-te')){rtl?(r.end=Math.max(r.end,left)):(r.end=Math.max(r.end,right))}
     else if(f.matches('.s-tc'))r.top=Math.max(r.top,b.bottom+12);
+    /* 1.20.3: a vertical toolbar covers its side, not the bottom */
+    else if(f.matches('.s-be')&&f.querySelector('.s-card.v')){rtl?(r.end=Math.max(r.end,left)):(r.end=Math.max(r.end,right))}
     else if(f.matches('.s-bc,.s-bs,.s-be'))r.bottom=Math.max(r.bottom,H-b.top+12)});
   return r};
 /* keep CSS variables --in-top/--in-bottom/--in-start/--in-end up to date on an element (e.g. a table's scroll box) */
@@ -297,6 +299,8 @@ S.closePop=function(){if(popArr){popArr.remove();popArr=null}if(popAt){popAt.cla
    window with the outer side margin (--m); it is centred on its button when there is room, and the arrow follows the button when it is not. */
 const popPlace=function(p,at,o){o=o||{};const M=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||12,G=10,R=16,W=innerWidth,H=innerHeight,w=p.offsetWidth,h=p.offsetHeight;
   let x,y,dir,ax=0,ay=0;
+  /* 1.20.3: a button in a vertical toolbar (.s-card.v) opens its menu beside the bar */
+  if(at&&at.closest&&at.closest('.s-card.v'))o.side=true;
   if(at&&at.getBoundingClientRect){const r=at.getBoundingClientRect();
     if(o.side){const rtl=document.documentElement.dir==='rtl';x=rtl?r.left-w-G:r.right+G;if(x<M||x+w>W-M)x=rtl?r.right+G:r.left-w-G;y=r.top+r.height/2-h/2;ay=r.top+r.height/2;dir=x>=r.right?'l':'r'}
     else{ax=r.left+r.width/2;x=ax-w/2;const below=r.bottom+G,above=r.top-h-G;
@@ -354,6 +358,19 @@ S.toolPop=function(at,groups,onPick){S.closePop();const p=document.createElement
 /* the tool button shows its current colour as a small dot */
 S.toolDot=function(btn,color){if(!btn)return;let d=btn.querySelector('.s-cdot');if(!d){d=document.createElement('i');d.className='s-cdot';btn.appendChild(d)}d.style.background=S.color(color)};
 
+/* 1.20.3 vertical toolbar (user 2026-12-12, Sketch): <div class="s-card v"> holds groups of buttons split by .s-vsep, in a float at the
+   bottom end (.s-be). S.vbar(card) lays it out: one column when it fits between the brand bar and the bottom margin, otherwise the
+   groups wrap into more columns; the last groups stay in the outer column, so the last button (hide panels) keeps the bottom corner. */
+S.vbar=function(card){if(!card)return;$$(':scope>.s-col',card).forEach(c=>{while(c.firstChild)card.insertBefore(c.firstChild,c);card.removeChild(c)});card.classList.remove('cols');
+  const cs=getComputedStyle(document.documentElement),px=k=>parseFloat(cs.getPropertyValue(k))||0;
+  const max=innerHeight-px('--sat')-($('.s-brand')?px('--brh'):px('--m'))-px('--mb');if(card.offsetHeight<=max)return;
+  const groups=[[]];[...card.children].forEach(x=>{if(x.classList.contains('s-vsep'))groups.push([]);else groups[groups.length-1].push(x)});
+  const btn=(card.querySelector('.s-btn')||{}).offsetHeight||40,gap=4,sep=13,lim=max-12,hOf=g=>g.length*(btn+gap)-gap;
+  const cols=[];let cur=[],h=0;
+  for(let i=groups.length-1;i>=0;i--){const g=groups[i],add=hOf(g)+(cur.length?sep+gap:0);if(cur.length&&h+add>lim){cols.unshift(cur);cur=[];h=0;cur.unshift(g);h=hOf(g)}else{cur.unshift(g);h+=add}}
+  cols.unshift(cur);card.textContent='';card.classList.add('cols');
+  cols.forEach(gs=>{const c=document.createElement('div');c.className='s-col';
+    gs.forEach((g,i)=>{if(i){const v=document.createElement('span');v.className='s-vsep';c.appendChild(v)}g.forEach(x=>c.appendChild(x))});card.appendChild(c)})};
 S.select=function(btn,items,value,onPick){S.pop(btn,items.map(it=>({t:it.t,sw:it.sw,ic:it.ic,on:String(it.v)===String(value),act:()=>onPick(it.v,it)})),{match:true})};
 
 /* ---------- dialog ---------- */
