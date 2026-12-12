@@ -7,7 +7,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.1 |
-| Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.0 | 4.22.1 |
+| Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.12.0 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.0 | 2.11.0 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.20.0 | 3.5.0 |
@@ -43,6 +43,10 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: Sketch 4.22.1 – 4.23.0 (Claude, Sketch/Grade thread; Grade PRs 20, 22)
+- 4.22.1: pencil = grainy graphite stamps; pressure darkens/widens; Pencil tilt (altitude/azimuth) gives wide light shading. Points [x, y, pressure, upright, direction].
+- 4.23.0: core 1.20.1 (warm dark mode, orange Sketch colour), `Studio.brand()` bar above the panel, home-screen icons = core brand Sketch-512/192/180 copied locally, manifest/title Sketch; the one px font size → `--fs` (rule 22).
 
 ### 2026-12-12: Organize 3.5.0 on core 1.20.0 (Claude, Organize thread; Organize PR 8, merged)
 - Rule 21: warm dark mode and Organize yellow come from the core; the new icons (`1/brand/Organize-180/192/512.png`) are copied in as `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The mark + name bar above the card waits for the core element (1.20.1).
