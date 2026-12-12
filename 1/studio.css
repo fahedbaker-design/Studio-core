@@ -114,6 +114,17 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-app:has(>.s-bc) .s-ts>.s-card:only-child:not(.min):not(.s-short),.s-app:has(>.s-bc) .s-te>.s-card:only-child:not(.min):not(.s-short){height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - 48px - var(--m))}
 .s-app:has(>.s-bc) .s-card{max-height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - 48px - var(--m))}
 .s-app:has(>.s-bc) .s-card.h{max-height:none}
+/* 1.20.1: brand bar above the start card (rule 21): the bare app mark (28) + the app name (SF Medium 24, the one size outside rule 22).
+   It takes --brh off the card's height, so the card still ends at the bottom margin. */
+:root{--brh:56px}
+.s-brand{height:var(--brh);display:flex;align-items:center;gap:8px;padding-inline:6px;font:500 24px/1 var(--font);letter-spacing:-.025em;color:var(--ink);white-space:nowrap;direction:ltr;user-select:none}
+[dir=rtl] .s-brand{justify-content:flex-end}
+.s-brand>img{width:28px;height:28px;display:block;flex:none}
+.s-ts:has(>.s-brand){display:flex;flex-direction:column}
+.s-ts>.s-brand~.s-card{max-height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - var(--brh))}
+.s-ts>.s-brand+.s-card:last-child:not(.min):not(.s-short){height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - var(--brh))}
+.s-app:has(>.s-bc) .s-ts>.s-brand~.s-card{max-height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - 48px - var(--m) - var(--brh))}
+.s-app:has(>.s-bc) .s-ts>.s-brand+.s-card:last-child:not(.min):not(.s-short){height:calc(100dvh - var(--sat) - var(--m) - var(--mb) - 48px - var(--m) - var(--brh))}
 .s-card::-webkit-scrollbar{display:none}
 .s-card.min>:not(.s-top){display:none}
 /* top row of a card: the prominent level */
