@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.1 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.2 |
 | Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.1 | 2.14.0 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.1 | 2.11.1 |
@@ -43,6 +43,9 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: core 1.20.2 (Claude, Studio-core thread)
+- Brand bar (user 14:23): always at the top LEFT of the window, also in Arabic (`.s-brand` is fixed, no longer inside `.s-ts`), and 16 px higher: `--brh` 52 px from the safe top. In English the start card starts at `--brh`; in Arabic the card on the right keeps `--m`. Apps: `?v=1.20.2`, nothing else changes.
 
 ### 2026-12-12: Grade (ex-Marks) 2.10.0 → 2.11.1 on core 1.20.1 (Claude, Marks thread; Marks PRs 12 (holds PR 11) and 13, deployed)
 - Shown name Grade (repo, Firebase project and URLs unchanged); app colour green; icons copied to `brand/Grade-180/192/512.png` for manifest, apple-touch-icon and the offline cache (old icons removed); type scale only (no px sizes).
