@@ -8,7 +8,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.2 |
 | Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.1 | 2.14.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.2 | 2.14.1 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.1 | 2.11.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.20.2 | 3.5.2 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
@@ -43,6 +43,9 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: Check 2.14.1 on core 1.20.2 (Claude, Check thread; Check PR 16, merged)
+- The mark + «Check» bar is fixed at the top left in both languages; Check's full-width card starts at `--brh` (52 px).
 
 ### 2026-12-12: Organize 3.5.2 on core 1.20.2 (Claude, Organize thread; Organize PR 10, merged)
 - The brand is now fixed at the top left (core); Organize's one wide card starts at `--sat + --brh` in both languages (`#obr` stays only as the `Studio.brand({into})` host).
