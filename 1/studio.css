@@ -102,7 +102,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 .s-min .s-ts:not(.s-keep){translate:-16px 0}[dir=rtl] .s-min .s-ts:not(.s-keep){translate:16px 0}
 .s-min .s-te:not(.s-keep){translate:16px 0}[dir=rtl] .s-min .s-te:not(.s-keep){translate:-16px 0}
 .s-min .s-tc:not(.s-keep){translate:0 -16px}
-.s-min .s-bc:not(.s-keep):not(.s-shrink),.s-min .s-be:not(.s-keep),.s-min .s-bs:not(.s-keep){translate:0 16px}
+.s-min .s-bc:not(.s-keep):not(.s-shrink),.s-min .s-be:not(.s-keep):not(.s-shrink),.s-min .s-bs:not(.s-keep):not(.s-shrink){translate:0 16px}
 
 /* ---- card: fixed width, height follows its content ---- */
 .s-card{background:var(--card);border-radius:var(--rc);box-shadow:var(--sh);display:flex;flex-direction:column;width:var(--cw);
@@ -340,6 +340,16 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 /* ---- 1.2: hide-panels button lives in the toolbar; when panels are hidden the toolbar shrinks to that button ---- */
 .s-min .s-float.s-shrink{opacity:1;pointer-events:auto}
 .s-min .s-shrink .s-card.h>:not([data-s=hideui]):not(.s-stay){display:none}
+/* 1.20.3 vertical toolbar (S.vbar): buttons in a column, groups split by a horizontal line; wraps into .s-col columns when too tall.
+   With the panels hidden it shrinks to the hide button alone: a square in the bottom corner. */
+.s-card.v{flex-direction:column;align-items:center;width:auto;max-height:none;overflow:visible;padding:6px;gap:4px}
+.s-card.v.cols{flex-direction:row;align-items:flex-end}
+.s-card.v .s-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.s-card.v .s-btn{width:var(--t);height:var(--t);background:transparent}
+.s-card.v .s-btn svg.i{width:var(--ict);height:var(--ict)}
+.s-card.v .s-btn.on{background:var(--on)}
+.s-card.v .s-vsep{height:1px;width:auto;align-self:stretch;margin:2px 6px;background:var(--line2)}
+.s-min .s-shrink .s-card.v :is(.s-btn,.s-vsep):not([data-s=hideui]):not(.s-stay),.s-min .s-shrink .s-card.v .s-col:not(:has([data-s=hideui])){display:none}
 /* ---- 1.5: sections that fold (chevron in the section title row) ---- */
 .s-sec.min>:not(.s-st){display:none}
 .s-sec.min{padding-bottom:calc(var(--p) - 8px)}
@@ -394,6 +404,10 @@ button.s-cd{cursor:pointer}
 .s-tree .s-li>.logo{width:var(--ic);height:var(--ic);border-radius:3px;object-fit:contain;flex:none}
 .s-tree .s-kids{display:flex;flex-direction:column;gap:2px}
 .s-tree .s-li.shut+.s-kids{display:none}
+/* 1.20.3: the row's «+» shows on hover, and always on the chosen row (touch) */
+.s-tree .s-li>.s-tadd{visibility:hidden;width:28px;height:28px;flex:none}
+@media (hover:hover){.s-tree .s-li:hover>.s-tadd{visibility:visible}}
+.s-tree .s-li.on>.s-tadd{visibility:visible}
 .s-tree .s-li>.s-tin{flex:1;min-width:0;height:26px;border:1px solid var(--acc);border-radius:4px;background:var(--card);padding:0 6px;outline:0;font-size:var(--f)}
 /* drag in the tree: the held row lifts, a ghost follows the finger, the folder under it is marked */
 .s-tree .s-li.held{background:var(--btn);transform:scale(.98);transition:transform .15s}
