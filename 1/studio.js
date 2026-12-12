@@ -8,7 +8,7 @@ const S={};window.Studio=S;
 const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>Array.from((r||document).querySelectorAll(q));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 S.$=$;S.$$=$$;S.esc=esc;
-S.coreVer='1.20.1';
+S.coreVer='1.20.2';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
@@ -587,10 +587,10 @@ S.notesOld=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return 
 /* 1.20.0 (user 2026-12-12): one colour per app — main buttons, switches, ticks and the app icon. [light, dark, text on it in dark] */
 /* one spectrum colour per app (user 2026-12-12): [light accent, dark accent, text on the dark accent]. Keys are the final app names; Marks = old id of Grade */
 S.appColors={Grade:['#248a3d','#30d158','#0b2a12'],Marks:['#248a3d','#30d158','#0b2a12'],Check:['#0066cc','#0a84ff','#ffffff'],Sketch:['#c93400','#ff9f0a','#2a1600'],Organize:['#946200','#ffd60a','#2b2200'],Design:['#d70015','#ff453a','#ffffff'],Build:['#0071a4','#64d2ff','#002b3d'],Animate:['#8944ab','#bf5af2','#ffffff']};
-/* 1.20.1: brand bar (rule 21). Studio.brand({app, name, into}) puts «mark + name» first in the start card's column (.s-ts) and returns the element. */
+/* 1.20.1: brand bar (rule 21). Studio.brand({app, name, into}) puts «mark + name» at the top left of the window (1.20.2: always left, also in Arabic) and returns the element. */
 S.brand=function(o){o=o||{};const app=o.app||(APP==='Grade'&&/\/Grade\//.test(location.pathname)?'Sketch':APP),nm=o.name||(app==='Marks'?'Grade':app);
-  const host=o.into||document.querySelector('.s-ts');if(!host)return null;let b=host.querySelector(':scope>.s-brand');
-  if(!b){b=document.createElement('div');b.className='s-brand';host.prepend(b)}
+  const host=o.into||document.querySelector('.s-app')||document.body;let b=document.querySelector('.s-brand');
+  if(!b){b=document.createElement('div');b.className='s-brand';host.appendChild(b)}
   b.innerHTML='<img alt="" src="'+S.appIcon(app)+'"><span></span>';b.lastChild.textContent=nm;return b};
 S.appIcon=(app,kind)=>new URL('brand/'+(app==='Marks'?'Grade':app)+(kind==='icon'?'-icon.svg':kind==='png'?'-512.png':'.svg'),CORE_BASE).href;
 const appTint=()=>{const c=APP_ACC,r=document.documentElement.style;if(!c){['--app','--appink','--acc','--accs'].forEach(k=>r.removeProperty(k));return}
