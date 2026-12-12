@@ -181,12 +181,15 @@ S.tree=function(el,nodes,opt){opt=opt||{};const key=opt.key||'tree',shut=TREES[k
     const ic=nd.logo?'<img class="logo" alt="" src="'+esc(nd.logo)+'">':S.ic(nd.ic||(nd.pick?IC[2]:isP?IC[Math.min(lv,1)]:up&&up.pick?IC[3]:IC[2]));
     return '<div class="s-li'+(closed?' shut':'')+(nd.id===opt.sel?' on':'')+'" role="treeitem" tabindex="0" data-tid="'+esc(nd.id)+'" style="--lv:'+lv+'"'+(isP?' aria-expanded="'+!closed+'"':'')+'>'+
       '<span class="tw">'+(kids?S.ic('chevron-down'):'')+'</span>'+ic+'<span class="l">'+esc(nd.t)+'</span>'+(nd.n!=null&&nd.n!==''?'<span class="n">'+esc(nd.n)+'</span>':'')+
+      /* 1.20.3 (user 2026-12-12, trial in Sketch): a small «+» at the end of a row adds inside it (opt.canAdd(node) → its tooltip; opt.onAdd(node,row)) */
+      (opt.canAdd&&opt.canAdd(nd)?'<button class="s-btn s-tadd" data-tadd data-tip="'+esc(opt.canAdd(nd))+'" aria-label="'+esc(opt.canAdd(nd))+'">'+S.ic('plus')+'</button>':'')+
       (isP&&opt.onSet&&!nd.noSet?'<button class="s-btn" data-tset data-tk="itemSet">'+S.ic('sliders-horizontal')+'</button>':'')+'</div>'+
       (kids?'<div class="s-kids" role="group">'+nd.kids.map(k=>row(k,lv+1,nd)).join('')+'</div>':'')};
   el.classList.add('s-tree','s-list');el.setAttribute('role','tree');el.innerHTML=(nodes||[]).map(n=>row(n,0)).join('');S.apply(el);
   el._tree={opt,byId,shut,key};
   if(!el._treeOn){el._treeOn=1;
     const act=e=>{const T=el._tree,r=e.target.closest('[data-tid]');if(!r||!el.contains(r))return;const nd=T.byId[r.dataset.tid];if(!nd)return;
+      if(e.target.closest('[data-tadd]')){e.stopPropagation();if(T.opt.onAdd)T.opt.onAdd(nd,r);return}
       if(e.target.closest('[data-tset]')){e.stopPropagation();if(T.opt.onSet)T.opt.onSet(nd,r);return}
       if(nd.kids&&nd.kids.length&&(!nd.pick||e.target.closest('.tw'))){const c=!r.classList.contains('shut');S.morph(el.closest('.s-card,.s-wcard')||el,()=>{r.classList.toggle('shut',c);r.setAttribute('aria-expanded',!c)},{fade:false});
         if(c)T.shut[nd.id]=1;else delete T.shut[nd.id];try{localStorage.setItem(TREEK,JSON.stringify(TREES))}catch(_){}return}

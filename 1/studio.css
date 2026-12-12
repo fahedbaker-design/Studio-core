@@ -404,6 +404,10 @@ button.s-cd{cursor:pointer}
 .s-tree .s-li>.logo{width:var(--ic);height:var(--ic);border-radius:3px;object-fit:contain;flex:none}
 .s-tree .s-kids{display:flex;flex-direction:column;gap:2px}
 .s-tree .s-li.shut+.s-kids{display:none}
+/* 1.20.3: the row's «+» shows on hover, and always on the chosen row (touch) */
+.s-tree .s-li>.s-tadd{visibility:hidden;width:28px;height:28px;flex:none}
+@media (hover:hover){.s-tree .s-li:hover>.s-tadd{visibility:visible}}
+.s-tree .s-li.on>.s-tadd{visibility:visible}
 .s-tree .s-li>.s-tin{flex:1;min-width:0;height:26px;border:1px solid var(--acc);border-radius:4px;background:var(--card);padding:0 6px;outline:0;font-size:var(--f)}
 /* drag in the tree: the held row lifts, a ghost follows the finger, the folder under it is marked */
 .s-tree .s-li.held{background:var(--btn);transform:scale(.98);transition:transform .15s}
