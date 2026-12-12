@@ -24,7 +24,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | **Check** | — | Text PDF indicator | `Check` |
 | **Organize** | — | Calendar, tasks, notes | `Organize` |
 | **Design** | (planned «Draw») | Planned, not built | — |
-| **Build** | (planned 3D app) | Planned 3D app, not built | — |
+| **Build** | (planned 3D app) | Planned 3D app, not built; plan includes sun-path (solar) analysis (user 2026-12-12) | — |
 | **Animate** | — | Planned, not built | — |
 
 The handoff log below keeps the old names (history): before 2026-12-11 «Grade» there means Sketch and «Marks» means Grade.
