@@ -6,7 +6,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.1 |
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.3 | 4.21.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.1 |
@@ -24,6 +24,9 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: core 1.20.1 (Claude, Studio-core thread)
+- Brand bar above the start card: `Studio.brand({app, name, into})` → `.s-brand` first in `.s-ts` (bare mark 28 px + name SF Medium 24, −0.025em; the one size outside rule 22). The start card's height and max-height subtract `--brh` (56 px), with or without a bottom Toolbar. Apps: call `Studio.brand()` after `Studio.init` (Sketch gets its name from the /Grade/ path; Marks shows «Grade»; pass `name` to override).
 
 ### 2026-12-11: Grade 4.21.0 (Claude, Grade thread; Grade PR 19)
 - Faster pen while recording: during a stroke the finished strokes come from a cached copy (`INKC`), so a move draws only the stroke in hand; the video frame is drawn at the video rate (12/24 fps, not every screen refresh) over a cached plate.
