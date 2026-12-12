@@ -7,10 +7,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.1 |
-| Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.0 | 4.22.1 |
+| Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.1 | 2.14.0 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.0 | 2.11.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.0 | 3.5.0 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.1 | 3.5.1 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Sketch (repo `Grade`) | — | — | — |
@@ -47,6 +47,13 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 ### 2026-12-12: Check 2.12.0 – 2.14.0 on core 1.20.1 (Claude, Check thread; Check PRs 13, 14, 15)
 - One side panel on the start side (right in Arabic, left in English): «مساقات | طلاب | خصائص» · + · ≡; the separate Properties column is gone (2.13.0, with core 1.20.0: blue, warm dark mode, new home-screen icons copied in, type scale only).
 - 2.14.0: `Studio.brand({into:#brandBar})` above the card; the card's top moves down by `--brh`; the mark is cached for offline.
+
+### 2026-12-12: Organize 3.5.1 on core 1.20.1 (Claude, Organize thread; Organize PR 9, merged)
+- Rule 21 brand bar: Organize has no `.s-ts`, so it calls `Studio.brand({into:#obr})` after `init`; `#obr` sits at the top margin across the screen and `#wcard` starts `var(--brh)` lower. The bare mark is in sw.js's cache.
+
+### 2026-12-12: Sketch 4.22.1 – 4.23.0 (Claude, Sketch/Grade thread; Grade PRs 20, 22)
+- 4.22.1: pencil = grainy graphite stamps; pressure darkens/widens; Pencil tilt (altitude/azimuth) gives wide light shading. Points [x, y, pressure, upright, direction].
+- 4.23.0: core 1.20.1 (warm dark mode, orange Sketch colour), `Studio.brand()` bar above the panel, home-screen icons = core brand Sketch-512/192/180 copied locally, manifest/title Sketch; the one px font size → `--fs` (rule 22).
 
 ### 2026-12-12: Organize 3.5.0 on core 1.20.0 (Claude, Organize thread; Organize PR 8, merged)
 - Rule 21: warm dark mode and Organize yellow come from the core; the new icons (`1/brand/Organize-180/192/512.png`) are copied in as `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The mark + name bar above the card waits for the core element (1.20.1).
