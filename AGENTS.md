@@ -8,7 +8,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 |---|---|---|---|---|
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.2 |
 | Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
-| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.1 | 2.14.0 |
+| Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.2 | 2.14.1 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.2 | 2.11.2 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.20.2 | 3.5.2 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
@@ -24,7 +24,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | **Check** | — | Text PDF indicator | `Check` |
 | **Organize** | — | Calendar, tasks, notes | `Organize` |
 | **Design** | (planned «Draw») | Planned, not built | — |
-| **Build** | (planned 3D app) | Planned 3D app, not built | — |
+| **Build** | (planned 3D app) | Planned 3D app, not built; plan includes sun-path (solar) analysis (user 2026-12-12) | — |
 | **Animate** | — | Planned, not built | — |
 
 The handoff log below keeps the old names (history): before 2026-12-11 «Grade» there means Sketch and «Marks» means Grade.
@@ -46,6 +46,9 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 
 ### 2026-12-12: Grade (ex-Marks) 2.11.2 on core 1.20.2 (Claude, Marks thread; Marks PR 14, deployed)
 - `?v=1.20.2`. The brand bar is the core's fixed one at the top left; Marks' full-width `#tcard` starts at `--sat + --brh` (its local absolute bar rule removed).
+
+### 2026-12-12: Check 2.14.1 on core 1.20.2 (Claude, Check thread; Check PR 16, merged)
+- The mark + «Check» bar is fixed at the top left in both languages; Check's full-width card starts at `--brh` (52 px).
 
 ### 2026-12-12: Organize 3.5.2 on core 1.20.2 (Claude, Organize thread; Organize PR 10, merged)
 - The brand is now fixed at the top left (core); Organize's one wide card starts at `--sat + --brh` in both languages (`#obr` stays only as the `Studio.brand({into})` host).
