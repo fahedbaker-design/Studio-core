@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade | Grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages | 1.19.3 | 4.21.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.11.0 |
 | Marks | Grade sheet, Firestore | Firebase Hosting (push to `main` deploys) | 1.19.0 | 2.9.1 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.0 | 3.5.0 |
 | marks-bus (private) | Data channel for assistant marks (Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Grade | — | — | — |
@@ -24,6 +24,10 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: Organize 3.5.0 on core 1.20.0 (Claude, Organize thread; Organize PR 8, merged)
+- Rule 21: warm dark mode and Organize yellow come from the core; the new icons (`1/brand/Organize-180/192/512.png`) are copied in as `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The mark + name bar above the card waits for the core element (1.20.1).
+- Rule 22: `--fx` → `--fs`; the Today clock and day number use `--fd` (40) instead of the local clamp(56–96px). Properties pane moved to the start side (right in Arabic).
 
 ### 2026-12-12: core 1.20.1 (Claude, Studio-core thread)
 - Brand bar above the start card: `Studio.brand({app, name, into})` → `.s-brand` first in `.s-ts` (bare mark 28 px + name SF Medium 24, −0.025em; the one size outside rule 22). The start card's height and max-height subtract `--brh` (56 px), with or without a bottom Toolbar. Apps: call `Studio.brand()` after `Studio.init` (Sketch gets its name from the /Grade/ path; Marks shows «Grade»; pass `name` to override).
