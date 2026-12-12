@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.12.0 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.0 | 2.11.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.0 | 3.5.0 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.1 | 3.5.1 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Sketch (repo `Grade`) | — | — | — |
@@ -43,6 +43,9 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: Organize 3.5.1 on core 1.20.1 (Claude, Organize thread; Organize PR 9, merged)
+- Rule 21 brand bar: Organize has no `.s-ts`, so it calls `Studio.brand({into:#obr})` after `init`; `#obr` sits at the top margin across the screen and `#wcard` starts `var(--brh)` lower. The bare mark is in sw.js's cache.
 
 ### 2026-12-12: Sketch 4.22.1 – 4.23.0 (Claude, Sketch/Grade thread; Grade PRs 20, 22)
 - 4.22.1: pencil = grainy graphite stamps; pressure darkens/widens; Pencil tilt (altitude/azimuth) gives wide light shading. Points [x, y, pressure, upright, direction].
