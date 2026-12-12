@@ -34,7 +34,8 @@ Read this first, then the README of the repo you are in. The design and wording 
 - Fix: free-hand points are put in time order (iPad Safari under load, e.g. while recording, sent a move before its coalesced points and drew a straight chord over each curve).
 
 ### 2026-12-12: core 1.20.0 (Claude, Studio-core thread)
-- Rule 21: warm graphite dark mode (Claude-like steps); app colour `--app`/`--appink` from `Studio.appColors` (Marks green, Grade orange, Check indigo, Organize blue) on main buttons, switches, ticks, focus and chosen rows. Apps: load `?v=1.20.0`; redraw the app icon in its colour.
+- Rule 21: warm graphite dark mode (Claude-like steps); app colour `--app`/`--appink` from `Studio.appColors` on main buttons, switches, ticks, focus and chosen rows. Seven spectrum colours by final name: Grade (and old id Marks) green, Check blue, Sketch orange (the app at `/Grade/` that still passes `app:'Grade'` gets Sketch), Organize yellow, Design red, Build cyan, Animate purple.
+- App icons approved by the user (faceted 3D object, no lines): `1/brand/` (`<App>.svg` bare mark for the bar above the card, `<App>-icon.svg`, `<App>-512/192/180.png` for manifest and apple-touch-icon); `Studio.appIcon()`. Generator: project files `studio-core/brand/gen7.py` + `facet.py`. Apps: load `?v=1.20.0`; point manifest/apple-touch-icon at the PNGs (or copy them in for offline) and show the bare mark + name above the card.
 - Rule 22: type scale only (12/14/16/18, 40 display). Marks and Check still use px sizes (listed in README).
 
 ### 2026-12-11: core 1.19.3 (Claude, Studio-core thread)

@@ -12,7 +12,7 @@ S.coreVer='1.20.0';
 
 /* ---------- shared settings: language and theme are the same in every Studio app on this site ---------- */
 const UIK='studio-ui';
-var APP_ACC=null;let UI={lang:'ar',theme:'light'};
+var APP_ACC=null;var CORE_BASE=(document.currentScript&&document.currentScript.src)||location.href;let UI={lang:'ar',theme:'light'};
 try{Object.assign(UI,JSON.parse(localStorage.getItem(UIK)||'{}'))}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 
@@ -585,12 +585,14 @@ S.notesOld=function(){let w=$('#s-nwin');if(w){w.classList.remove('min');return 
 
 /* ---------- init ---------- */
 /* 1.20.0 (user 2026-12-12): one colour per app — main buttons, switches, ticks and the app icon. [light, dark, text on it in dark] */
-S.appColors={Marks:['#248a3d','#30d158','#10290f'],Grade:['#c93400','#ff9f0a','#2a1600'],Check:['#5856d6','#7d7aff','#ffffff'],Organize:['#0071e3','#0a84ff','#ffffff']};
+/* one spectrum colour per app (user 2026-12-12): [light accent, dark accent, text on the dark accent]. Keys are the final app names; Marks = old id of Grade */
+S.appColors={Grade:['#248a3d','#30d158','#0b2a12'],Marks:['#248a3d','#30d158','#0b2a12'],Check:['#0066cc','#0a84ff','#ffffff'],Sketch:['#c93400','#ff9f0a','#2a1600'],Organize:['#946200','#ffd60a','#2b2200'],Design:['#d70015','#ff453a','#ffffff'],Build:['#0071a4','#64d2ff','#002b3d'],Animate:['#8944ab','#bf5af2','#ffffff']};
+S.appIcon=(app,kind)=>new URL('brand/'+(app==='Marks'?'Grade':app)+(kind==='icon'?'-icon.svg':kind==='png'?'-512.png':'.svg'),CORE_BASE).href;
 const appTint=()=>{const c=APP_ACC,r=document.documentElement.style;if(!c){['--app','--appink','--acc','--accs'].forEach(k=>r.removeProperty(k));return}
   const d=UI.theme==='dark',col=d?c[1]:c[0];r.setProperty('--app',col);r.setProperty('--appink',d?(c[2]||'#fff'):'#ffffff');
   r.setProperty('--acc',col);r.setProperty('--accs','color-mix(in srgb,'+col+' '+(d?18:12)+'%,transparent)')};
 
-S.init=function(o){o=o||{};APP=o.app||'Studio';APP_ACC=o.accent?(Array.isArray(o.accent)?o.accent:[o.accent,o.accent,'#ffffff']):(S.appColors[APP]||null);VER=o.ver||'';STR=o.strings||{};onLang=o.onLang||null;onTheme=o.onTheme||null;beforeReload=o.beforeReload||null;if(o.stage)stageSel=o.stage;
+S.init=function(o){o=o||{};APP=o.app||'Studio';APP_ACC=o.accent?(Array.isArray(o.accent)?o.accent:[o.accent,o.accent,'#ffffff']):(S.appColors[APP==='Grade'&&/\/Grade\//.test(location.pathname)?'Sketch':APP]||null);/* the drawing app still lives at /Grade/ until its repo is renamed: it is Sketch */VER=o.ver||'';STR=o.strings||{};onLang=o.onLang||null;onTheme=o.onTheme||null;beforeReload=o.beforeReload||null;if(o.stage)stageSel=o.stage;
   const h=document.documentElement;
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)h.classList.add('standalone');
   if(!localStorage.getItem(UIK)&&o.lang)UI.lang=o.lang;
