@@ -6,11 +6,11 @@ Read this first, then the README of the repo you are in. The design and wording 
 
 | Repo | What it is | Published at | Core `?v=` | App version |
 |---|---|---|---|---|
-| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.0 |
-| Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.19.3 | 4.22.0 |
+| Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.1 |
+| Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.0 | 4.22.1 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.19.2 | 2.12.0 |
-| Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.19.0 | 2.10.0 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.19.1 | 3.4.0 |
+| Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.0 | 2.11.0 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.0 | 3.5.0 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Sketch (repo `Grade`) | — | — | — |
@@ -44,9 +44,16 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 
 ## Handoff log (newest first)
 
+### 2026-12-12: Organize 3.5.0 on core 1.20.0 (Claude, Organize thread; Organize PR 8, merged)
+- Rule 21: warm dark mode and Organize yellow come from the core; the new icons (`1/brand/Organize-180/192/512.png`) are copied in as `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The mark + name bar above the card waits for the core element (1.20.1).
+- Rule 22: `--fx` → `--fs`; the Today clock and day number use `--fd` (40) instead of the local clamp(56–96px). Properties pane moved to the start side (right in Arabic).
+
+### 2026-12-12: core 1.20.1 (Claude, Studio-core thread)
+- Brand bar above the start card: `Studio.brand({app, name, into})` → `.s-brand` first in `.s-ts` (bare mark 28 px + name SF Medium 24, −0.025em; the one size outside rule 22). The start card's height and max-height subtract `--brh` (56 px), with or without a bottom Toolbar. Apps: call `Studio.brand()` after `Studio.init` (Sketch gets its name from the /Grade/ path; Marks shows «Grade»; pass `name` to override).
+
 ### 2026-12-11: renaming step 1 (Claude, rename thread): Sketch 4.22.0, Grade 2.10.0, Check 2.12.0
 - 2026-12-12: the user's final names: ex-Grade is **Sketch** (not Draw); planned apps: Design, Build, Animate.
-- Shown names only (user decision): ex-Grade → **Sketch** (repo `Grade`), ex-Marks → **Grade** (repo `Marks`). Titles, manifests, `Studio.init({app})`, UI text, docs, sw cache `draw-4.22.0` (Sketch also clears old `grade-` caches). Repos, URLs, storage keys and data files unchanged; see «App names» above. Studio-core README app list updated; core code untouched. Organize unchanged (its mentions are history or the verb «Grade»).
+- Shown names only (user decision): ex-Grade → **Sketch** (repo `Grade`), ex-Marks → **Grade** (repo `Marks`). Titles, manifests, `Studio.init({app})`, UI text, docs, sw cache `sketch-4.22.0` (Sketch also clears old `grade-` caches). Repos, URLs, storage keys and data files unchanged; see «App names» above. Studio-core README app list updated; core code untouched. Organize unchanged (its mentions are history or the verb «Grade»).
 
 ### 2026-12-11: Grade 4.21.0 (Claude, Grade thread; Grade PR 19)
 - Faster pen while recording: during a stroke the finished strokes come from a cached copy (`INKC`), so a move draws only the stroke in hand; the video frame is drawn at the video rate (12/24 fps, not every screen refresh) over a cached plate.
