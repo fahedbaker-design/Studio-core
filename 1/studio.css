@@ -39,18 +39,22 @@
   --acc:#2f6fed;--accs:rgba(47,111,237,.12);
   --menu:#2d2d30;--menuink:#f2f2f1;--menuh:#3d3d41;
   --bad:#d93a2b;--good:#2e9d57;
+  /* 1.20.0: the app's own colour (Studio.init sets it): main buttons, switches, ticks, the app icon. Neutral until set */
+  --app:var(--on);--appink:var(--onink);
   --sh:0 0 0 .5px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06);
   --shs:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.1);
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --canvas:#1b1b1d;--card:#2a2a2d;--btn:#353539;--btnh:#3f3f44;--line:#36363a;--line2:#404045;
-  --ink:#f2f2f1;--ink2:#a6a6ab;--ink3:#6e6e73;
-  --on:#f2f2f1;--onink:#1b1b1d;
-  --acc:#5b8cff;--accs:rgba(91,140,255,.18);
-  --menu:#3a3a3e;--menuink:#f2f2f1;--menuh:#4a4a4f;
-  --sh:0 0 0 .5px rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
-  --shs:0 0 0 .5px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4);
+  /* 1.20.0 (user 2026-12-12): warm graphite in steps, like Claude's dark interface — not too dark, not too light, clear text.
+     canvas < card < button < hover; lines a little lighter than the card; three text greys */
+  --canvas:#1f1e1d;--card:#2a2927;--btn:#353431;--btnh:#403f3b;--line:#3a3936;--line2:#4a4945;
+  --ink:#f5f4ef;--ink2:#c2c0b6;--ink3:#8a887f;
+  --on:#f5f4ef;--onink:#1f1e1d;
+  --acc:#6f9bff;--accs:rgba(111,155,255,.18);
+  --menu:#353431;--menuink:#f5f4ef;--menuh:#45443f;
+  --sh:0 0 0 .5px rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.28);
+  --shs:0 0 0 .5px rgba(255,255,255,.1),0 1px 2px rgba(0,0,0,.35);
   color-scheme:dark;
 }
 
@@ -151,12 +155,12 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 @media (hover:hover){.s-btn:hover{background:var(--btn)}.s-btn.f:hover{background:var(--btnh)}}
 .s-btn.on,.s-btn.on:hover{background:var(--on);color:var(--onink)}
 .s-btn.sel{background:var(--accs);color:var(--acc)}
-.s-btn.dark{background:var(--on);color:var(--onink)}
+.s-btn.dark{background:var(--app);color:var(--appink)}   /* 1.20.0: main buttons take the app colour */
 .s-btn.bad{color:var(--bad)}
 .s-btn:disabled{opacity:.3;pointer-events:none}
 .s-btn .dot{position:absolute;top:6px;inset-inline-end:6px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .s-btn.w{width:auto;padding-inline:12px;gap:6px;display:inline-flex;align-items:center;font-weight:600;background:var(--btn)}  /* button with a word: dialogs only */
-.s-btn.w.dark{background:var(--on)}
+.s-btn.w.dark{background:var(--app)}
 .s-btn:focus-visible,.s-field:focus-within,.s-sel:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 
 /* ---- fields ---- */
@@ -363,7 +367,7 @@ html.standalone{--sat:calc(env(safe-area-inset-top,0px) + 12px)}
 :root{--cd:18px}
 .s-chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink3);flex:none;display:inline-grid;place-items:center;background:transparent;color:transparent;box-sizing:border-box;padding:0;cursor:pointer}
 .s-chk svg.i{width:12px;height:12px;stroke-width:3}
-.s-chk.on{background:var(--on);border-color:var(--on);color:var(--onink)}
+.s-chk.on{background:var(--app);border-color:var(--app);color:var(--appink)}
 .s-cd{width:var(--cd);height:var(--cd);border-radius:50%;flex:none;display:inline-block;background:var(--c);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25);border:0;padding:0}
 button.s-cd{cursor:pointer}
 
@@ -416,7 +420,7 @@ button.s-cd{cursor:pointer}
 .s-switch{width:36px;height:22px;flex:none;border:0;border-radius:11px;background:var(--line2);position:relative;padding:0;cursor:pointer;transition:background .18s}
 .s-switch::before{content:'';position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .18s cubic-bezier(.2,.8,.2,1)}
 .s-switch::after{content:'';position:absolute;inset:-9px -4px}
-.s-switch.on{background:var(--on)}
+.s-switch.on{background:var(--app)}
 .s-switch.on::before{inset-inline-start:16px}
 .s-switch:disabled{opacity:.35}
 .s-st>.s-switch{margin-inline-start:4px}
