@@ -9,7 +9,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Studio-core | Shared UI (`1/studio.css`, `1/studio.js`, `1/icons.js`), rules, icon set | GitHub Pages | — | 1.20.1 |
 | Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.1 | 2.14.0 |
-| Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.0 | 2.11.0 |
+| Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.1 | 2.11.1 |
 | Organize | Calendar, tasks, notes | GitHub Pages | 1.20.1 | 3.5.1 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
@@ -43,6 +43,10 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: Grade (ex-Marks) 2.10.0 → 2.11.1 on core 1.20.1 (Claude, Marks thread; Marks PRs 12 (holds PR 11) and 13, deployed)
+- Shown name Grade (repo, Firebase project and URLs unchanged); app colour green; icons copied to `brand/Grade-180/192/512.png` for manifest, apple-touch-icon and the offline cache (old icons removed); type scale only (no px sizes).
+- `Studio.brand({into:#stage})`: Marks has no `.s-ts`, so the bar is placed absolutely in the stage and `#tcard` starts `--brh` lower.
 
 ### 2026-12-12: Check 2.12.0 – 2.14.0 on core 1.20.1 (Claude, Check thread; Check PRs 13, 14, 15)
 - One side panel on the start side (right in Arabic, left in English): «مساقات | طلاب | خصائص» · + · ≡; the separate Properties column is gone (2.13.0, with core 1.20.0: blue, warm dark mode, new home-screen icons copied in, type scale only).
