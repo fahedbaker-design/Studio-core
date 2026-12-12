@@ -10,7 +10,7 @@ Read this first, then the README of the repo you are in. The design and wording 
 | Grade *(app **Sketch**)* | Sketch: grading drawing plates from Moodle (pdf.js inside) + Moodle bookmark tools | GitHub Pages `…/Grade/` | 1.20.1 | 4.23.0 |
 | Check | Indicator over Arabic text PDFs: whom to review (pdf.js inside) | GitHub Pages | 1.20.1 | 2.14.0 |
 | Marks *(app **Grade**)* | Grade: the grade sheet, Firestore | Firebase Hosting `marks-512a7.firebaseapp.com` (push to `main` deploys) | 1.20.1 | 2.11.1 |
-| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.1 | 3.5.1 |
+| Organize | Calendar, tasks, notes | GitHub Pages | 1.20.2 | 3.5.2 |
 | marks-bus (private) | Data channel for assistant marks (owned by Grade, ex-Marks), read and written with `Studio.ghFile/ghPut(…, 'marks-bus')` | — | — | — |
 | organize-inbox (private) | Data channel, no code: `inbox.json` (op batches for Organize), `notes.json` (user change notes from every app), `state.json` (Organize backup) | — | — | — |
 | Moodle | **Retired.** Its two files live on in Sketch (repo `Grade`) | — | — | — |
@@ -43,6 +43,9 @@ The handoff log below keeps the old names (history): before 2026-12-11 «Grade»
 - Check is **built**: edit `src/*`, then run `python3 src/build.py` (writes `index.html` and `sw.js` at the repo root). Never edit Check's root `index.html` by hand. The build output is reproducible: rebuilding without changes gives identical files.
 
 ## Handoff log (newest first)
+
+### 2026-12-12: Organize 3.5.2 on core 1.20.2 (Claude, Organize thread; Organize PR 10, merged)
+- The brand is now fixed at the top left (core); Organize's one wide card starts at `--sat + --brh` in both languages (`#obr` stays only as the `Studio.brand({into})` host).
 
 ### 2026-12-12: core 1.20.2 (Claude, Studio-core thread)
 - Brand bar (user 14:23): always at the top LEFT of the window, also in Arabic (`.s-brand` is fixed, no longer inside `.s-ts`), and 16 px higher: `--brh` 52 px from the safe top. In English the start card starts at `--brh`; in Arabic the card on the right keeps `--m`. Apps: `?v=1.20.2`, nothing else changes.
